@@ -370,7 +370,7 @@ button{font:inherit;color:inherit}
     { id: 'magj', e: '🧙‍♂️', name: 'Magjistari', power: 'Shkopi magjik', act: n => `${n} tund shkopin magjik: Abrakadabra!` },
     { id: 'dino', e: '🦖', name: 'Dinozauri', power: 'Bishti i fortë', act: n => `${n} tund bishtin e madh: Bum, bum!` },
     { id: 'supr', e: '🦸‍♂️', name: 'Superheroi', power: 'Fluturimi', act: n => `${n} fluturon si superhero: Uuush!` },
-    { id: 'njeb', e: '🦄', name: 'Njëbrirëshi', power: 'Ylberi', act: n => `${n} bën një ylber të madh!` },
+    { id: 'robo', e: '🤖', name: 'Roboti', power: 'Dritat magjike', act: n => `${n} bën bip-bup dhe ndez dritat!` },
     { id: 'prnc', e: '🤴', name: 'Princi', power: 'Mburoja e fortë', act: n => `${n} ngre mburojën: Përpara!` }
   ];
   const COLORS = [
@@ -1259,7 +1259,7 @@ button{font:inherit;color:inherit}
     const word = (w, start) => `<span class="w">${Array.from(w).map((ch, i) => `<span class="l" style="--i:${start + i};--c:var(--c${(start + i) % 5})">${ch}</span>`).join('')}</span>`;
     view.innerHTML = `<section class="title">
       <div class="cover-wrap">
-        <div class="cover stage">${BD.meadow()}<div class="layer">${sunHTML()}${cloudsHTML()}${prop('🌈', 62, 50, 16)}${prop('🏰', 82, 62, 15)}${prop('🌳', 95, 68, 9)}${prop('🦁', 9, 95, 11, { anim: 'bob' })}${prop('🐯', 19, 93, 10, { anim: 'bob2' })}${prop('🦄', 29, 95, 11, { anim: 'bob' })}${prop('🐲', 46, 95, 21, { anim: 'bob2' })}</div>
+        <div class="cover stage">${BD.meadow()}<div class="layer">${sunHTML()}${cloudsHTML()}${prop('🌈', 62, 50, 16)}${prop('🏰', 82, 62, 15)}${prop('🌳', 95, 68, 9)}${prop('🦁', 9, 95, 11, { anim: 'bob' })}${prop('🐯', 19, 93, 10, { anim: 'bob2' })}${prop('🤖', 29, 95, 11, { anim: 'bob' })}${prop('🐲', 46, 95, 21, { anim: 'bob2' })}</div>
           <div class="cover-text"><h1 class="logo" aria-label="Heronjtë e Vegjël">${word('Heronjtë', 0)} ${word('e', 8)} ${word('Vegjël', 9)}</h1><p class="sub">Katër aventura me zar</p></div>
         </div>
         <button class="btn big go play pulse" id="playBtn" type="button">Luaj! <span aria-hidden="true">▶</span></button>
