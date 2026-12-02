@@ -267,7 +267,9 @@ button{font:inherit;color:inherit}
 .big-choices .choice{padding:18px 12px 16px;font-size:1.35rem}
 .again{font-size:1.05rem;max-width:100%;flex-wrap:wrap}
 .again .le{font-family:var(--font-emoji);font-size:1.4rem}
-.heroes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:100%;max-width:640px}
+.heroes{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;width:100%;max-width:700px}
+.heroes .hero-c{flex:0 0 calc((100% - 24px) / 3)}
+@media (min-width:600px){.heroes .hero-c{flex-basis:calc((100% - 36px) / 4)}}
 .hero-c{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 6px;background:var(--card);border:3px solid var(--ink);border-radius:22px;box-shadow:0 6px 0 var(--ink);cursor:pointer;font-family:var(--font-display);min-width:0;transition:transform .15s}
 .hero-c .he{font-family:var(--font-emoji);font-size:clamp(2.5rem,8vw,3.6rem);line-height:1.15}
 .hero-c .hn{font-weight:800;font-size:clamp(.92rem,.78rem + .8vw,1.2rem);max-width:100%;overflow-wrap:anywhere}
@@ -379,10 +381,11 @@ button{font:inherit;color:inherit}
   /* ---------- data ---------- */
   const HEROES = [
     { id: 'luan', e: '🦁', name: 'Luani', power: 'Ulërima e fortë', act: n => `${n} ulërin: Grrrau!` },
-    { id: 'zana', e: '🧚', name: 'Zana', power: 'Krahët magjikë', act: n => `${n} fluturon me krahë magjikë!` },
-    { id: 'magj', e: '🧙', name: 'Magjistari', power: 'Shkopi magjik', act: n => `${n} tund shkopin magjik: Abrakadabra!` },
+    { id: 'tigr', e: '🐯', name: 'Tigri', power: 'Vrapi i shpejtë', act: n => `${n} vrapon shpejt si era: Rrraaa!` },
+    { id: 'magj', e: '🧙‍♂️', name: 'Magjistari', power: 'Shkopi magjik', act: n => `${n} tund shkopin magjik: Abrakadabra!` },
+    { id: 'dino', e: '🦖', name: 'Dinozauri', power: 'Bishti i fortë', act: n => `${n} tund bishtin e madh: Bum, bum!` },
+    { id: 'supr', e: '🦸‍♂️', name: 'Superheroi', power: 'Fluturimi', act: n => `${n} fluturon si superhero: Uuush!` },
     { id: 'njeb', e: '🦄', name: 'Njëbrirëshi', power: 'Ylberi', act: n => `${n} bën një ylber të madh!` },
-    { id: 'prss', e: '👸', name: 'Princesha', power: 'Kurora e artë', act: n => `${n} shkëlqen me kurorën e artë!` },
     { id: 'prnc', e: '🤴', name: 'Princi', power: 'Mburoja e fortë', act: n => `${n} ngre mburojën: Përpara!` }
   ];
   const COLORS = [
@@ -1271,7 +1274,7 @@ button{font:inherit;color:inherit}
     const word = (w, start) => `<span class="w">${Array.from(w).map((ch, i) => `<span class="l" style="--i:${start + i};--c:var(--c${(start + i) % 5})">${ch}</span>`).join('')}</span>`;
     view.innerHTML = `<section class="title">
       <div class="cover-wrap">
-        <div class="cover stage">${BD.meadow()}<div class="layer">${sunHTML()}${cloudsHTML()}${prop('🌈', 62, 50, 16)}${prop('🏰', 82, 62, 15)}${prop('🌳', 95, 68, 9)}${prop('🦁', 9, 95, 11, { anim: 'bob' })}${prop('🧚', 19, 87, 9, { anim: 'bob2' })}${prop('🦄', 29, 95, 11, { anim: 'bob' })}${prop('🐲', 46, 95, 21, { anim: 'bob2' })}</div>
+        <div class="cover stage">${BD.meadow()}<div class="layer">${sunHTML()}${cloudsHTML()}${prop('🌈', 62, 50, 16)}${prop('🏰', 82, 62, 15)}${prop('🌳', 95, 68, 9)}${prop('🦁', 9, 95, 11, { anim: 'bob' })}${prop('🐯', 19, 93, 10, { anim: 'bob2' })}${prop('🦄', 29, 95, 11, { anim: 'bob' })}${prop('🐲', 46, 95, 21, { anim: 'bob2' })}</div>
           <div class="cover-text"><h1 class="logo" aria-label="Heronjtë e Vegjël">${word('Heronjtë', 0)} ${word('e', 8)} ${word('Vegjël', 9)}</h1><p class="sub">Katër aventura me zar</p></div>
         </div>
         <button class="btn big go play pulse" id="playBtn" type="button">Luaj! <span aria-hidden="true">▶</span></button>
