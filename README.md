@@ -1,0 +1,21 @@
+# Heronjtë e Vegjël
+
+An Albanian dice-adventure game for small children (3–5). A parent narrates; the kids pick heroes, roll the die and choose the path. Four adventures, each a little different every time.
+
+**Play:** https://engjell-d5.github.io/heronjte-e-vegjel/
+
+## Install on a tablet (works offline afterwards)
+
+1. Open the link once with internet and wait for the green badge "✓ Loja punon edhe pa internet në këtë pajisje".
+2. **iPad:** Safari → Share → *Add to Home Screen*. **Android:** Chrome → ⋮ → *Install app*.
+3. Open it from the home-screen icon. It runs without internet and updates itself the next time it is online.
+
+## Updating
+
+Edit `build/game.html`, then rebuild the site files at the repo root:
+
+```
+python build/build_pwa.py build/game.html .
+```
+
+Commit and push; the service worker version changes with the page, so tablets pick up the new version on their next online visit.

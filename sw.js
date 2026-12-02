@@ -1,0 +1,59 @@
+// Offline cache for Heronjtë e Vegjël. A new VERSION replaces the old cache on the next online visit.
+const VERSION = "heronjte-d28b659c7f";
+const CORE = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png", "./apple-touch-icon.png"];
+const FONT_CSS = "https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Grandstander:wght@600;800;900&display=swap";
+
+self.addEventListener('install', event => {
+  event.waitUntil((async () => {
+    const cache = await caches.open(VERSION);
+    await cache.addAll(CORE);
+    try {
+      const res = await fetch(FONT_CSS);
+      if (res.ok) {
+        const css = await res.clone().text();
+        await cache.put(FONT_CSS, res);
+        const urls = Array.from(css.matchAll(/url\((https:\/\/fonts\.gstatic\.com[^)]+)\)/g), m => m[1]);
+        await Promise.all(urls.map(u => fetch(u).then(r => r.ok ? cache.put(u, r) : null).catch(() => null)));
+      }
+    } catch (e) { /* fonts fall back to system fonts if this fails */ }
+    await self.skipWaiting();
+  })());
+});
+
+self.addEventListener('activate', event => {
+  event.waitUntil((async () => {
+    for (const key of await caches.keys()) if (key !== VERSION) await caches.delete(key);
+    await self.clients.claim();
+    for (const c of await self.clients.matchAll()) c.postMessage('offline-ready');
+  })());
+});
+
+self.addEventListener('fetch', event => {
+  const req = event.request;
+  if (req.method !== 'GET') return;
+  event.respondWith((async () => {
+    const cache = await caches.open(VERSION);
+    if (req.mode === 'navigate') {
+      // Online: fresh page (and refresh the cached copy). Offline: the cached page.
+      try {
+        const fresh = await fetch(req);
+        if (fresh.ok) await cache.put('./index.html', fresh.clone());
+        return fresh;
+      } catch (e) {
+        return (await cache.match('./index.html')) || Response.error();
+      }
+    }
+    const hit = await cache.match(req);
+    if (hit) return hit;
+    try {
+      const res = await fetch(req);
+      const url = new URL(req.url);
+      if (res.ok && (url.origin === self.location.origin || /^fonts\.(googleapis|gstatic)\.com$/.test(url.hostname))) {
+        await cache.put(req, res.clone());
+      }
+      return res;
+    } catch (e) {
+      return Response.error();
+    }
+  })());
+});

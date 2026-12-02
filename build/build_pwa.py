@@ -1,0 +1,188 @@
+"""Build the installable, offline copy of Heronjtë e Vegjël from the artifact page.
+
+Usage: python build_pwa.py <source index.html> <output folder>
+Writes index.html, sw.js, manifest.webmanifest and PNG icons into the output folder.
+"""
+import hashlib
+import io
+import json
+import math
+import os
+import sys
+
+from PIL import Image, ImageDraw
+
+SRC, OUT = sys.argv[1], sys.argv[2]
+os.makedirs(OUT, exist_ok=True)
+
+FONT_CSS = ("https://fonts.googleapis.com/css2?family=Andika:wght@400;700"
+            "&family=Grandstander:wght@600;800;900&display=swap")
+INK, SKY, SUN, BERRY = "#232C5E", "#BFE4F7", "#FFC83D", "#E8456B"
+
+src = io.open(SRC, encoding="utf-8").read()
+assert FONT_CSS in src, "font URL in the page changed; update FONT_CSS"
+head_part, body_part = src.split('<div id="app">', 1)
+body_part = '<div id="app">' + body_part
+version = "heronjte-" + hashlib.sha1(src.encode("utf-8")).hexdigest()[:10]
+
+register = """<script>
+(function () {
+  if (!('serviceWorker' in navigator) || !window.caches) return;
+  function announce() { window.__offlineReady = true; window.dispatchEvent(new Event('offline-ready')); }
+  function check() {
+    return Promise.all([caches.match('./index.html'), caches.match(%s)])
+      .then(function (r) { if (r[0] && r[1]) announce(); });
+  }
+  navigator.serviceWorker.addEventListener('message', function (e) { if (e.data === 'offline-ready') check(); });
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('./sw.js').then(function () { return navigator.serviceWorker.ready; }).then(check).catch(function () {});
+  });
+})();
+</script>""" % json.dumps(FONT_CSS)
+
+page = f"""<!doctype html>
+<html lang="sq">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="{SKY}">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Heronjtë">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>:root{{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}}</style>
+{head_part.strip()}
+</head>
+<body>
+{body_part.strip()}
+{register}
+</body>
+</html>
+"""
+io.open(os.path.join(OUT, "index.html"), "w", encoding="utf-8", newline="\n").write(page)
+
+core = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png",
+        "./icon-maskable-512.png", "./apple-touch-icon.png"]
+sw = """// Offline cache for Heronjtë e Vegjël. A new VERSION replaces the old cache on the next online visit.
+const VERSION = %(version)s;
+const CORE = %(core)s;
+const FONT_CSS = %(font)s;
+
+self.addEventListener('install', event => {
+  event.waitUntil((async () => {
+    const cache = await caches.open(VERSION);
+    await cache.addAll(CORE);
+    try {
+      const res = await fetch(FONT_CSS);
+      if (res.ok) {
+        const css = await res.clone().text();
+        await cache.put(FONT_CSS, res);
+        const urls = Array.from(css.matchAll(/url\\((https:\\/\\/fonts\\.gstatic\\.com[^)]+)\\)/g), m => m[1]);
+        await Promise.all(urls.map(u => fetch(u).then(r => r.ok ? cache.put(u, r) : null).catch(() => null)));
+      }
+    } catch (e) { /* fonts fall back to system fonts if this fails */ }
+    await self.skipWaiting();
+  })());
+});
+
+self.addEventListener('activate', event => {
+  event.waitUntil((async () => {
+    for (const key of await caches.keys()) if (key !== VERSION) await caches.delete(key);
+    await self.clients.claim();
+    for (const c of await self.clients.matchAll()) c.postMessage('offline-ready');
+  })());
+});
+
+self.addEventListener('fetch', event => {
+  const req = event.request;
+  if (req.method !== 'GET') return;
+  event.respondWith((async () => {
+    const cache = await caches.open(VERSION);
+    if (req.mode === 'navigate') {
+      // Online: fresh page (and refresh the cached copy). Offline: the cached page.
+      try {
+        const fresh = await fetch(req);
+        if (fresh.ok) await cache.put('./index.html', fresh.clone());
+        return fresh;
+      } catch (e) {
+        return (await cache.match('./index.html')) || Response.error();
+      }
+    }
+    const hit = await cache.match(req);
+    if (hit) return hit;
+    try {
+      const res = await fetch(req);
+      const url = new URL(req.url);
+      if (res.ok && (url.origin === self.location.origin || /^fonts\\.(googleapis|gstatic)\\.com$/.test(url.hostname))) {
+        await cache.put(req, res.clone());
+      }
+      return res;
+    } catch (e) {
+      return Response.error();
+    }
+  })());
+});
+""" % {"version": json.dumps(version), "core": json.dumps(core), "font": json.dumps(FONT_CSS)}
+io.open(os.path.join(OUT, "sw.js"), "w", encoding="utf-8", newline="\n").write(sw)
+
+manifest = {
+    "name": "Heronjtë e Vegjël",
+    "short_name": "Heronjtë",
+    "description": "Lojë aventure në shqip për fëmijë: prindi tregon, fëmijët hedhin zarin.",
+    "lang": "sq",
+    "start_url": "./",
+    "scope": "./",
+    "display": "fullscreen",
+    "display_override": ["fullscreen", "standalone"],
+    "orientation": "any",
+    "background_color": SKY,
+    "theme_color": SKY,
+    "icons": [
+        {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+        {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
+        {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"},
+    ],
+}
+io.open(os.path.join(OUT, "manifest.webmanifest"), "w", encoding="utf-8", newline="\n").write(
+    json.dumps(manifest, ensure_ascii=False, indent=2))
+
+
+def icon(size, die_frac, rounded_bg):
+    """A tilted die showing five, on a sun, on the game's sky blue. Drawn at 4x, then downsampled."""
+    s = size * 4
+    img = Image.new("RGBA", (s, s), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    if rounded_bg:
+        d.rounded_rectangle([0, 0, s - 1, s - 1], radius=int(s * 0.22), fill=SKY)
+    else:
+        d.rectangle([0, 0, s, s], fill=SKY)
+    r = s * die_frac * 0.78
+    d.ellipse([s / 2 - r, s / 2 - r, s / 2 + r, s / 2 + r], fill=SUN, outline=INK, width=max(2, int(s * 0.018)))
+
+    die_px = int(s * die_frac)
+    pad = int(die_px * 0.12)
+    layer = Image.new("RGBA", (die_px + pad * 2, die_px + pad * 2), (0, 0, 0, 0))
+    ld = ImageDraw.Draw(layer)
+    bw = max(3, int(die_px * 0.055))
+    shadow = int(die_px * 0.07)
+    box = [pad, pad, pad + die_px, pad + die_px]
+    ld.rounded_rectangle([box[0], box[1] + shadow, box[2], box[3] + shadow], radius=int(die_px * 0.2), fill=INK)
+    ld.rounded_rectangle(box, radius=int(die_px * 0.2), fill="#FFFFFF", outline=INK, width=bw)
+    pr = die_px * 0.085
+    for i, (gx, gy) in enumerate([(0.27, 0.27), (0.73, 0.27), (0.5, 0.5), (0.27, 0.73), (0.73, 0.73)]):
+        cx, cy = pad + die_px * gx, pad + die_px * gy
+        rr = pr * (1.25 if i == 2 else 1)
+        ld.ellipse([cx - rr, cy - rr, cx + rr, cy + rr], fill=BERRY if i == 2 else INK)
+    layer = layer.rotate(-10, resample=Image.BICUBIC, expand=True)
+    img.alpha_composite(layer, (int((s - layer.width) / 2), int((s - layer.height) / 2)))
+    return img.resize((size, size), Image.LANCZOS)
+
+
+icon(192, 0.56, True).save(os.path.join(OUT, "icon-192.png"))
+icon(512, 0.56, True).save(os.path.join(OUT, "icon-512.png"))
+icon(512, 0.46, False).save(os.path.join(OUT, "icon-maskable-512.png"))
+icon(180, 0.56, False).convert("RGB").save(os.path.join(OUT, "apple-touch-icon.png"))
+print("built", version, "->", OUT)
