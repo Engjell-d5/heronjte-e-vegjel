@@ -1,7 +1,10 @@
 """Build the installable, offline copy of TiKodo Aventurat from the artifact page.
 
-Usage: python build_pwa.py <source index.html> <output folder>
+Usage: python build_pwa.py <source index.html> <output folder> [--gate=<product slug>]
 Writes index.html, sw.js, manifest.webmanifest and PNG icons into the output folder.
+
+--gate is for the copy hosted on the TiKodo platform (app.tikodo.al/aventurat/, see
+build_platform.py): the page opens only for an account that has redeemed the box code.
 """
 import glob
 import hashlib
@@ -14,6 +17,7 @@ import sys
 from PIL import Image, ImageDraw
 
 SRC, OUT = sys.argv[1], sys.argv[2]
+GATE = next((a.split("=", 1)[1] for a in sys.argv[3:] if a.startswith("--gate=")), None)
 os.makedirs(OUT, exist_ok=True)
 
 FONT_CSS = ("https://fonts.googleapis.com/css2?family=Andika:wght@400;700"
@@ -33,17 +37,16 @@ models = sorted(glob.glob(os.path.join(OUT, "models", "*.glb")))
 pics = sorted(glob.glob(os.path.join(OUT, "img", "heroes", "*.webp")))
 back = os.path.join(OUT, "img", "card-back.webp")
 boards = sorted(glob.glob(os.path.join(OUT, "img", "board-*.webp")))
-brand = sorted(glob.glob(os.path.join(OUT, "img", "brand", "*.webp")))
+brand = sorted(glob.glob(os.path.join(OUT, "img", "brand", "*.svg")) + glob.glob(os.path.join(OUT, "img", "brand", "*.webp")))
 art_files = pics + ([back] if os.path.exists(back) else []) + boards + brand
 digest = hashlib.sha1(src.encode("utf-8"))
 for m in models + art_files:
     with open(m, "rb") as f:
         digest.update(f.read())
-version = "heronjte-" + digest.hexdigest()[:10]
 art_map = {os.path.splitext(os.path.basename(p))[0]: "img/heroes/" + os.path.basename(p) for p in pics}
 board_map = {os.path.basename(p)[len("board-"):-len(".webp")]: "img/" + os.path.basename(p) for p in boards}
-# TiKodo logo files (build/brand.py makes them): tikodo-logo -> logo, tikodo-robot -> robot.
-brand_map = {os.path.basename(p)[len("tikodo-"):-len(".webp")]: "img/brand/" + os.path.basename(p) for p in brand}
+# TiKodo logo files (build/brand.py copies them): tikodo-logo -> logo, tikodo-robot -> robot.
+brand_map = {os.path.splitext(os.path.basename(p))[0][len("tikodo-"):]: "img/brand/" + os.path.basename(p) for p in brand}
 art_script = "<script>window.HERO_ART = window.HERO_ART || %s;%s window.BOARDS = window.BOARDS || %s; window.TIKODO = window.TIKODO || %s;</script>" % (
     json.dumps(art_map, separators=(",", ":")),
     " window.CARD_BACK = window.CARD_BACK || 'img/card-back.webp';" if os.path.exists(back) else "",
@@ -65,10 +68,71 @@ register = """<script>
 })();
 </script>""" % json.dumps(FONT_CSS)
 
+# The account check for the platform copy. It runs before anything is drawn: the page stays hidden
+# until the API says this account owns the game (box code, PRO or admin). A device that passed once
+# opens straight away, also offline; the check still runs when online and can close it again.
+# Login is the platform's own: the JWT the app keeps in localStorage (or the tikodo_token cookie).
+gate = "" if not GATE else """<style>html.tk-gate body{visibility:hidden}html.tk-gate{background:%(sky)s}
+.tk-gate-msg{visibility:visible;position:fixed;inset:0;display:grid;place-items:center;padding:24px;text-align:center;font:600 1.15rem/1.5 system-ui,sans-serif;color:%(ink)s;background:%(sky)s}</style>
+<script>
+(function () {
+  var SLUG = %(slug)s, LOJA = 'aventurat', OK = 'tikodo_gate_' + SLUG;
+  var root = document.documentElement;
+  root.classList.add('tk-gate');
+  var API = window.TIKODO_API || (/(^|\\.)tikodo\\.al$/.test(location.hostname)
+    ? 'https://api.tikodo.al' : location.protocol + '//' + location.hostname + ':3001');
+  var activate = '/aktivizo?loja=' + LOJA;
+  function open() { root.classList.remove('tk-gate'); }
+  function remembered() { try { return localStorage.getItem(OK) === '1'; } catch (e) { return false; } }
+  function remember(v) { try { v ? localStorage.setItem(OK, '1') : localStorage.removeItem(OK); } catch (e) {} }
+  function token() {
+    try { var t = localStorage.getItem('auth_token'); if (t) return t; } catch (e) {}
+    var m = document.cookie.match(/(?:^|;\\s*)tikodo_token=([^;]+)/);
+    return m ? decodeURIComponent(m[1]) : '';
+  }
+  function say(text) {
+    var show = function () {
+      var d = document.createElement('div');
+      d.className = 'tk-gate-msg';
+      d.textContent = text;
+      document.body.appendChild(d);
+    };
+    document.body ? show() : document.addEventListener('DOMContentLoaded', show);
+  }
+  var t = token();
+  if (!t) { remember(false); location.replace(activate); return; }
+  if (remembered()) open();
+  fetch(API + '/user/product-access/' + SLUG, { headers: { Authorization: 'Bearer ' + t } })
+    .then(function (r) {
+      if (r.status === 401) {
+        // Expired login. Drop it first (as the app does on a 401), or the app's login page would
+        // try it, get another 401 and lose the way back here.
+        remember(false);
+        try { localStorage.removeItem('auth_token'); } catch (e) {}
+        location.replace('/login?redirect=' + encodeURIComponent(activate));
+        return;
+      }
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json().then(function (d) {
+        if (d && d.access) { remember(true); open(); }
+        else { remember(false); location.replace(activate); }
+      });
+    })
+    .catch(function () {
+      if (!remembered()) say('Lidhuni me internetin herën e parë që hapni lojën. Pastaj ajo punon edhe pa internet.');
+    });
+})();
+</script>""" % {"slug": json.dumps(GATE), "sky": SKY, "ink": INK}
+
+# The cache name changes whenever the page, a model, a picture or the account check changes.
+digest.update(gate.encode("utf-8"))
+version = "heronjte-" + digest.hexdigest()[:10]
+
 page = f"""<!doctype html>
 <html lang="sq">
 <head>
 <meta charset="utf-8">
+{gate}
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="{SKY}">
 <meta name="mobile-web-app-capable" content="yes">
@@ -218,4 +282,5 @@ icon(192, 0.56, True).save(os.path.join(OUT, "icon-192.png"))
 icon(512, 0.56, True).save(os.path.join(OUT, "icon-512.png"))
 icon(512, 0.46, False).save(os.path.join(OUT, "icon-maskable-512.png"))
 icon(180, 0.56, False).convert("RGB").save(os.path.join(OUT, "apple-touch-icon.png"))
-print("built", version, "->", OUT, "with", len(models), "3D models and", len(art_files), "pictures")
+print("built", version, "->", OUT, "with", len(models), "3D models and", len(art_files), "pictures",
+      "(account check: %s)" % GATE if GATE else "")

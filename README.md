@@ -30,13 +30,13 @@ How the kids shape the story:
 
 ## TiKodo branding
 
-The game is part of TiKodo ("Teknologjia për Fëmijë", tikodo.al) and keeps its own storybook look, with TiKodo's marks on top: the logo on the cover and on the card backs, the robot and the name "TiKodo Aventurat" at the top of every printed page, and a "Një lojë nga TiKodo" line on the cover. The logo files come from the TiKodo website; to make them again:
+The game is part of TiKodo ("Teknologjia për Fëmijë", tikodo.al) and keeps its own storybook look, with TiKodo's marks on top: the logo on the cover and on the card backs, the robot and the name "TiKodo Aventurat" at the top of every printed page, and a "Një lojë nga TiKodo" line on the cover. The logo files are the TiKodo platform's own SVG logos; to copy them again after a brand change:
 
 ```
-python build/brand.py ../tikodo_platform/packages/website/public
+python build/brand.py ../tikodo_platform/packages/app/public
 ```
 
-That writes `img/brand/tikodo-logo.webp` and `img/brand/tikodo-robot.webp`; the build caches them for offline play. The game does not use the "D&D" name: the knight/wizard set is **⚔️ Heronjtë e legjendave** and its adventures are **⚔️ Misionet e legjendave**.
+That writes `img/brand/tikodo-logo.svg` and `img/brand/tikodo-robot.svg`; the build caches them for offline play. The game does not use the "D&D" name: the knight/wizard set is **⚔️ Heronjtë e legjendave** and its adventures are **⚔️ Misionet e legjendave**.
 
 ## Character pictures
 
@@ -77,3 +77,15 @@ python build/build_pwa.py build/game.html .
 ```
 
 Commit and push; the service worker version changes with the page, so tablets pick up the new version on their next online visit.
+
+## The copy on TiKodo (app.tikodo.al/aventurat/)
+
+The boxed game comes with a one-time code. On TiKodo the game opens only for an account that has typed that code at `app.tikodo.al/aktivizo?loja=aventurat` (PRO accounts and admins get in too). Anyone else is sent to that page; a device that opened it once keeps working offline.
+
+That copy is built from the same `build/game.html` into the platform repo, with the account check added:
+
+```
+python build/build_platform.py ../tikodo_platform/packages/app/public/aventurat
+```
+
+Then commit the `packages/app/public/aventurat/` folder in `tikodo_platform`; it goes live with the platform's next deploy. The account check asks the platform API (`GET /user/product-access/tikodo-aventurat`), so the product with slug `tikodo-aventurat` must exist there, linked to a PRO chapter, with codes made in the admin's Products page.
