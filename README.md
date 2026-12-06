@@ -1,15 +1,41 @@
 # Heronjtë e Vegjël
 
-An Albanian dice-adventure game for small children (3–5). A parent narrates like a D&D game master; the kids pick heroes, decide what their hero does, roll the die and choose the path. Ten adventures, each a little different every time.
+An Albanian dice-adventure game for small children (3–5). A parent narrates like a D&D game master; the kids pick heroes, decide what their hero does, roll the die and choose the path. Thirteen adventures, each a little different every time.
+
+Two ways to play, as tabs on the hero and adventure screens:
+- **🐾 Heronjtë e vegjël:** animal heroes, a robot, a superhero and a prince, with ten storybook adventures.
+- **⚔️ D&D:** kid versions of the classic classes (knight, wizard, elf ranger, ninja rogue, bard, dwarf) and three D&D missions that start in a tavern: kobolds who took the festival pies (with a mimic chest), a wizard's tower (stone golem, door riddle, runaway spellbook) and a dragon's mountain (griffon, jelly cube, a dragon afraid of the dark). The giant's castle appears in both tabs.
 
 How the kids shape the story:
-- **Encounters:** "what does your hero do?" Each approach shows how hard it is (🎲 2+, 3+, 4+). A low roll is a funny "Oops!", then the other child helps and it works.
+- **Encounters:** "what does your hero do?" Each approach shows how hard it is (🎲 2+, 3+, 4+) and what kind of check it is (💪 strength, 🧠 wits, ❤️ heart). A low roll is a funny "Oops!", then the other child helps and it works.
 - **Together (2 players):** both kids roll and keep the better die (🎲🎲 4+).
 - **Hero powers:** every hero's power works on 2+; once per adventure, twice from level 3, three times from level 5.
 - **The bag:** every adventure starts with a 🧪 magic drink (+2 to a roll) and a 🍀 lucky clover (roll twice, keep the better). Successes can turn up more as loot, a 6 finds a 💎, and things collected early (fruit, carrots, shells, fish, honey, a bone…) unlock a sure-fire option later.
 - **Levels:** each child's hero goes up a level after every finished adventure (saved on the device).
 
 **Play:** https://engjell-d5.github.io/heronjte-e-vegjel/
+
+## Printing for the table
+
+**🖨️ Karta për printim** on the adventures screen prints everything for playing at the table, on A4. Each page has a **Printo** tick, so you print only what you need. The cards are trading cards (63 × 88 mm, nine per page) with a frame coloured by the hero's strength:
+- **Hero cards:** with the hero's picture, or blank for the child to draw their own (a switch at the top; a drawing made in the game always wins).
+- **Adventure characters:** Pufi, Toli the innkeeper, the kobold, the mimic, the golem, the griffon, the jelly cube and Zjarrmi the dragon.
+- **Magic items and bag items:** to hand out during play.
+- **Card backs:** the "Heronjtë e Vegjël" back. Print that page on the other side of each card sheet; the grid is centred, so it lines up either way.
+- **Boards:** the 🐾 world map and the ⚔️ D&D map, each over a whole page. At every step of the adventure the heroes move one stone forward.
+- **Stand-up figures:** every hero and adventure character as a fold-over paper figure (3 × 4 cm) to move on the board.
+- **Rules:** a one-page guide for the narrator.
+
+## Character pictures
+
+The heroes and adventure characters were drawn with Gemini in one shared style (white background, thick navy outline). The originals live in `art/`, named after the character (`Luani.jpg`, `Kalorësi.jpg`, `Kubi i peltes.jpg`, …; `Mbrapa.jpg` is the card back, `Harta.jpg` and `Harta DnD.jpg` are the boards). They stay out of git because they are large; the folder sits in OneDrive. To add or replace a picture, drop it into `art/` and run:
+
+```
+python build/art.py
+python build/build_pwa.py build/game.html .
+```
+
+`art.py` makes the white around each character see-through, trims it and writes small WebP files to `img/heroes/` (the card back and boards go to `img/`); those are committed and cached for offline play. The game shows a character's picture on the cards, the hero picker and in the scenes, and falls back to its emoji when there is no picture.
 
 ## 3D characters and AR
 

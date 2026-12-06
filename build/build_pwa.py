@@ -28,11 +28,23 @@ head_part, body_part = src.split('<div id="app">', 1)
 body_part = '<div id="app">' + body_part
 # 3D characters (build/3d exports them to <output>/models). A changed model also changes VERSION.
 models = sorted(glob.glob(os.path.join(OUT, "models", "*.glb")))
+# Pictures of the heroes and adventure characters (build/art.py makes them), the back of the cards
+# and the printable boards. All of them are cached for offline play.
+pics = sorted(glob.glob(os.path.join(OUT, "img", "heroes", "*.webp")))
+back = os.path.join(OUT, "img", "card-back.webp")
+boards = sorted(glob.glob(os.path.join(OUT, "img", "board-*.webp")))
+art_files = pics + ([back] if os.path.exists(back) else []) + boards
 digest = hashlib.sha1(src.encode("utf-8"))
-for m in models:
+for m in models + art_files:
     with open(m, "rb") as f:
         digest.update(f.read())
 version = "heronjte-" + digest.hexdigest()[:10]
+art_map = {os.path.splitext(os.path.basename(p))[0]: "img/heroes/" + os.path.basename(p) for p in pics}
+board_map = {os.path.basename(p)[len("board-"):-len(".webp")]: "img/" + os.path.basename(p) for p in boards}
+art_script = "<script>window.HERO_ART = window.HERO_ART || %s;%s window.BOARDS = window.BOARDS || %s;</script>" % (
+    json.dumps(art_map, separators=(",", ":")),
+    " window.CARD_BACK = window.CARD_BACK || 'img/card-back.webp';" if os.path.exists(back) else "",
+    json.dumps(board_map, separators=(",", ":")))
 
 register = """<script>
 (function () {
@@ -63,6 +75,7 @@ page = f"""<!doctype html>
 <link rel="icon" href="icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>:root{{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}}</style>
+{art_script}
 {head_part.strip()}
 </head>
 <body>
@@ -76,6 +89,7 @@ io.open(os.path.join(OUT, "index.html"), "w", encoding="utf-8", newline="\n").wr
 core = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png",
         "./icon-maskable-512.png", "./apple-touch-icon.png"]
 core += ["./models/" + os.path.basename(m) for m in models]
+core += ["./" + os.path.relpath(p, OUT).replace(os.sep, "/") for p in art_files]
 sw = """// Offline cache for Heronjtë e Vegjël. A new VERSION replaces the old cache on the next online visit.
 const VERSION = %(version)s;
 const CORE = %(core)s;
@@ -200,4 +214,4 @@ icon(192, 0.56, True).save(os.path.join(OUT, "icon-192.png"))
 icon(512, 0.56, True).save(os.path.join(OUT, "icon-512.png"))
 icon(512, 0.46, False).save(os.path.join(OUT, "icon-maskable-512.png"))
 icon(180, 0.56, False).convert("RGB").save(os.path.join(OUT, "apple-touch-icon.png"))
-print("built", version, "->", OUT, "with", len(models), "3D models")
+print("built", version, "->", OUT, "with", len(models), "3D models and", len(art_files), "pictures")

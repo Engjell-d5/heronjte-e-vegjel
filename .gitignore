@@ -2,3 +2,6 @@
 build/3d/.forge-workspace/
 build/3d/*.png
 __pycache__/
+
+# Gemini originals of the character pictures (large; build/art.py turns them into img/)
+art/

@@ -82,6 +82,14 @@ button{font:inherit;color:inherit}
 .prop.hero.party .pi{animation:party .8s ease-in-out infinite}
 .prop.hero.party:nth-of-type(2n) .pi{animation-delay:.2s}
 .prop.hopping{transition:left .34s ease-out,top .34s ease-out}
+.prop.ontop{z-index:4}
+/* hero pictures (img/heroes): sized like the emoji they stand in for */
+.hpic{display:inline-block;width:1.15em;height:1.15em;object-fit:contain;vertical-align:-.22em;pointer-events:none;-webkit-user-drag:none;user-select:none}
+.prop .hpic{width:1.25em;height:1.25em;vertical-align:bottom}
+.hero-c .he .hpic{width:1.55em;height:1.55em;vertical-align:bottom}
+.hc-e .hpic{width:1.5em;height:1.5em}
+.mc-e .hpic{width:1.45em;height:1.45em;vertical-align:middle}
+.turn .te .hpic{width:1.3em;height:1.3em;vertical-align:middle}
 .prop.moving{transition:left 1.2s ease-in-out,top 1.2s ease-in-out}
 .prop.approach{transition:left 1s ease,top 1s ease,font-size 1s ease}
 .prop.shy .pi{opacity:.55;transform:scale(.85);transition:opacity .6s,transform .6s}
@@ -186,7 +194,8 @@ button{font:inherit;color:inherit}
 .panel{display:flex;flex-direction:column;gap:12px;min-width:0}
 @media (min-width:760px) and (min-aspect-ratio:1/1),(min-width:560px) and (min-aspect-ratio:3/2){
   .scene{grid-template-columns:minmax(0,1.45fr) minmax(300px,1fr);grid-template-rows:minmax(0,1fr)}
-  .stage{min-height:0}
+  /* a long panel (the end screen with medals) must not stretch the scene below the screen */
+  .stage{min-height:0;max-height:calc(100vh - 90px);max-height:calc(100dvh - 90px);position:sticky;top:10px}
 }
 
 .story{background:var(--card);border:3px solid var(--ink);border-radius:22px;box-shadow:0 5px 0 var(--ink);overflow:hidden}
@@ -322,7 +331,7 @@ button{font:inherit;color:inherit}
 .team-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center}
 .tr-l{font-family:var(--font-display);font-weight:800;color:var(--ink-soft)}
 .mini-card{display:flex;align-items:center;gap:8px;background:var(--card);border:3px solid var(--ink);border-radius:16px;box-shadow:0 4px 0 var(--ink);padding:6px 12px 6px 6px;cursor:pointer;font-family:var(--font-display);text-align:left}
-.mini-card img,.mini-card .mc-e{width:48px;height:48px;border-radius:10px;border:2px solid var(--ink);object-fit:cover;background:#FFFFFF;display:grid;place-items:center;font-family:var(--font-emoji);font-size:1.8rem;flex:none}
+.mini-card > img,.mini-card .mc-e{width:48px;height:48px;border-radius:10px;border:2px solid var(--ink);object-fit:cover;background:#FFFFFF;display:grid;place-items:center;font-family:var(--font-emoji);font-size:1.8rem;flex:none}
 .mc-t{display:flex;flex-direction:column;line-height:1.15}
 .mc-n{font-weight:800;font-size:1.05rem}
 .mc-l{font-size:.8rem;color:var(--ink-soft);font-weight:700}
@@ -345,6 +354,10 @@ button{font:inherit;color:inherit}
 .tool{flex:1 1 90px;font-family:var(--font-display);font-weight:800;font-size:.95rem;padding:.45em .6em;min-height:44px;background:var(--card);border:2.5px solid var(--ink);border-radius:12px;box-shadow:0 3px 0 var(--ink);cursor:pointer}
 .tool[aria-pressed="true"]{background:var(--sun)}
 .hc-stats{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.htabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.htab{font-family:var(--font-display);font-weight:800;font-size:1.05rem;min-height:44px;padding:.35em 1em;background:var(--card);border:3px solid var(--ink);border-radius:999px;box-shadow:0 4px 0 var(--ink);cursor:pointer}
+.htab[aria-pressed="true"]{background:var(--sun)}
+.hero-c .hk{font-family:var(--font-body);font-weight:700;font-size:.78rem;color:var(--ink-soft);margin-top:-2px}
 .hero-c .hs{font-size:.78rem;font-weight:800;background:var(--sun-pale);border:2px solid var(--ink);border-radius:999px;padding:0 .5em;margin:2px 0}
 .opt.strong{background:linear-gradient(180deg,#FFFFFF,#FFF0B8);box-shadow:0 6px 0 var(--ink),0 0 0 3px var(--sun)}
 .strchip{font-family:var(--font-display);font-weight:800;background:var(--sun);border:2px solid var(--ink);border-radius:999px;padding:.05em .6em;margin-right:4px}
@@ -365,25 +378,66 @@ button{font:inherit;color:inherit}
 .printview > .who{align-items:flex-start}
 .pnote{margin:0;color:var(--ink-soft);max-width:46ch}
 .psheet{background:var(--card);border:3px solid var(--ink);border-radius:18px;padding:12px}
-.psheet h3{margin:0 0 8px;font-family:var(--font-display);font-weight:800}
+.psheet h3{margin:0 0 8px;font-family:var(--font-display);font-weight:800;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+/* choose which pages to print */
+.pick{font-family:var(--font-body);font-weight:700;font-size:.95rem;display:inline-flex;align-items:center;gap:6px;cursor:pointer;background:var(--sun-pale);border:2px solid var(--ink);border-radius:999px;padding:3px 12px 3px 8px}
+.pick input{width:20px;height:20px;margin:0;accent-color:var(--ink)}
+.psheet.skip > :not(h3){opacity:.35}
+.pnote2{margin:0 0 8px;color:var(--ink-soft);font-size:.95rem}
+/* stand-up figures: cut out, fold at the dotted lines (the middle fold is the top of the head), open the feet */
+.pstands{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:10px 8px}
+.stand{container-type:inline-size;aspect-ratio:30/108;display:grid;grid-template-rows:14fr 40fr 40fr 14fr;border:2px solid var(--ink);border-radius:3cqw;overflow:hidden;background:#FFFFFF;font-family:var(--font-display);color:var(--ink)}
+.st-tab{background:var(--fr);display:grid;place-items:center;border-top:1.5px dashed var(--ink);min-height:0}
+.st-tab span{font-weight:800;font-size:11cqw;line-height:1.1;background:#FFFBF0;border:.8cqw solid var(--ink);border-radius:999px;padding:1.5cqw 5cqw;white-space:nowrap;max-width:90cqw;overflow:hidden}
+.st-fig{position:relative;background:radial-gradient(circle at 50% 60%,#FFFFFF 55%,var(--tint) 100%);display:grid;place-items:end center;padding:4cqw 4cqw 1.5cqw;min-height:0;overflow:hidden}
+.st-fig img{width:100%;height:100%;object-fit:contain;object-position:50% 100%}
+.st-e{font-family:var(--font-emoji);font-size:66cqw;line-height:1.1}
+.st-fig.up{border-top:1.5px dashed var(--ink)}
+.stand .up{transform:rotate(180deg)}
+/* the board: a Gemini map, printed over a whole A4 page */
+.bmap{position:relative;border:3px solid var(--ink);border-radius:16px;overflow:hidden;background:#FFFFFF}
+.bmap img{display:block;width:100%;height:auto}
 .pcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
-.pcard{aspect-ratio:63/88;border:3px solid var(--ink);border-radius:14px;background:#FFFFFF;display:flex;flex-direction:column;overflow:hidden;font-family:var(--font-display);color:var(--ink)}
-.hero-p .pc-head{display:flex;align-items:center;gap:6px;padding:6px 8px;font-weight:800;border-bottom:3px solid var(--ink)}
-.s-f .pc-head{background:#FFD6DC}.s-m .pc-head{background:#D4E4FF}.s-z .pc-head{background:#FFF0B3}
-.pc-e{font-family:var(--font-emoji);font-size:1.4em;line-height:1}
-.pc-pic{flex:1;min-height:0;margin:6px 8px;border:2px dashed #9AA0BF;border-radius:10px;display:grid;place-items:center;overflow:hidden}
-.pc-pic img{width:100%;height:100%;object-fit:contain}
-.pc-pic span{color:#8A90AE;font-size:.8em;text-align:center;padding:4px}
-.pc-line{padding:1px 8px;font-size:.78em;font-weight:700}
-.pc-line:last-child{padding-bottom:7px}
-.pc-line u{display:inline-block;min-width:58%;border-bottom:1.5px solid var(--ink);text-decoration:none}
-.lvlbox{display:inline-block;width:.95em;height:.95em;border:1.5px solid var(--ink);border-radius:3px;margin-right:2px;vertical-align:middle}
-.lvlbox.on{background:var(--sun)}
-.item-p{align-items:center;justify-content:center;gap:6px;text-align:center;padding:8px}
-.item-p .pc-big{font-family:var(--font-emoji);font-size:3.2em;line-height:1}
-.item-p b{font-size:1.05em}
-.item-p span{font-size:.78em;font-weight:700;color:var(--ink-soft)}
-.item-p.magic{background:linear-gradient(180deg,#FFFFFF,#FFF4CC)}
+.pcard{aspect-ratio:63/88;display:flex;flex-direction:column;overflow:hidden;font-family:var(--font-display);color:var(--ink)}
+/* Trading-card look. Sizes inside use cqw (1% of the card's width), so screen and the 63 mm print match. */
+.tcard{container-type:inline-size;position:relative;padding:3.4cqw;border:2px solid var(--ink);border-radius:5.5cqw;background:var(--fr)}
+.tcard::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(118deg,rgba(255,255,255,0) 0 9cqw,rgba(255,255,255,.28) 9cqw 11.5cqw);pointer-events:none}
+.s-f{--fr:linear-gradient(140deg,#FF9AA8,#E8456B 46%,#FF8A3D);--tint:#FFE1E7}
+.s-m{--fr:linear-gradient(140deg,#8EC5FF,#4D6FE8 46%,#A07BEA);--tint:#E1EBFF}
+.s-z{--fr:linear-gradient(140deg,#FFE57A,#FFB82E 46%,#FF8F4A);--tint:#FFF1C2}
+.k-magic{--fr:linear-gradient(140deg,#D9B3FF,#9B6BE0 46%,#FFC83D);--tint:#F3E8FF}
+/* the back of the cards: the Gemini pattern with the game's name on a plate (real text, so ë stays right) */
+.pback{position:relative;container-type:inline-size;border-radius:5.5cqw;overflow:hidden;background:#FFFFFF}
+.pback .bk{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pback .brand{position:absolute;left:12.5%;right:12.5%;top:9.5%;background:#FFFBF0;border:.7cqw solid var(--ink);border-radius:6cqw;padding:2.4cqw 1cqw 3.6cqw;text-align:center;box-shadow:0 1.4cqw 0 var(--ink);font-family:var(--font-display);font-weight:900;font-size:12.2cqw;line-height:1}
+.pback .brand .w{display:block;white-space:nowrap}
+.pback .brand .l{color:var(--c);text-shadow:.55cqw 0 0 var(--ink),-.55cqw 0 0 var(--ink),0 .55cqw 0 var(--ink),0 -.55cqw 0 var(--ink),.4cqw .4cqw 0 var(--ink),-.4cqw -.4cqw 0 var(--ink),.4cqw -.4cqw 0 var(--ink),-.4cqw .4cqw 0 var(--ink),0 1.1cqw 0 var(--ink)}
+.pback .tag{position:absolute;left:50%;bottom:9.5%;transform:translateX(-50%);white-space:nowrap;background:var(--sun);border:.6cqw solid var(--ink);border-radius:999px;padding:.8cqw 4cqw;font-family:var(--font-display);font-weight:800;font-size:5.6cqw;color:var(--ink)}
+.k-npc{--fr:linear-gradient(140deg,#9FE3F0,#3BA7C9 46%,#5CCB6E);--tint:#E0F4FA}
+.k-bag{--fr:linear-gradient(140deg,#B9F0A8,#4FB862 46%,#2FA39A);--tint:#E2F7E4}
+.tc-in{position:relative;z-index:1;flex:1;min-height:0;display:flex;flex-direction:column;gap:1.7cqw;background:#FFFBF0;border:1.5px solid var(--ink);border-radius:3.6cqw;padding:2.8cqw;font-size:6.3cqw;line-height:1.15}
+.tc-top{display:flex;align-items:center;justify-content:space-between;gap:1.5cqw}
+.tc-name{font-weight:900;font-size:1.2em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tc-str{flex:none;width:1.55em;height:1.55em;display:grid;place-items:center;border-radius:50%;background:var(--tint);border:1.5px solid var(--ink);font-family:var(--font-emoji);font-size:.95em;line-height:1}
+.tc-art{position:relative;flex:1;min-height:0;border:1.5px solid var(--ink);border-radius:2.8cqw;background:radial-gradient(circle at 50% 50%,#FFFFFF 55%,var(--tint) 100%);display:grid;place-items:center;overflow:hidden}
+.tc-art img{width:100%;height:100%;object-fit:contain;background:#FFFFFF}
+.tc-art img.art{background:none;padding:2.5cqw}
+.ptoggle{display:flex;gap:8px;flex-wrap:wrap}
+.tc-art .hint{color:#9AA0BF;font-size:.78em;font-weight:700;text-align:center;padding:0 8cqw}
+.tc-badge{position:absolute;left:2cqw;bottom:2cqw;width:1.85em;height:1.85em;display:grid;place-items:center;border-radius:50%;background:#FFFFFF;border:1.5px solid var(--ink);font-family:var(--font-emoji);font-size:.95em;line-height:1}
+.tc-type{align-self:center;font-size:.64em;font-weight:800;background:var(--tint);border:1.2px solid var(--ink);border-radius:999px;padding:.08em .9em;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.tc-row{display:flex;align-items:center;gap:.35em;font-size:.74em;padding:.12em 0;border-bottom:1px dashed #CFC6AE}
+.tc-row .ri{flex:none;width:1.45em;height:1.45em;display:grid;place-items:center;border-radius:50%;background:var(--tint);border:1.2px solid var(--ink);font-family:var(--font-emoji);font-size:.88em;line-height:1}
+.tc-row b{flex:1;min-width:0;font-weight:800}
+.tc-row .rv{flex:none;font-size:.86em;font-weight:800;background:var(--ink);color:#FFFFFF;border-radius:999px;padding:.08em .55em;white-space:nowrap}
+.tc-nm{font-size:.74em;font-weight:700;white-space:nowrap}
+.tc-nm u{display:inline-block;width:72%;border-bottom:1.5px solid var(--ink);text-decoration:none;overflow:hidden;text-overflow:ellipsis;vertical-align:bottom}
+.tc-foot{display:flex;align-items:center;justify-content:space-between;gap:1cqw;font-size:.6em;font-weight:800;color:var(--ink-soft)}
+.tc-stars{font-family:"Segoe UI Symbol","Apple Symbols","Noto Sans Symbols 2",sans-serif;font-size:1.45em;letter-spacing:.04em;color:var(--ink);line-height:1}
+.tc-stars .on{color:#F2A900;font-style:normal}
+.tc-stars i{font-style:normal}
+.icard .tc-art .big{font-family:var(--font-emoji);font-size:3.3em;line-height:1}
+.icard .tc-text{text-align:center;font-size:.8em;font-weight:800;background:var(--tint);border:1.2px solid var(--ink);border-radius:2.4cqw;padding:.35em .4em}
 .prules ul{font-size:.95rem;margin:0 0 6px;padding-left:1.2em}
 .prules h3{margin:10px 0 2px}
 @media print{
@@ -395,7 +449,15 @@ button{font:inherit;color:inherit}
   .bar,.pop,.printview > .who{display:none !important}
   .printview{display:block}
   .psheet{border:0;border-radius:0;padding:0;break-after:page;page-break-after:always}
-  .psheet:last-child{break-after:auto;page-break-after:auto}
+  .psheet:last-child,.psheet.plast{break-after:auto;page-break-after:auto}
+  .pick{display:none !important}
+  .psheet.skip{display:none !important}
+  .pnote2{font-size:9pt;margin:0 0 2mm}
+  .pstands{grid-template-columns:repeat(6,30mm);gap:3mm 2mm;justify-content:center}
+  .stand{width:30mm;height:108mm;aspect-ratio:auto;border-width:.35mm}
+  /* the landscape map is turned to fill the portrait page, so it prints the same in every browser */
+  .bmap{width:178mm;height:264mm;margin:0 auto;border-width:.4mm;border-radius:4mm}
+  .bmap img{position:absolute;left:50%;top:50%;width:264mm;height:178mm;max-width:none;object-fit:cover;transform:translate(-50%,-50%) rotate(90deg)}
   .psheet h3{font-size:10pt;color:#666}
   .pcards{grid-template-columns:repeat(3,63mm);gap:2mm;justify-content:center}
   .pcard{width:63mm;height:88mm;aspect-ratio:auto;font-size:11pt;border-width:2px}
@@ -514,6 +576,7 @@ button{font:inherit;color:inherit}
       <ul>
         <li>Ju jeni tregimtari. Lexoni me zë kartën e bardhë; shiriti i verdhë «Për tregimtarin» është vetëm për ju.</li>
         <li>Fëmijët zgjedhin heroin dhe aventurën, ose prekin «Surprizë». Shkruani emrat e tyre, që secili të ketë nivelin e vet.</li>
+        <li>Heronjtë vijnë në dy grupe: «🐾 Heronjtë e vegjël» (kafshë, robot, princ) dhe «⚔️ Heronjtë e D&D» (kalorës, magjistar, elf, ninxha, bard, xhuxh). Te aventurat, «⚔️ Misionet D&D» fillojnë në bujtinë, si një lojë e vërtetë D&D.</li>
         <li>Një aventurë zgjat rreth 10 minuta. Nëse loja mbyllet përgjysmë, në faqen e parë prekni «▶ Vazhdo aventurën».</li>
         <li>Me zar të vërtetë: në faqen e aventurave prekni «🎲 Zari». Pastaj fëmija hedh zarin në tavolinë dhe prek numrin që ra.</li>
       </ul>
@@ -526,7 +589,7 @@ button{font:inherit;color:inherit}
       <ul>
         <li>Pyetni: «Çfarë bën heroi yt?» dhe lexoni zgjedhjet me zë.</li>
         <li>🎲 3+ do të thotë që zari duhet të bjerë 3 ose më shumë. Sa më i vogël numri, aq më e lehtë.</li>
-        <li>Çdo hero ka një pikë të fortë: 💪 Forcë, 🧠 Mençuri ose ❤️ Zemër. Zgjedhjet që i përshtaten kanë shenjën «+1» dhe i shtojnë zarit 1.</li>
+        <li>Çdo hero ka një pikë të fortë: 💪 Forcë, 🧠 Mençuri ose ❤️ Zemër. Shenja te zgjedhja tregon llojin e provës; kur përputhet me heroin, ka «+1» dhe i shton zarit 1.</li>
         <li>«Pa zar» do të thotë që përdoret diçka nga çanta, dhe ia dalin menjëherë.</li>
         <li>🤝 Bashkë me shokun (dy fëmijë): hidhen dy zare dhe mbahet më i madhi.</li>
         <li>⚡ Fuqia e heroit ia del me 2 ose më shumë. Përdoret një herë në aventurë; dy herë nga niveli 3, tri herë nga niveli 5.</li>
@@ -588,8 +651,25 @@ button{font:inherit;color:inherit}
     { id: 'dino', e: '🦖', name: 'Dinozauri', power: 'Bishti i fortë', act: n => `${n} tund bishtin e madh: Bum, bum!` },
     { id: 'supr', e: '🦸‍♂️', name: 'Superheroi', power: 'Fluturimi', act: n => `${n} fluturon si superhero: Uuush!` },
     { id: 'robo', e: '🤖', name: 'Roboti', power: 'Dritat magjike', act: n => `${n} bën bip-bup dhe ndez dritat!` },
-    { id: 'prnc', e: '🤴', name: 'Princi', power: 'Mburoja e fortë', act: n => `${n} ngre mburojën: Përpara!` }
+    { id: 'prnc', e: '🤴', name: 'Princi', power: 'Mburoja e fortë', act: n => `${n} ngre mburojën: Përpara!` },
+    // Kid versions of the classic D&D classes (the «⚔️ Heronjtë e D&D» tab).
+    { id: 'kalo', e: '🤺', name: 'Kalorësi', cls: 'Luftëtar', power: 'Shpata që shkëlqen', act: n => `${n} ngre shpatën që shkëlqen: Për miqtë e mi!` },
+    { id: 'elfi', e: '🧝‍♂️', name: 'Elfi', cls: 'Shigjetar', power: 'Shigjeta e yjeve', act: n => `${n} lëshon shigjetën e yjeve: Fiuuu!` },
+    { id: 'ninx', e: '🥷', name: 'Ninxha', cls: 'Fshehtak', power: 'Hapat e heshtur', act: n => `${n} ecën pa zë, në majë të gishtave: Shhh!` },
+    { id: 'bard', e: '👨‍🎤', name: 'Bardi', cls: 'Muzikant', power: 'Kënga magjike', act: n => `${n} këndon këngën magjike: La-la-laaa!` },
+    { id: 'xhux', e: '🧔', name: 'Xhuxhi', cls: 'Mbrojtës', power: 'Çekiçi i fortë', act: n => `${n} godet tokën me çekiçin e fortë: Dum, dum!` }
   ];
+  // Two sets of heroes on the pick screen. The wizard belongs to both.
+  const HERO_SETS = [
+    { id: 'kids', label: '🐾 Heronjtë e vegjël', ids: ['luan', 'tigr', 'magj', 'dino', 'supr', 'robo', 'prnc'] },
+    { id: 'dnd', label: '⚔️ Heronjtë e D&D', ids: ['kalo', 'magj', 'elfi', 'ninx', 'bard', 'xhux'],
+      lead: 'Si në D&D: çdo hero ka klasën e vet.' }
+  ];
+  // The set a hero belongs to; for the wizard (in both) the set chosen last time.
+  const setOf = id => {
+    const sets = HERO_SETS.filter(t => t.ids.indexOf(id) >= 0);
+    return sets.length === 1 ? sets[0].id : (S.heroSet || load().heroSet || 'kids');
+  };
   const COLORS = [
     { id: 'red', col: '#EE4B5E', label: 'E kuqe', room: '#FFD6DC' },
     { id: 'yellow', col: '#FFC83D', label: 'E verdhë', room: '#FFF0B3' },
@@ -618,13 +698,31 @@ button{font:inherit;color:inherit}
   ];
   const NUM = ['zero', 'një', 'dy', 'tre', 'katër', 'pesë', 'gjashtë', 'shtatë', 'tetë'];
   const H = id => HEROES.find(h => h.id === id) || HEROES[0];
+  // Pictures of the heroes (and of Pufi), made by build/art.py and listed by the build in window.HERO_ART.
+  // Where a picture is missing the emoji stays.
+  const ART = window.HERO_ART || {};
+  const pic = (id, fallback) => ART[id] ? `<img class="hpic" src="${ART[id]}" alt="" draggable="false">` : fallback;
+  const heroE = id => pic(id, H(id).e);
+  // Adventure characters: a picture in the scenes and a printed card each, once art/ has a picture of them.
+  const NPCS = [
+    { id: 'pufi', e: '🐲', name: 'Pufi', q: 'yll', role: 'Dragoi i vogël', text: 'Shoku ynë me krahë. Kërkon yllin e tij të artë.' },
+    { id: 'toli', e: '👨‍🍳', name: 'Toli', q: 'bujtina', role: 'Bujtinari', text: 'Bën byrekët më të mirë të festës.' },
+    { id: 'kobold', e: '🦎', name: 'Koboldi', q: 'bujtina', role: 'Hardhucë e vogël', text: 'Do vetëm një ftesë për festën.' },
+    { id: 'mimik', e: '🧰', name: 'Mimiku', q: 'bujtina', role: 'Arka e gjallë', text: 'Ham-ham! I pëlqejnë biskotat.' },
+    { id: 'golem', e: '🗿', name: 'Golemi', q: 'kulla', role: 'Rojtari i kullës', text: 'I madh si mal, i butë si qengj.' },
+    { id: 'grifon', e: '🦅', name: 'Grifoni', q: 'dragoi', role: 'Gjysmë shqiponjë, gjysmë luan', text: 'Mban mbi shpinë vetëm heronjtë e vërtetë.' },
+    { id: 'pelte', e: '🧊', name: 'Kubi i peltes', q: 'dragoi', role: 'Roja i dragoit', text: 'Blob-blob! Kërcen si trampolinë.' },
+    { id: 'zjarrmi', e: '🐉', name: 'Zjarrmi', q: 'dragoi', role: 'Dragoi i malit', text: 'Ka frikë nga errësira, ndaj i do fenerët.' }
+  ];
+  const npcE = id => { const n = NPCS.find(x => x.id === id); return pic(id, n ? n.e : '❓'); };
+  const pufiE = () => npcE('pufi');
   // Each hero has one strength (like a D&D ability). Matching approaches get +1 on the die.
   const STR = {
     f: { e: '💪', name: 'Forcë', praise: 'Sa i fortë!' },
     m: { e: '🧠', name: 'Mençuri', praise: 'Sa i zgjuar!' },
     z: { e: '❤️', name: 'Zemër', praise: 'Sa zemër e madhe!' }
   };
-  const HERO_STR = { luan: 'f', tigr: 'f', dino: 'f', magj: 'm', robo: 'm', supr: 'z', prnc: 'z' };
+  const HERO_STR = { luan: 'f', tigr: 'f', dino: 'f', magj: 'm', robo: 'm', supr: 'z', prnc: 'z', kalo: 'f', xhux: 'f', ninx: 'm', elfi: 'z', bard: 'z' };
   const heroStr = p => STR[HERO_STR[p.heroId] || 'f'];
   // Which strength each encounter approach uses: quest.scene.option.
   const STR_OF = {
@@ -757,7 +855,7 @@ button{font:inherit;color:inherit}
   const groundItems = (e, spots) => spots.map(([x, y]) => `<span class="item" style="left:${x}%;top:${y}%">${e}</span>`).join('');
   const treeHTML = e => `<div class="tree" style="left:40%"><span class="trunk"></span><span class="crown"></span>${groundItems(e, [[30, 22], [58, 16], [76, 36], [46, 40], [22, 50], [62, 56]])}</div>`;
   const rbProp = (x, y, s) => prop('🌈', x, y, s, { cls: 'rb', piStyle: `filter:grayscale(${(1 - (S.rb || 0) / 5).toFixed(2)})` });
-  const ridersHTML = () => `<i class="riders">${S.players.map(p => H(p.heroId).e).join('')}</i>`;
+  const ridersHTML = () => `<i class="riders">${S.players.map(p => heroE(p.heroId)).join('')}</i>`;
   const friendProp = (x, y, s) => prop(S.path === 'turtle' ? '🐢' : '🦔', x, y, s, { anim: 'bob2' });
   const doorHTML = (d, x) => `<button class="door" type="button" data-door="${d.id}" style="left:${x}%;--c:${d.col}" aria-label="Dera ${d.label.toLowerCase()}"><span class="door-in"></span><span class="leaf"><i class="pane"></i><i class="knob"></i></span></button>`;
   const giftHTML = (d, x) => `<button class="door gift" type="button" data-door="${d.id}" style="left:${x}%;--c:${d.col}" aria-label="Dhurata ${d.label.toLowerCase()}"><span class="shine"></span><span class="box"></span><span class="lid"><i class="bow">🎀</i></span></button>`;
@@ -818,6 +916,26 @@ button{font:inherit;color:inherit}
   }
   const cloudStone = ([x, y], rx) => `<ellipse cx="${(x * 1.6).toFixed(1)}" cy="${y + 0.6}" rx="${rx || 7}" ry="2.8" fill="#FFFFFF" stroke="#232C5E" stroke-width="0.6"/>`;
 
+  // Backdrop parts for the D&D missions.
+  const PLANKS = (() => { let d = ''; for (let x = 10; x < 160; x += 10) d += `M${x} 0 V80 `; return `<path d="${d}" stroke="#A86F42" stroke-width=".7"/>`; })();
+  const TAVERN = PLANKS + '<rect y="8" width="160" height="4" fill="#7A4A2A"/>' +
+    '<rect x="14" y="22" width="26" height="20" rx="2" fill="#2B3A78" stroke="#6B4024" stroke-width="2"/><path d="M27 22 V42 M14 32 H40" stroke="#6B4024" stroke-width="1.2"/><circle cx="20" cy="27" r="1" fill="#FFF6C8"/><circle cx="21" cy="38" r=".8" fill="#FFF6C8"/><circle cx="34" cy="27" r="2.4" fill="#FFF6C8"/>' +
+    '<ellipse cx="132" cy="70" rx="34" ry="22" fill="#FFB347" opacity=".35"/><path d="M112 80 V38 H152 V80Z" fill="#9A9490" stroke="#232C5E" stroke-width=".8"/><rect x="108" y="34" width="48" height="5" fill="#7A4A2A" stroke="#232C5E" stroke-width=".6"/><path d="M120 80 V58 Q132 46 144 58 V80Z" fill="#2B1C14"/><path d="M123 80 Q125 68 131 62 Q133 71 137 65 Q142 72 141 80Z" fill="#FF8A2B"/><path d="M127 80 Q129 72 132 69 Q135 74 136 80Z" fill="#FFD23D"/>' +
+    '<rect y="80" width="160" height="20" fill="#7A4A2A"/><path d="M0 86 H160 M0 93 H160" stroke="#68401F" stroke-width=".8"/>';
+  const SHELF = x => {
+    const cols = ['#EE4B5E', '#FFC83D', '#4D8EF7', '#5CCB6E', '#B07AE6'];
+    let h = `<rect x="${x}" y="30" width="30" height="50" fill="#6B4429" stroke="#232C5E" stroke-width=".7"/>`;
+    [34, 50, 66].forEach(y => {
+      for (let i = 0; i < 6; i++) h += `<rect x="${x + 2 + i * 4.4}" y="${y + 2 + (i % 2)}" width="3.4" height="${10 - (i % 2)}" fill="${cols[(i + y) % 5]}"/>`;
+      h += `<rect x="${x}" y="${y + 12}" width="30" height="1.6" fill="#4A2E1B"/>`;
+    });
+    return h;
+  };
+  const COINS = [[70, 94], [86, 90], [118, 91], [134, 95], [96, 86], [110, 87], [60, 97], [146, 97]]
+    .map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="2.2" ry="1.2" fill="#FFE07A" stroke="#B5831E" stroke-width=".4"/>`).join('');
+  const torches = () => prop('🔥', 16, 48, 6, { anim: 'sway' }) + prop('🔥', 84, 48, 6, { anim: 'sway' });
+  const GREEN_CAT = 'filter:hue-rotate(80deg) saturate(1.6)';
+
   const BD = {
     meadow: () => svg(sky('gM', '#7CCDF3', '#D7F2FF') + hills),
     fork: () => svg(sky('gF', '#7CCDF3', '#D7F2FF') + hills + '<path d="M66 100 L75 82 L38 64 L45 61 L80 76 L116 61 L123 64 L85 82 L94 100Z" fill="#F3D69E"/>'),
@@ -852,7 +970,11 @@ button{font:inherit;color:inherit}
     storm: () => svg(sky('gSt', '#7F8FA8', '#C8D3E0') + hills + FARM),
     mud: () => svg(sky('gMd', '#8ED3F4', '#DDF3FF') + hills + '<ellipse cx="72" cy="90" rx="44" ry="9" fill="#8A5A36" stroke="#6B4429" stroke-width=".8"/><ellipse cx="58" cy="88" rx="7" ry="1.6" fill="#A87449"/><ellipse cx="92" cy="92" rx="5" ry="1.2" fill="#A87449"/>'),
     corn: () => svg(sky('gCo', '#8ED3F4', '#DDF3FF') + '<rect y="52" width="160" height="48" fill="#A8D46A"/>' + CORN + '<path d="M8 100 C30 90 56 94 76 84 C100 74 126 80 150 70" stroke="#D9B26F" stroke-width="7" fill="none" stroke-linecap="round"/>'),
-    deep: () => svg(sky('gDp', '#3FB4E3', '#0D3F7D') + '<path d="M20 0 L40 0 L12 100 L-8 100Z M80 0 L96 0 L82 100 L62 100Z M130 0 L146 0 L152 100 L134 100Z" fill="#FFFFFF" opacity=".08"/><path d="M0 86 C40 80 120 84 160 82 V100 H0Z" fill="#E8D19A"/><path d="M12 100 C8 90 16 84 10 74 C6 66 14 60 10 52" stroke="#2FA35A" stroke-width="2.4" fill="none"/><path d="M148 100 C152 90 144 84 150 74 C154 66 146 60 150 52" stroke="#2FA35A" stroke-width="2.4" fill="none"/><path d="M30 100 C28 94 34 90 30 84" stroke="#3FBF6A" stroke-width="2" fill="none"/><path d="M132 100 C130 94 136 90 132 84" stroke="#3FBF6A" stroke-width="2" fill="none"/>')
+    deep: () => svg(sky('gDp', '#3FB4E3', '#0D3F7D') + '<path d="M20 0 L40 0 L12 100 L-8 100Z M80 0 L96 0 L82 100 L62 100Z M130 0 L146 0 L152 100 L134 100Z" fill="#FFFFFF" opacity=".08"/><path d="M0 86 C40 80 120 84 160 82 V100 H0Z" fill="#E8D19A"/><path d="M12 100 C8 90 16 84 10 74 C6 66 14 60 10 52" stroke="#2FA35A" stroke-width="2.4" fill="none"/><path d="M148 100 C152 90 144 84 150 74 C154 66 146 60 150 52" stroke="#2FA35A" stroke-width="2.4" fill="none"/><path d="M30 100 C28 94 34 90 30 84" stroke="#3FBF6A" stroke-width="2" fill="none"/><path d="M132 100 C130 94 136 90 132 84" stroke="#3FBF6A" stroke-width="2" fill="none"/>'),
+    tavern: () => svg('<rect width="160" height="100" fill="#C08350"/>' + TAVERN),
+    dungeon: () => svg('<defs><pattern id="pDg" width="16" height="8" patternUnits="userSpaceOnUse"><path d="M0 0 H16 M0 4 H16 M4 0 V4 M12 4 V8" stroke="#4C5375" stroke-width="0.8" fill="none"/></pattern></defs><rect width="160" height="100" fill="#666E92"/><rect width="160" height="84" fill="url(#pDg)"/><path d="M56 84 V46 Q80 20 104 46 V84Z" fill="#2A2E48"/><path d="M56 46 Q80 20 104 46" stroke="#4C5375" stroke-width="2" fill="none"/><rect y="84" width="160" height="16" fill="#474D6B"/><path d="M0 90 H160 M0 95 H160" stroke="#3A3F5A" stroke-width=".8"/>'),
+    tower: () => svg('<rect width="160" height="100" fill="#4F3F96"/><rect width="160" height="6" fill="#3E3080"/>' + SHELF(8) + SHELF(122) + '<circle cx="80" cy="26" r="15" fill="#1B2358" stroke="#E8C66A" stroke-width="1.6"/><path d="M80 11 V41 M65 26 H95" stroke="#E8C66A" stroke-width="1"/><circle cx="73" cy="20" r="1" fill="#FFFFFF"/><circle cx="88" cy="32" r=".9" fill="#FFFFFF"/><circle cx="87" cy="19" r="2.2" fill="#FFF6C8"/><rect y="80" width="160" height="20" fill="#2E2566"/><ellipse cx="80" cy="91" rx="42" ry="6" fill="#C8324F" opacity=".85"/><ellipse cx="80" cy="91" rx="34" ry="4.4" fill="none" stroke="#FFC83D" stroke-width=".8"/>'),
+    lair: () => svg('<rect width="160" height="100" fill="#3A2B52"/><path d="M6 100 V46 Q80 -8 154 46 V100Z" fill="#56427A"/><ellipse cx="30" cy="60" rx="8" ry="4" fill="#6A5592"/><ellipse cx="128" cy="52" rx="9" ry="4" fill="#6A5592"/><path d="M0 88 Q80 80 160 88 V100 H0Z" fill="#2B2040"/><ellipse cx="104" cy="96" rx="52" ry="9" fill="#D9A22E"/><ellipse cx="104" cy="92" rx="36" ry="6.5" fill="#F2C744"/><ellipse cx="104" cy="89" rx="18" ry="3.4" fill="#FFE07A"/>' + COINS)
   };
 
   function sizeStage(st) { const r = st.getBoundingClientRect(); if (!r.width) return; st.style.setProperty('--u', (Math.min(r.width, r.height * 1.6) / 100).toFixed(2) + 'px'); }
@@ -938,7 +1060,7 @@ button{font:inherit;color:inherit}
   function markActive(on) { $$('.prop.hero').forEach((el, i) => el.classList.toggle('active', on !== false && i === S.turn)); }
   function heroesHTML(pos) {
     pos = pos || [[12, 96], [24, 96]];
-    return S.players.map((p, i) => prop(H(p.heroId).e, (pos[i] || pos[0])[0], (pos[i] || pos[0])[1], 12, { cls: 'hero', attrs: `id="hero${i}"` })).join('');
+    return S.players.map((p, i) => prop(heroE(p.heroId), (pos[i] || pos[0])[0], (pos[i] || pos[0])[1], 12, { cls: 'hero', attrs: `id="hero${i}"` })).join('');
   }
   function heroSpot() { const h = $('#hero0'); return h ? [parseFloat(h.style.left), parseFloat(h.style.top) - 16] : [15, 60]; }
   // 3D models of some characters (made with lowpoly-forge, see build/3d).
@@ -994,7 +1116,7 @@ button{font:inherit;color:inherit}
   }
   function turnHTML(p, text) {
     const L = levelOf(p);
-    return `<div class="turn" id="turn"><span class="te" aria-hidden="true">${H(p.heroId).e}</span><span class="tt">${text}</span><span class="lvl" title="Niveli ${L}">Niv. ${L}</span></div>`;
+    return `<div class="turn" id="turn"><span class="te" aria-hidden="true">${heroE(p.heroId)}</span><span class="tt">${text}</span><span class="lvl" title="Niveli ${L}">Niv. ${L}</span></div>`;
   }
   // The difficulty strip: faces that win are green, so a 5-year-old can see "3 or more".
   const dcHTML = (dc, chip) => `<div class="dcs" id="dcs"><span class="dcl">Duhet ${dc} ose më shumë:</span>${chip ? `<span class="strchip">${chip}</span>` : ''}${[1, 2, 3, 4, 5, 6].map(k => `<i class="${k >= dc ? 'ok' : ''}" data-k="${k}">${k}</i>`).join('')}</div>`;
@@ -1241,19 +1363,19 @@ button{font:inherit;color:inherit}
       scenes: {
         intro: { kind: 'next', bg: 'meadow', step: -1, heroPos: [[13, 96], [25, 96]],
           build: () => sunHTML() + cloudsHTML() + prop('🏡', 20, 64, 14) + prop('🌳', 7, 68, 13) + prop('🌳', 90, 66, 16) + prop('🌷', 38, 96, 6) + prop('🌼', 73, 97, 6) +
-            prop('🐲', 62, 93, 26, { attrs: 'id="pufi"', inner: '<i class="tear">💧</i>' }),
+            prop(pufiE(), 62, 93, 26, { attrs: 'id="pufi"', inner: '<i class="tear">💧</i>' }),
           text: () => 'Ky është Pufi, një dragua i vogël. Pufi është i mërzitur, sepse ylli i tij i artë ka humbur! Le ta ndihmojmë ta gjejë.',
           tip: 'Bëni zërin e Pufit që qan: «Buu-huu, ylli im!» Pastaj pyetini fëmijët: A do ta ndihmojmë?',
           button: 'Po! Le të nisemi!', next: 'orchard', model: 'pufi' },
         orchard: { kind: 'roll', bg: 'meadow', step: 0, heroPos: [[8, 96], [19, 96]],
-          build: () => sunHTML() + cloudsHTML() + treeHTML(fruit().e) + prop('🧺', 68, 95, 12, { attrs: 'id="basket"' }) + prop('🐲', 88, 94, 16, { attrs: 'id="pufi"', anim: 'bob2' }),
+          build: () => sunHTML() + cloudsHTML() + treeHTML(fruit().e) + prop('🧺', 68, 95, 12, { attrs: 'id="basket"' }) + prop(pufiE(), 88, 94, 16, { attrs: 'id="pufi"', anim: 'bob2' }),
           text: () => `Pufi ka uri. Ja një pemë plot me ${fruit().many}! Hidh zarin për të mbledhur ${fruit().many}.`,
           tip: () => `Pyetini: Sa ${fruit().many} shihni në pemë? Numërojini bashkë me gisht.`,
           fx: { type: 'collect', wiggle: 'pufi' }, gain: ['fruit'],
           win: (n, p) => `${act(p)} Mblodhëm ${n === 1 ? 'një ' + fruit().one : numW(n, true) + ' ' + fruit().many}! Pufi ${n === 1 ? 'e' : 'i'} ha: njam, njam! Disa ${fruit().many} i ruajmë në çantë.`,
           tipAfter: () => `Bëni sikur hani ${fruit().many} bashkë: njam, njam!`, next: 'fork' },
         fork: { kind: 'choice', bg: 'fork', step: 1, heroPos: [[34, 97], [66, 97]],
-          build: () => sunHTML() + cloudsHTML() + prop('🌲', 14, 60, 10) + prop('🌲', 22, 58, 12) + prop('🌲', 30, 61, 9) + prop('🌉', 80, 62, 16) + prop('🐲', 50, 97, 14, { anim: 'bob2' }),
+          build: () => sunHTML() + cloudsHTML() + prop('🌲', 14, 60, 10) + prop('🌲', 22, 58, 12) + prop('🌲', 30, 61, 9) + prop('🌉', 80, 62, 16) + prop(pufiE(), 50, 97, 14, { anim: 'bob2' }),
           text: () => 'Rruga ndahet më dysh. Nga të shkojmë? Nëpër pyll apo mbi urë?',
           tip: 'Lërini fëmijët të zgjedhin. Pyetini: Pse e duan atë rrugë?',
           options: [{ id: 'forest', e: '🌲', label: 'Nëpër pyll', to: 'forest' }, { id: 'bridge', e: '🌉', label: 'Mbi urë', to: 'bridge' }] },
@@ -1274,7 +1396,7 @@ button{font:inherit;color:inherit}
           after: async () => wiggle('#bear'),
           tipAfter: 'Jepini njëri-tjetrit një përqafim ariu!', next: 'river' },
         bridge: { kind: 'enc', bg: 'bridge', step: 1, heroPos: [[7, 77], [16, 77]],
-          build: () => prop('🌷', 4, 77, 5) + prop('🌷', 95, 77, 6) + prop('🦆', 84, 98, 7, { anim: 'bob' }) + prop('🐲', 78, 34, 13, { anim: 'bob' }) + prop('🐊', 50, 101, 19, { attrs: 'id="croc"' }),
+          build: () => prop('🌷', 4, 77, 5) + prop('🌷', 95, 77, 6) + prop('🦆', 84, 98, 7, { anim: 'bob' }) + prop(pufiE(), 78, 34, 13, { anim: 'bob' }) + prop('🐊', 50, 101, 19, { attrs: 'id="croc"' }),
           text: () => 'Nën urë jeton krokodili Kroki. Ai ruan urën dhe thotë: «Kush do të kalojë, duhet të më bëjë të lumtur!»',
           tip: 'Bëni zërin e Krokit. Pastaj pyetini fëmijën: Çfarë e bën të lumtur një krokodil?',
           options: [
@@ -1289,7 +1411,7 @@ button{font:inherit;color:inherit}
           after: async () => { const d = $('#croc .pi'); if (d) d.classList.add('dance'); },
           tipAfter: 'Kërceni bashkë si Kroki!', next: 'river' },
         river: { kind: 'roll', bg: 'river', step: 2, heroPos: [[9, 97], [19, 98]],
-          build: () => prop('🐟', 42, 80, 6, { anim: 'leap' }) + prop('🐟', 72, 76, 5, { anim: 'leap2' }) + prop('🌳', 12, 47, 9) + prop('🌼', 30, 48, 4) + prop('🐲', 86, 34, 12, { anim: 'bob' }),
+          build: () => prop('🐟', 42, 80, 6, { anim: 'leap' }) + prop('🐟', 72, 76, 5, { anim: 'leap2' }) + prop('🌳', 12, 47, 9) + prop('🌼', 30, 48, 4) + prop(pufiE(), 86, 34, 12, { anim: 'bob' }),
           text: () => 'Ja një lumë i gjerë! Duhet të kërcejmë mbi gurë. Hidh zarin!',
           tip: 'Ngrihuni dhe kërceni bashkë në vend: hop, hop, hop!',
           fx: { type: 'hop', stones: RIVER_STONES, finals: [[84, 54], [93, 54]] },
@@ -1303,14 +1425,14 @@ button{font:inherit;color:inherit}
           tip: 'Bëni zërin e kafshës bashkë me fëmijët!',
           taken: 'E morëm çelësin e artë! Tani mund të hapim portën e malit.', takenTip: 'Pyetini: Ku ta ruajmë çelësin? Në xhep?', next: 'tunnel' },
         tunnel: { kind: 'roll', bg: 'tunnel', step: 4, heroPos: [[12, 97], [24, 97]],
-          build: () => '<div class="glow"></div>' + prop('🐲', 84, 96, 14, { anim: 'bob2' }),
+          build: () => '<div class="glow"></div>' + prop(pufiE(), 84, 96, 14, { anim: 'bob2' }),
           text: () => 'Me çelësin e artë hapim portën e malit. Brenda është një tunel i errët. Hidh zarin për të thirrur xixëllonjat!',
           tip: 'Flisni me pëshpëritje, si në një tunel të errët.',
           fx: { type: 'lights', extra: 14, lit: true },
           win: (n, p) => `${act(p)} ${n === 1 ? 'Erdhi një xixëllonjë!' : `Erdhën ${numW(n, true)} xixëllonja!`} Pastaj vijnë edhe shumë të tjera. Tuneli ndriçohet!`,
           tipAfter: 'Lëvizni gishtat si xixëllonja që fluturojnë!', next: 'mountain' },
         mountain: { kind: 'team', bg: 'mountain', step: 5, heroPos: [[12, 97], [24, 97]],
-          build: () => prop('⭐', 50, 40, 11, { cls: 'lost', attrs: 'id="lostStar"' }) + `<div class="bigcloud" id="cloud">${cloudSVG()}</div>` + prop('🐲', 84, 96, 15, { attrs: 'id="pufi"' }),
+          build: () => prop('⭐', 50, 40, 11, { cls: 'lost', attrs: 'id="lostStar"' }) + `<div class="bigcloud" id="cloud">${cloudSVG()}</div>` + prop(pufiE(), 84, 96, 15, { attrs: 'id="pufi"' }),
           text: t => 'Në majë të malit është një re e madhe gri. Reja e ka fshehur yllin e Pufit! Reja është e mërzitur. Le ta bëjmë të qeshë! ' + (t ? 'Hidhni zarin, një nga një.' : 'Hidh zarin dy herë.'),
           tip: 'Kur reja qesh, gudulisni pak fëmijët!',
           sound: () => Snd.giggle(),
@@ -1324,7 +1446,7 @@ button{font:inherit;color:inherit}
           win: p => `${act(p)} Ha-ha-ha! Reja qesh aq shumë, sa ylli i artë bie poshtë!`,
           tipAfter: 'Qeshni me zë të lartë si reja: ha-ha-ha!', next: 'end' },
         end: { kind: 'end', bg: 'night', step: 6, heroPos: () => two() ? [[24, 97], [76, 97]] : [[26, 97]],
-          build: () => twinkles(24) + prop('🌙', 86, 28, 10) + confetti(34) + prop('🐲', 50, 68, 26, { anim: 'fly', attrs: 'id="pufi"', inner: '<i class="held">⭐</i>' }),
+          build: () => twinkles(24) + prop('🌙', 86, 28, 10) + confetti(34) + prop(pufiE(), 50, 68, 26, { anim: 'fly', attrs: 'id="pufi"', inner: '<i class="held">⭐</i>' }),
           text: () => 'Pufi e gjeti yllin e tij! Ai fluturon lart në qiell dhe ylli shkëlqen përsëri.',
           tip: 'Duartrokitni të gjithë! Pyetini: Cila pjesë ju pëlqeu më shumë?', model: 'pufi' }
       }
@@ -2109,9 +2231,279 @@ button{font:inherit;color:inherit}
           text: () => 'Vendosim tri perlat në kurorën e Mbretit Oktapod. Kurora shkëlqen dhe i gjithë deti ndriçohet me ngjyra! Mbreti na përqafon me tetë krahë njëherësh.',
           tip: 'Përqafohuni me shumë krahë, si oktapodi!' }
       }
+    },
+
+    // ---------- D&D missions (the «⚔️ Misionet D&D» tab) ----------
+    bujtina: {
+      id: 'bujtina', e: '🥧', title: 'Byrekët e Bujtinës', blurb: 'Koboldët e vegjël morën byrekët e festës.', start: 'intro', dnd: true,
+      trail: () => ['🗺️', '🕸️', pathIcon('smell', '👃', 'crystal', '💎'), '📦', '🦎', '🥧'],
+      scenes: {
+        intro: { kind: 'next', bg: 'tavern', step: -1, heroPos: [[12, 97], [24, 97]],
+          build: () => prop('📜', 30, 50, 9, { anim: 'sway' }) + prop(npcE('toli'), 56, 96, 24, { anim: 'bob2' }),
+          text: () => 'Çdo aventurë e madhe fillon në një bujtinë! Ne jemi te bujtina «Dragoi i Gëzuar». Bujtinari Toli është i mërzitur: «Koboldët e vegjël vodhën të gjithë byrekët e festës!» Koboldët janë hardhuca të vogla që flasin. A e pranojmë misionin?',
+          tip: 'Si në D&D: secili fëmijë prezanton heroin e vet me zë, p.sh. «Unë jam Ardi, kalorësi!» Pastaj pyetini: A e pranoni misionin?',
+          button: 'Po! E pranojmë misionin!', next: 'map' },
+        map: { kind: 'roll', bg: 'forest', step: 0, heroPos: [[8, 97], [18, 97]],
+          build: () => prop('🌲', 34, 62, 14) + prop('🌲', 62, 58, 16) + prop('🌲', 90, 64, 13) + prop('🍪', 76, 95, 6, { cls: 'hide', attrs: 'id="crumb"' }),
+          text: () => 'Toli na jep një hartë. Koboldët lanë gjurmë të vogla në pyll. Hidh zarin për t’i ndjekur!',
+          tip: 'Ecni me hapa të vegjël si koboldët: tip-tip-tip! Numëroni hapat bashkë.',
+          fx: { type: 'hop', stones: [[22, 96], [34, 94], [46, 96], [58, 94]], finals: [[66, 96], [76, 96]] },
+          after: () => { const c = $('#crumb'); if (c) c.classList.add('show'); }, gain: ['cookie'],
+          win: (n, p) => `${act(p)} Ndoqëm gjurmët deri te një shpellë. Para saj, një kobold ka harruar një biskotë. E fusim në çantë!`,
+          next: 'web' },
+        web: { kind: 'enc', bg: 'dungeon', step: 1, heroPos: [[12, 97], [24, 97]],
+          build: () => torches() + prop('🕸️', 66, 74, 30, { attrs: 'id="web"' }) + prop('🦇', 86, 26, 8, { anim: 'bob2' }),
+          text: () => 'Hyrja e shpellës është e mbyllur me një rrjetë të madhe ngjitëse. Një lakuriq nate i vogël, Lili, na shikon nga lart. Si kalojmë?',
+          tip: 'Kjo është një «provë», si në D&D. Shenjat te zgjedhjet tregojnë llojin e provës: 💪 forcë, 🧠 mençuri, ❤️ zemër. Pyetini fëmijën: Çfarë bën heroi yt?',
+          options: [
+            { id: 'jump', e: '🦘', label: 'Kërce mbi rrjetë', dc: 4, str: 'f', fx: { type: 'jumps' },
+              win: 'Hop! Kërcyem lart mbi rrjetë si kangurë.', oops: 'Hop… dhe mbetëm ngjitur te rrjeta si miza! Qeshim dhe shkëputemi: plop!' },
+            { id: 'look', e: '🔍', label: 'Gjej fijen e fshehtë', dc: 3, str: 'm',
+              win: 'Gjetëm fijen e fshehtë, e tërhoqëm, dhe e gjithë rrjeta ra si perde!', oops: 'Tërhoqëm fijen e gabuar dhe rrjeta na ngjiti flokët! Hi-hi.' },
+            { id: 'bat', e: '🦇', label: 'Pyet lakuriqin Lili', dc: 2, str: 'z',
+              win: 'Lili buzëqesh: «Ka një rrugë të vogël anash!» dhe na e tregon.', oops: 'Lili flinte kokëposhtë dhe nuk na dëgjoi. Zzz… E pyesim përsëri.' }
+          ],
+          powerWin: 'Rrjeta bie poshtë: shuuush!',
+          resolve: 'Hymë në shpellë.',
+          after: async () => { const w = $('#web'); if (w) { w.style.transition = 'opacity .6s'; w.style.opacity = '0'; } await sleep(RM ? 100 : 600); },
+          next: 'fork' },
+        fork: { kind: 'choice', bg: 'dungeon', step: 2, heroPos: [[34, 97], [66, 97]],
+          build: () => torches() + prop('🥧', 22, 62, 8, { anim: 'bob' }) + prop('💎', 78, 62, 8, { anim: 'glint' }),
+          text: () => 'Shpella ndahet në dy tunele. Nga njëri vjen erë byreku, nga tjetri shkëlqejnë kristale. Nga shkojmë?',
+          tip: 'Lërini fëmijët të vendosin si grup, si në D&D. Pyetini: Pse zgjodhët atë rrugë?',
+          options: [{ id: 'smell', e: '👃', label: 'Ndiq erën e byrekut', to: 'smell' }, { id: 'crystal', e: '💎', label: 'Te kristalet', to: 'crystal' }] },
+        smell: { kind: 'roll', bg: 'dungeon', step: 2, heroPos: [[10, 97], [22, 97]],
+          build: () => torches() + prop('🍯', 84, 94, 9, { cls: 'hide', attrs: 'id="honeyJar"' }),
+          text: () => 'Hmmm, sa erë e mirë! Hidh zarin për të nuhatur rrugën drejt byrekëve!',
+          tip: 'Nuhatni ajrin bashkë: snif-snif! Pyetini: Çfarë ere ka byreku?',
+          fx: { type: 'float', items: ['💨', '🥧'] },
+          after: () => { const j = $('#honeyJar'); if (j) j.classList.add('show'); }, gain: ['honey'],
+          win: (n, p) => `${act(p)} Nuhatëm ${n === 1 ? 'një herë' : numW(n, true) + ' herë'}: snif! Era na çon te një kavanoz mjalti që koboldët harruan. E fusim në çantë!`,
+          next: 'mimic' },
+        crystal: { kind: 'roll', bg: 'dungeon', step: 2, heroPos: [[10, 97], [22, 97]],
+          build: () => '<div class="glow"></div>',
+          text: () => 'Tuneli është plot kristale që flenë në errësirë. Hidh zarin për t’i ndezur!',
+          tip: 'Numëroni me gisht kristalet që ndizen!',
+          fx: { type: 'lights', items: ['💎'], size: 6, glow: 'rgba(140,200,255,.95)', lit: true, area: [26, 88, 30, 80] }, gain: ['dust'],
+          win: (n, p) => `${act(p)} ${n === 1 ? 'U ndez një kristal!' : `U ndezën ${numW(n)} kristale!`} Ato lënë pluhur yjesh në çantën tonë.`,
+          next: 'mimic' },
+        mimic: { kind: 'enc', bg: 'dungeon', step: 3, heroPos: [[12, 97], [24, 97]],
+          build: () => torches() + (ART.mimik ? prop(npcE('mimik'), 50, 97, 30, { attrs: 'id="mimic"', anim: 'bob' }) + prop('🗝️', 74, 66, 8, { cls: 'hide ontop', attrs: 'id="mkey"', anim: 'glint' })
+            : chestHTML(false, false) + prop('👀', 50, 64, 7, { cls: 'ontop', attrs: 'id="eyes"', anim: 'bob' })),
+          text: () => 'Një arkë thesari! Por kur i afrohemi, arka hap dy sy dhe bën «HAM!». Është një mimik: një arkë e gjallë që ka shumë uri. Brenda është çelësi i shpellës. Çfarë bëjmë?',
+          tip: 'Bëni zërin e mimikut: «Ham-ham, kam uri!» Pastaj pyetini fëmijën: Çfarë bën heroi yt?',
+          options: [
+            { id: 'tickle', e: '🤭', label: 'Bëji gudulisje', dc: 3, str: 'z',
+              win: 'Mimiku qesh: hi-hi-hi!', oops: 'Mimiku na bëri gudulisje ne me gjuhë: blllll! Hi-hi!' },
+            { id: 'lift', e: '💪', label: 'Ngrije kapakun', dc: 4, str: 'f',
+              win: 'Hop! E ngritëm kapakun e rëndë.', oops: 'Kapaku ishte i rëndë si gjiganti! U ulëm të pushojmë pak.' },
+            { id: 'ask', e: '💬', label: 'Pyete: Çfarë do?', dc: 3, str: 'm',
+              win: 'Mimiku pëshpërit: «Dua vetëm një shok!» Bëhemi miq.', oops: 'Mimiku tha vetëm «ham» dhe asgjë tjetër. E pyesim përsëri.' },
+            { id: 'cookie', need: 'cookie', e: '🍪', label: 'Jepi biskotën', win: 'Ham! Mimiku e ha biskotën dhe tund kapakun si qen i vogël.' },
+            { id: 'honey', need: 'honey', e: '🍯', label: 'Jepi mjaltë', win: 'Mimiku lëpin mjaltin: njam-njam!' }
+          ],
+          powerWin: 'Mimiku habitet: Uau!',
+          resolve: 'Ai hap kapakun dhe mes thesareve na jep çelësin e shpellës.',
+          after: async () => { const c = $('#chest'); if (c) c.classList.add('open'); const l = $('#lockE'); if (l) l.textContent = '🔓'; const k = $('#mkey'); if (k) k.classList.add('show'); Snd.creak(); await sleep(RM ? 100 : 700); },
+          next: 'kobolds' },
+        kobolds: { kind: 'team', bg: 'dungeon', step: 4, heroPos: [[12, 97], [24, 97]],
+          build: () => torches() + prop('🥧', 48, 78, 8) + prop('🥧', 58, 80, 8) + prop('🥧', 53, 72, 8) +
+            prop(npcE('kobold'), 40, 97, 11, { attrs: 'id="k1"', anim: 'bob' }) + prop(npcE('kobold'), 70, 97, 15, { cls: 'boss', attrs: 'id="boss"' }) + prop(npcE('kobold'), 87, 97, 11, { attrs: 'id="k3"', anim: 'bob2' }),
+          text: t => 'Ja koboldët, me të gjithë byrekët! Ata nuk janë të këqij: askush nuk i ftoi në festë dhe u mërzitën. Le t’i bindim të vijnë me ne. ' + (t ? 'Hidhni zarin, një nga një.' : 'Hidh zarin dy herë.'),
+          tip: 'Bëni zërin e kryekoboldit: «Askush nuk na fton kurrë!» Pyetini fëmijët: Si t’i bëjmë të ndihen mirë?',
+          sound: () => Snd.giggle(),
+          step: () => wiggle('#boss'),
+          mid: p => `${act(p)} Kryekoboldi buzëqesh pak. Edhe pak!`,
+          done: async () => { ['#k1', '#boss', '#k3'].forEach(s => { const pi = $(s + ' .pi'); if (pi) pi.classList.add('dance'); }); await sleep(RM ? 100 : 800); },
+          win: p => `${act(p)} Koboldët kërcejnë nga gëzimi: «Na falni! A mund të vijmë edhe ne në festë?» Sigurisht! Ata na kthejnë byrekët.`,
+          tipAfter: 'Kërceni si koboldët: tip-tip-tap!', next: 'end' },
+        end: { kind: 'end', bg: 'tavern', step: 5, heroPos: endHeroes,
+          build: () => prop(npcE('toli'), 50, 96, 18, { anim: 'bob' }) + prop(npcE('kobold'), 34, 97, 9, { anim: 'bob2' }) + prop(npcE('kobold'), 66, 97, 9, { anim: 'bob' }) + prop('🥧', 50, 62, 12, { anim: 'glint' }) + confetti(28),
+          text: () => 'Festa në bujtinë fillon! Heronjtë, Toli dhe koboldët hanë byrek bashkë. Toli i shkruan emrat tuaj në murin e heronjve të bujtinës.',
+          tip: 'Pyetini si në fund të një loje D&D: Cili ishte momenti juaj më i mirë?' }
+      }
+    },
+
+    kulla: {
+      id: 'kulla', e: '🔮', title: 'Kulla e Magjistarit', blurb: 'Libri i magjive teshtiu dhe faqet fluturuan.', start: 'intro', dnd: true,
+      trail: () => ['✨', pathIcon('potions', '🧪', 'stars', '🔭'), '🗿', '🚪', '📖', '🐱'],
+      scenes: {
+        intro: { kind: 'next', bg: 'tower', step: -1, heroPos: [[12, 97], [24, 97]],
+          build: () => prop('🧙', 56, 96, 24, { anim: 'bob2' }) + prop('🐱', 76, 97, 10, { anim: 'bob', piStyle: GREEN_CAT }) +
+            prop('📄', 30, 34, 6, { anim: 'fly' }) + prop('📄', 66, 52, 5, { anim: 'bob2' }) + prop('📄', 42, 18, 5, { anim: 'fly' }),
+          text: () => 'Mirë se erdhët në kullën e magjistarit të vjetër Zefi! Libri i tij i magjive teshtiu, «aaa-pçiii!», dhe të gjitha faqet fluturuan nëpër kullë. Pa librin, magjitë dalin mbrapsht: shikoni, macja e tij Mimi tani është jeshile! A e ndihmojmë?',
+          tip: 'Bëni teshtitjen e librit bashkë: aaa-pçiii! Pastaj pyetini: Çfarë ngjyre duhet të jetë macja?',
+          button: 'Po! Le ta ndihmojmë!', next: 'stairs' },
+        stairs: { kind: 'roll', bg: 'tower', step: 0, heroPos: [[8, 97], [18, 97]],
+          build: () => prop('📄', 60, 22, 6, { anim: 'fly' }),
+          text: () => 'Shkallët e kullës janë magjike: lëvizin lart e poshtë si valë! Hidh zarin dhe kërce shkallë pas shkalle.',
+          tip: 'Kërceni në vend bashkë me fëmijët dhe numëroni çdo kërcim!',
+          fx: { type: 'jumps' },
+          win: (n, p) => `${act(p)} Kërcyem ${n === 1 ? 'një shkallë' : numW(n, true) + ' shkallë'} dhe arritëm lart! Atje kapim faqen e parë që fluturonte.`,
+          next: 'fork' },
+        fork: { kind: 'choice', bg: 'tower', step: 1, heroPos: [[34, 97], [66, 97]],
+          build: () => prop('🧪', 22, 64, 9, { anim: 'bob' }) + prop('🔭', 80, 64, 9),
+          text: () => 'Faqet e tjera fluturuan në dy dhoma: në dhomën e pijeve magjike dhe në dhomën e yjeve. Ku shkojmë?',
+          tip: 'Lërini fëmijët të vendosin si grup. Pyetini: Çfarë ka në dhomën e një magjistari?',
+          options: [{ id: 'potions', e: '🧪', label: 'Dhoma e pijeve', to: 'potions' }, { id: 'stars', e: '🔭', label: 'Dhoma e yjeve', to: 'stars' }] },
+        potions: { kind: 'roll', bg: 'tower', step: 1, heroPos: [[10, 97], [22, 97]],
+          build: () => prop('📄', 74, 40, 6, { cls: 'hide', attrs: 'id="page"' }),
+          text: () => 'Kudo ka shishe me pije magjike që bëjnë flluska. Hidh zarin për të kërkuar faqet mes shisheve!',
+          tip: 'Bëni flluskat e pijeve: blup-blup! Numëroni shishet që shfaqen.',
+          fx: { type: 'lights', items: ['🧪', '⚗️'], size: 6, hue: true, area: [26, 86, 44, 90] },
+          after: () => { const e = $('#page'); if (e) e.classList.add('show'); }, gain: ['potion'],
+          win: (n, p) => `${act(p)} ${n === 1 ? 'Kontrolluam një shishe' : `Kontrolluam ${numW(n, true)} shishe`} dhe pas tyre gjetëm faqet! Zefi na dhuron edhe një pije magjike për çantën.`,
+          next: 'golem' },
+        stars: { kind: 'roll', bg: 'night', step: 1, heroPos: [[10, 97], [22, 97]],
+          build: () => twinkles(14) + prop('🔭', 82, 92, 14),
+          text: () => 'Në dhomën e yjeve, faqet janë fshehur mes yjeve. Hidh zarin për të ndezur yjet!',
+          tip: 'Numëroni me gisht yjet që ndizen: një, dy, tre…',
+          fx: { type: 'lights', items: ['⭐'], size: 6, glow: 'rgba(255,220,80,.95)', area: [14, 70, 16, 60] }, gain: ['dust'],
+          win: (n, p) => `${act(p)} ${n === 1 ? 'U ndez një yll' : `U ndezën ${numW(n)} yje`} dhe ndriçuan faqet e fshehura! Mbledhim edhe pak pluhur yjesh.`,
+          next: 'golem' },
+        golem: { kind: 'enc', bg: 'tower', step: 2, heroPos: [[12, 97], [24, 97]],
+          build: () => prop(npcE('golem'), 64, 97, 34, { attrs: 'id="golem"' }),
+          text: () => 'Para bibliotekës qëndron rojtari i kullës: një golem i madh prej guri. Ai thotë me zë të trashë: «Kush do të kalojë, duhet të më bindë!» Çfarë bëjmë?',
+          tip: 'Bëni zërin e golemit, të ngadaltë dhe të trashë. Pastaj pyetini fëmijën: Çfarë bën heroi yt?',
+          options: [
+            { id: 'please', e: '🙏', label: 'Thuaj fjalën magjike', dc: 3, str: 'm',
+              win: 'Thamë «Ju lutem!», fjalën më magjike nga të gjitha, dhe golemi tundi kokën: «Sa sjellje e mirë!»', oops: 'Thamë «Abrakadabra» dhe golemit i mbiu një lule në kokë! Provojmë përsëri.' },
+            { id: 'push', e: '💪', label: 'Shtyje butë', dc: 4, str: 'f',
+              win: 'Shtymë butë dhe golemi rrëshqiti anash: krrr!', oops: 'Golemi nuk lëvizi fare. Ai vetëm qeshi: «Më bëni gudulisje!»' },
+            { id: 'dance', e: '🕺', label: 'Kërce para tij', dc: 2, str: 'z',
+              win: 'Golemi kërcen me ne: bum-tak, bum-tak!', oops: 'Golemi provoi të kërcente dhe u ngatërrua te këmbët e veta: bum! Ai qesh.' },
+            { id: 'dust', need: 'dust', e: '✨', label: 'Hidh pluhur yjesh', win: 'Golemi teshtin yje të vegjël, «aaa-pçiii!», dhe qesh me zë të trashë.' }
+          ],
+          powerWin: 'Golemi habitet: «Uau! Ju jeni heronj të vërtetë!»',
+          resolve: 'Ai hap derën e bibliotekës.',
+          after: async () => { const g = $('#golem'); if (g) { g.classList.add('moving'); g.style.left = '88%'; } await sleep(RM ? 100 : 1000); },
+          next: 'riddle' },
+        riddle: { kind: 'riddle', bg: 'tower', step: 3, heroes: false,
+          build: () => [['red', '#EE4B5E', 'E kuqe'], ['green', '#5CCB6E', 'Jeshile'], ['blue', '#4D8EF7', 'Blu']]
+            .map((d, i) => doorHTML({ id: d[0], col: d[1], label: d[2] }, [22, 50, 78][i])).join('') + prop('🐱', 50, 99, 9, { anim: 'bob', piStyle: GREEN_CAT }),
+          text: () => 'Libri i magjive është fshehur pas njërës nga tri dyert. Macja jeshile Mimi pëshpërit: «Libri është pas derës me ngjyrën time!» Cilën derë hapim?',
+          tip: 'Ndihmojeni fëmijën me një pyetje: Çfarë ngjyre është macja tani?',
+          options: [
+            { id: 'red', e: '🟥', label: 'Dera e kuqe', no: 'Oops! Pas derës së kuqe ka vetëm domate që këndojnë: la-la-la! Provojmë një tjetër.' },
+            { id: 'green', e: '🟩', label: 'Dera jeshile', ok: true },
+            { id: 'blue', e: '🟦', label: 'Dera blu', no: 'Oops! Pas derës blu bie shi, por vetëm brenda dhomës: pik-pik! Provojmë një tjetër.' }
+          ],
+          win: 'E gjetët! Pas derës jeshile, libri i magjive fle mbi një jastëk.',
+          tipAfter: 'Lavdërojeni fëmijën: Sa i zgjuar je!', next: 'book' },
+        book: { kind: 'team', bg: 'tower', step: 4, heroPos: [[12, 97], [24, 97]],
+          build: () => prop('📖', 62, 58, 22, { cls: 'boss', attrs: 'id="boss"', anim: 'fly' }) + prop('📄', 30, 30, 6, { anim: 'bob' }) + prop('📄', 84, 24, 6, { anim: 'bob2' }),
+          text: t => 'Libri i magjive zgjohet dhe fluturon lart si zog i trembur: flap-flap! Duhet ta qetësojmë dhe t’i kthejmë faqet. ' + (t ? 'Hidhni zarin, një nga një.' : 'Hidh zarin dy herë.'),
+          tip: 'Përplasni duart butë si krahët e librit: flap-flap!',
+          sound: () => Snd.sparkle(),
+          step: () => { const b = $('#boss'); if (b) { b.classList.add('moving'); b.style.top = '78%'; wiggle(b); } },
+          mid: p => `${act(p)} Libri ulet pak më poshtë. Edhe pak!`,
+          done: async () => { const b = $('#boss'); if (b) { b.classList.add('moving'); b.style.top = '96%'; b.style.left = '52%'; wiggle(b); } await sleep(RM ? 100 : 1200); },
+          win: p => `${act(p)} Libri ulet butë në duart tona dhe të gjitha faqet fluturojnë përsëri brenda: shuuush!`,
+          tipAfter: 'Bëni sikur mbyllni një libër të madh: bam!', next: 'end' },
+        end: { kind: 'end', bg: 'tower', step: 5, heroPos: endHeroes,
+          build: () => prop('🧙', 40, 96, 18, { anim: 'bob' }) + prop('🐱', 60, 97, 10, { anim: 'bob2' }) + prop('📖', 50, 50, 12, { anim: 'glint' }) + twinkles(14) + confetti(24),
+          text: () => 'Zefi lexon magjinë e duhur nga libri dhe… puf! Macja Mimi bëhet përsëri portokalli. Zefi ju jep secilit një yll magjistari: tani jeni nxënës të vërtetë të magjisë!',
+          tip: 'Pyetini: Po të ishit magjistarë, çfarë magjie do të bënit?' }
+      }
+    },
+
+    dragoi: {
+      id: 'dragoi', e: '🐉', title: 'Dragoi i Malit', blurb: 'Kurora e mbretëreshës është në shpellën e dragoit.', start: 'intro', dnd: true,
+      trail: () => ['🍄', '🦅', pathIcon('front', '🤫', 'tunnel', '⛏️'), '🧊', '🐉', '👑'],
+      scenes: {
+        intro: { kind: 'next', bg: 'castle', step: -1, heroPos: [[12, 97], [24, 97]],
+          build: () => prop('🚩', 8, 24, 7) + prop('🚩', 92, 24, 7) + prop('👸', 58, 96, 24, { anim: 'bob2' }),
+          text: () => 'Mbretëresha Ana ka thirrur grupin e heronjve: «Kurora e mbretërisë u zhduk natën! Dikush pa një dragua që fluturonte drejt malit me diçka që shkëlqente.» Ky është një mision i vërtetë. A e pranojmë?',
+          tip: 'Si në D&D: pyetini secilin fëmijë: Çfarë merr heroi yt me vete për rrugë? Pastaj: A e pranoni misionin?',
+          button: 'Po! E pranojmë misionin!', next: 'shrooms' },
+        shrooms: { kind: 'roll', bg: 'night', step: 0, heroPos: [[8, 97], [18, 97]],
+          build: () => twinkles(16) + '<div class="glow"></div>',
+          text: () => 'Rruga kalon nëpër pyllin e errët. Por këtu rriten kërpudha magjike që ndizen kur u flet butë. Hidh zarin për t’i ndezur!',
+          tip: 'Pëshpëritni bashkë: «Përshëndetje, kërpudha!» dhe numëroni ato që ndizen.',
+          fx: { type: 'lights', items: ['🍄'], size: 7, glow: 'rgba(120,255,200,.9)', lit: true, area: [24, 90, 66, 92] }, gain: ['honey'],
+          win: (n, p) => `${act(p)} ${n === 1 ? 'U ndez një kërpudhë' : `U ndezën ${numW(n, true)} kërpudha`} dhe ndriçuan rrugën! Kërpudhat na dhurojnë edhe një kavanoz mjalti pylli.`,
+          next: 'griffon' },
+        griffon: { kind: 'enc', bg: 'mountain', step: 1, heroPos: [[12, 97], [24, 97]],
+          build: () => prop(npcE('grifon'), 64, 92, 26, { attrs: 'id="griffon"', anim: 'bob2' }),
+          text: () => 'Në rrëzë të malit na pret një grifon: gjysmë shqiponjë dhe gjysmë luan! Ai thotë: «Vetëm heronjtë e vërtetë mund të hipin mbi shpinën time.» Çfarë bëjmë?',
+          tip: 'Bëni klithmën e grifonit: Kriii! Pastaj pyetini fëmijën: Çfarë bën heroi yt?',
+          options: [
+            { id: 'race', e: '🏃', label: 'Garo me të', dc: 4, str: 'f',
+              win: 'Vrapuam aq shpejt, sa grifoni na duartrokiti me krahë!', oops: 'Grifoni fluturoi, kurse ne vrapuam pas një fluture! Hi-hi.' },
+            { id: 'riddle', e: '❓', label: 'Zgjidh gjëegjëzën', dc: 3, str: 'm',
+              win: 'Grifoni pyeti: «Kush ka katër këmbë dhe bën ham-ham?» Qeni! E gjetëm!', oops: 'Thamë «një tavolinë» dhe grifoni qeshi aq shumë, sa i ranë dy pendë!' },
+            { id: 'pet', e: '🤗', label: 'Përkëdheli pendët', dc: 2, str: 'z',
+              win: 'Grifoni mbyll sytë dhe bën «rrr», si një mace e madhe.', oops: 'Pendët na gudulisën hundën: aaa-pçiii!' },
+            { id: 'honey', need: 'honey', e: '🍯', label: 'Jepi mjaltë', win: 'Grifoni lëpin mjaltin: njam! «Tani jeni miqtë e mi.»' }
+          ],
+          powerWin: 'Grifoni ul kokën me respekt: «Ju jeni heronj të vërtetë!»',
+          resolve: 'Ai na merr mbi shpinë dhe fluturon lart, te shpella e dragoit.',
+          after: async () => { const g = $('#griffon'); if (g) { g.classList.add('moving'); g.style.top = '44%'; g.style.left = '80%'; } await sleep(RM ? 100 : 1200); },
+          next: 'fork' },
+        fork: { kind: 'choice', bg: 'lair', step: 2, heroPos: [[34, 97], [66, 97]],
+          build: () => prop('💤', 24, 56, 8, { anim: 'bob' }) + prop('⛏️', 80, 62, 9),
+          text: () => 'Te shpella e dragoit ka dy hyrje: hyrjen e madhe, nga ku dëgjohet gërhitja e dragoit, dhe një tunel të vjetër të xhuxhëve. Nga hyjmë?',
+          tip: 'Lërini fëmijët të vendosin si grup. Pyetini: Cila rrugë është më e fshehtë?',
+          options: [{ id: 'front', e: '🤫', label: 'Në majë të gishtave', to: 'front' }, { id: 'tunnel', e: '⛏️', label: 'Tuneli i xhuxhëve', to: 'tunnel' }] },
+        front: { kind: 'roll', bg: 'lair', step: 2, heroPos: [[8, 97], [18, 97]],
+          build: () => prop('💤', 86, 50, 8, { anim: 'bob' }) + prop('💎', 70, 94, 7, { cls: 'hide', attrs: 'id="gemx"' }),
+          text: () => 'Dyshemeja është plot monedha ari që bëjnë «cink» kur i shkel. Hidh zarin për të ecur pa zhurmë!',
+          tip: 'Ecni bashkë në majë të gishtave nëpër dhomë: shhh!',
+          fx: { type: 'hop', stones: [[20, 97], [30, 97], [40, 97], [50, 97]], finals: [[58, 97], [66, 97]] },
+          after: () => { const g = $('#gemx'); if (g) g.classList.add('show'); }, gain: ['gem'],
+          win: (n, p) => `${act(p)} Ecëm ${n === 1 ? 'një hap' : numW(n) + ' hapa'} pa asnjë «cink»! Rrugës gjejmë një gur të çmuar.`,
+          next: 'jelly' },
+        tunnel: { kind: 'roll', bg: 'dungeon', step: 2, heroPos: [[10, 97], [22, 97]],
+          build: () => torches() + prop('🧱', 60, 94, 18, { attrs: 'id="rock"' }) + prop('💎', 60, 90, 8, { cls: 'hide', attrs: 'id="gemx"' }),
+          text: () => 'Tuneli i xhuxhëve është i mbyllur me gurë të vjetër. Hidh zarin për të gërmuar!',
+          tip: 'Bëni sikur gërmoni me duar: gërr-gërr!',
+          fx: { type: 'dig', at: [60, 88], hide: 'rock', show: 'gemx' }, gain: ['gem'],
+          win: (n, p) => `${act(p)} Gërmuam ${n === 1 ? 'një herë' : numW(n, true) + ' herë'} dhe tuneli u hap! Mes gurëve shkëlqen një gur i çmuar.`,
+          next: 'jelly' },
+        jelly: { kind: 'enc', bg: 'lair', step: 3, heroPos: [[12, 97], [24, 97]],
+          build: () => prop(npcE('pelte'), 62, 97, 30, { attrs: 'id="jelly"', anim: 'sway', piStyle: ART.pelte ? '' : 'filter:hue-rotate(-90deg) saturate(2)' }),
+          text: () => 'Para dragoit, rrugën e zë një kub i madh pelteje që dridhet: blob-blob! Është roja i dragoit. Si kalojmë?',
+          tip: 'Dridhuni të gjithë si pelte: blob-blob-blob! Pastaj pyetini fëmijën: Çfarë bën heroi yt?',
+          options: [
+            { id: 'bounce', e: '🦘', label: 'Kërce mbi të', dc: 4, str: 'f', fx: { type: 'jumps' },
+              win: 'Boing, boing! Kubi ishte si trampolinë dhe na hodhi përtej!', oops: 'Boing… dhe na ngeli këmba brenda pelteje! E nxjerrim: plop!' },
+            { id: 'joke', e: '😂', label: 'Tregoji një shaka', dc: 2, str: 'z',
+              win: 'Kubi qesh dhe dridhet aq shumë, sa rrëshqet anash: blobobob!', oops: 'Kubi nuk e kuptoi shakanë. Ai vetëm bëri: blob?' },
+            { id: 'think', e: '🧭', label: 'Gjej rrugën anash', dc: 3, str: 'm',
+              win: 'Kubi është i ngadaltë: kaluam anash ndërsa ai kthehej: blob!', oops: 'Rruga anash ishte vetëm një pasqyrë! Pamë veten dhe qeshëm.' }
+          ],
+          powerWin: 'Kubi dridhet nga habia: blobobob!',
+          resolve: 'Tani jemi pranë dragoit.',
+          after: async () => { const j = $('#jelly'); if (j) { j.classList.add('moving'); j.style.left = '90%'; } await sleep(RM ? 100 : 1000); },
+          next: 'dragon' },
+        dragon: { kind: 'team', bg: 'lair', step: 4, heroPos: [[12, 97], [24, 97]],
+          build: () => '<div class="glow"></div>' + prop('👑', 50, 70, 8, { anim: 'glint' }) + prop(npcE('zjarrmi'), 70, 100, 44, { cls: 'boss sleepy', attrs: 'id="boss"' }),
+          text: t => 'Dragoi Zjarrmi zgjohet dhe hap sytë e mëdhenj. Por ai nuk është i keq! Ai pëshpërit: «E mora kurorën, sepse shkëlqen. Kam frikë nga errësira.» Le t’i bëjmë dritë! ' + (t ? 'Hidhni zarin, një nga një, për të ndezur fenerë.' : 'Hidh zarin dy herë për të ndezur fenerë.'),
+          tip: 'Pyetini fëmijët: A keni pasur ndonjëherë frikë nga errësira? Çfarë ju ndihmon?',
+          sound: () => Snd.sparkle(),
+          step: () => { const L = $('#layer'); if (L) L.insertAdjacentHTML('beforeend', prop('🏮', 30, 50, 8, { anim: 'bob' })); wiggle('#boss'); },
+          mid: p => `${act(p)} U ndez një fener! Dragoi buzëqesh pak. Edhe pak!`,
+          done: async () => {
+            const L = $('#layer'); if (L) L.insertAdjacentHTML('beforeend', prop('🏮', 86, 40, 8, { anim: 'bob2' }));
+            const st = $('#stage'); if (st) st.classList.add('lit');
+            const b = $('#boss'); if (b) { b.classList.remove('sleepy'); b.classList.add('awake'); wiggle(b); }
+            await sleep(RM ? 100 : 700);
+          },
+          win: p => `${act(p)} Shpella mbushet me dritë! Dragoi qesh: «Nuk kam më frikë!» Ai na kthen kurorën dhe vjen me ne.`,
+          tipAfter: 'Bëni zërin e dragoit të lumtur: Ho-ho-ho!', next: 'end' },
+        end: { kind: 'end', bg: 'castle', step: 5, heroPos: endHeroes,
+          build: () => prop('👸', 40, 96, 18, { anim: 'bob', inner: '<i class="held">👑</i>' }) + prop(npcE('zjarrmi'), 66, 72, 24, { anim: 'fly' }) + prop('🏮', 52, 40, 8, { anim: 'bob2' }) + confetti(30),
+          text: () => 'Kurora kthehet në kështjellë dhe mbretëresha Ana bën festë. Dragoi Zjarrmi merr dhuratë një fener të madh, që të mos ketë më frikë natën. Tani ai është miku i mbretërisë!',
+          tip: 'Pyetini si në fund të një loje D&D: Çfarë bëri heroi yt më mirë sot?' }
+      }
     }
   };
-  const QLIST = [QUESTS.yll, QUESTS.ylber, QUESTS.bubi, QUESTS.det, QUESTS.hena, QUESTS.dino, QUESTS.gjigant, QUESTS.debore, QUESTS.ferma, QUESTS.nendet];
+  const QLIST = [QUESTS.yll, QUESTS.ylber, QUESTS.bubi, QUESTS.det, QUESTS.hena, QUESTS.dino, QUESTS.gjigant, QUESTS.debore, QUESTS.ferma, QUESTS.nendet, QUESTS.bujtina, QUESTS.kulla, QUESTS.dragoi];
+  // Two tabs on the adventures screen; the giant's castle fits both.
+  const QUEST_SETS = [
+    { id: 'kids', label: '🐾 Aventurat', ids: ['yll', 'ylber', 'bubi', 'det', 'hena', 'dino', 'gjigant', 'debore', 'ferma', 'nendet'] },
+    { id: 'dnd', label: '⚔️ Misionet D&D', ids: ['bujtina', 'kulla', 'dragoi', 'gjigant'], lead: 'Misione si në D&D: bujtina, shpella, kulla dhe dragoi. Zgjidhni një, ose prekni «Surprizë».' }
+  ];
   const curScene = () => QUESTS[S.quest] && QUESTS[S.quest].scenes[S.scene];
 
   /* ---------- the bag ---------- */
@@ -2143,13 +2535,13 @@ button{font:inherit;color:inherit}
       });
     if (two() && !sc.noTeam) list.push({ id: 'team', adv: true, e: '🤝', label: 'Bashkë me shokun', dc: 4,
       src: { win: 'Punuam bashkë si një skuadër e vërtetë!', oops: 'U përplasëm me njëri-tjetrin: bump! Qeshim dhe provojmë përsëri.' } });
-    if (!sc.noPower) list.push({ id: 'power', power: true, e: h.e, label: h.power, dc: 2, src: { win: sc.powerWin, oops: 'Fuqia doli si një teshtitje e vogël: aaapçi!' } });
+    if (!sc.noPower) list.push({ id: 'power', power: true, e: heroE(h.id), label: h.power, dc: 2, src: { win: sc.powerWin, oops: 'Fuqia doli si një teshtitje e vogël: aaapçi!' } });
     return list;
   }
   function optBadge(c) {
     if (c.power) { const left = powerLeft(S.turn); return left > 0 ? `⚡ ${left} herë` : 'E përdorur'; }
     if (c.need) return 'Pa zar';
-    return (c.adv ? '🎲🎲 ' : '🎲 ') + c.dc + '+' + (c.strong ? ` · ${STR[c.str].e}+1` : '');
+    return (c.adv ? '🎲🎲 ' : '🎲 ') + c.dc + '+' + (c.str ? ` · ${STR[c.str].e}${c.strong ? '+1' : ''}` : '');
   }
   function encChoose(sc, tok) {
     const p = S.players[S.turn];
@@ -2329,7 +2721,7 @@ button{font:inherit;color:inherit}
         <div class="sum-top"><span class="sum-star" aria-hidden="true">⭐</span><span>${S.stars}</span>${gems ? `<span class="sum-gem" title="Gurë të çmuar">💎×${gems}</span>` : ''}</div>
         <p class="sum-t">Mblodhëm gjithsej ${S.stars} yje!</p>
         <p class="medal-cap">Niveli i ri!</p>
-        <div class="medals">${S.players.map(p => { const L = levelOf(p); return `<span class="medal up"><span class="me" aria-hidden="true">🏅${drawingOf(p) ? `<img class="mthumb" src="${drawingOf(p)}" alt="">` : H(p.heroId).e}</span><span class="mt">${esc(disp(p))}<small>Niveli ${L} · ${levelTitle(L)}</small><small>⚡ Fuqia: ${powerUses(p)} herë në aventurë</small></span></span>`; }).join('')}</div>
+        <div class="medals">${S.players.map(p => { const L = levelOf(p); return `<span class="medal up"><span class="me" aria-hidden="true">🏅${drawingOf(p) ? `<img class="mthumb" src="${drawingOf(p)}" alt="">` : heroE(p.heroId)}</span><span class="mt">${esc(disp(p))}<small>Niveli ${L} · ${levelTitle(L)}</small><small>⚡ Fuqia: ${powerUses(p)} herë në aventurë</small></span></span>`; }).join('')}</div>
         <div class="row"><button class="btn go" id="againBtn" type="button">↻ Aventurë tjetër</button><button class="btn" id="newBtn" type="button">Heronj të tjerë</button></div>
         ${sc.model ? `<div class="v3drow">${v3dBtn(sc.model, `Shiko ${MODELS[sc.model].name}n në 3D`)}</div>` : ''}
       </div>`;
@@ -2373,8 +2765,8 @@ button{font:inherit;color:inherit}
     const word = (w, start) => `<span class="w">${Array.from(w).map((ch, i) => `<span class="l" style="--i:${start + i};--c:var(--c${(start + i) % 5})">${ch}</span>`).join('')}</span>`;
     view.innerHTML = `<section class="title">
       <div class="cover-wrap">
-        <div class="cover stage">${BD.meadow()}<div class="layer">${sunHTML()}${cloudsHTML()}${prop('🌈', 62, 50, 16)}${prop('🏰', 82, 62, 15)}${prop('🌳', 95, 68, 9)}${prop('🦁', 9, 95, 11, { anim: 'bob' })}${prop('🐯', 19, 93, 10, { anim: 'bob2' })}${prop('🤖', 29, 95, 11, { anim: 'bob' })}${prop('🐲', 46, 95, 21, { anim: 'bob2' })}</div>
-          <div class="cover-text"><h1 class="logo" aria-label="Heronjtë e Vegjël">${word('Heronjtë', 0)} ${word('e', 8)} ${word('Vegjël', 9)}</h1><p class="sub">Dhjetë aventura me zar</p></div>
+        <div class="cover stage">${BD.meadow()}<div class="layer">${sunHTML()}${cloudsHTML()}${prop('🌈', 62, 50, 16)}${prop('🏰', 82, 62, 15)}${prop('🌳', 95, 68, 9)}${prop(heroE('luan'), 9, 95, 11, { anim: 'bob' })}${prop(heroE('tigr'), 19, 93, 10, { anim: 'bob2' })}${prop(heroE('robo'), 29, 95, 11, { anim: 'bob' })}${prop(pufiE(), 46, 95, 21, { anim: 'bob2' })}</div>
+          <div class="cover-text"><h1 class="logo" aria-label="Heronjtë e Vegjël">${word('Heronjtë', 0)} ${word('e', 8)} ${word('Vegjël', 9)}</h1><p class="sub">13 aventura me zar, edhe misione D&amp;D</p></div>
         </div>
         <button class="btn big go play pulse" id="playBtn" type="button">Luaj! <span aria-hidden="true">▶</span></button>
       </div>
@@ -2410,7 +2802,7 @@ button{font:inherit;color:inherit}
         <button class="choice" type="button" data-n="1"><span class="cn">1</span><span class="ce" aria-hidden="true">🙂</span>Një hero</button>
         <button class="choice" type="button" data-n="2"><span class="cn">2</span><span class="ce" aria-hidden="true">🙂🙂</span>Dy heronj</button>
       </div>
-      ${lastOk ? `<button class="btn again" id="lastBtn" type="button"><span class="le" aria-hidden="true">${last.map(p => H(p.heroId).e).join('')}</span>Si herën e kaluar: ${last.map(p => esc(disp(p))).join(' dhe ')}</button>` : ''}
+      ${lastOk ? `<button class="btn again" id="lastBtn" type="button"><span class="le" aria-hidden="true">${last.map(p => heroE(p.heroId)).join('')}</span>Si herën e kaluar: ${last.map(p => esc(disp(p))).join(' dhe ')}</button>` : ''}
     </section>`;
     $$('[data-n]').forEach(b => b.addEventListener('click', async () => {
       Snd.init(); Snd.pop(); b.classList.add('picked');
@@ -2426,17 +2818,28 @@ button{font:inherit;color:inherit}
     const taken = S.players.slice(0, i).map(p => p.heroId);
     const cur = S.players[i] || { heroId: null, name: ((load().players || [])[i] || {}).name || '' };
     let sel = cur.heroId;
+    const setId = S.heroSet || (cur.heroId ? setOf(cur.heroId) : (load().heroSet || 'kids'));
+    const set = HERO_SETS.find(t => t.id === setId) || HERO_SETS[0];
     view.innerHTML = `<section class="sheet">
-      <div class="who">${S.count > 1 ? `<span class="badge">Lojtari ${i + 1}</span>` : ''}<h2>Kush je ti?</h2><p class="lead">Le ta zgjedhë fëmija vetë.</p></div>
-      <div class="heroes">${HEROES.map(h => {
+      <div class="who">${S.count > 1 ? `<span class="badge">Lojtari ${i + 1}</span>` : ''}<h2>Kush je ti?</h2><p class="lead">${set.lead || 'Le ta zgjedhë fëmija vetë.'}</p></div>
+      <div class="htabs" role="group" aria-label="Llojet e heronjve">${HERO_SETS.map(t => `<button class="htab" type="button" data-set="${t.id}" aria-pressed="${t.id === set.id}">${t.label}</button>`).join('')}</div>
+      <div class="heroes">${set.ids.map(H).map(h => {
         const t = taken.indexOf(h.id);
-        return `<button class="hero-c" type="button" data-id="${h.id}" aria-pressed="${sel === h.id}"${t >= 0 ? ' disabled' : ''}><span class="he" aria-hidden="true">${h.e}</span><span class="hn">${h.name}</span><span class="hs">${STR[HERO_STR[h.id]].e} ${STR[HERO_STR[h.id]].name}</span><span class="hp">${t >= 0 ? '✓ ' + esc(disp(S.players[t])) : h.power}</span></button>`;
+        return `<button class="hero-c" type="button" data-id="${h.id}" aria-pressed="${sel === h.id}"${t >= 0 ? ' disabled' : ''}><span class="he" aria-hidden="true">${heroE(h.id)}</span><span class="hn">${h.name}</span>${h.cls ? `<span class="hk">${h.cls}</span>` : ''}<span class="hs">${STR[HERO_STR[h.id]].e} ${STR[HERO_STR[h.id]].name}</span><span class="hp">${t >= 0 ? '✓ ' + esc(disp(S.players[t])) : h.power}</span></button>`;
       }).join('')}</div>
       <div class="namerow">
         <div class="field"><label for="nameIn">Emri i fëmijës (nëse doni)</label><input id="nameIn" type="text" maxlength="14" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Shkruani emrin" value="${esc(cur.name || '')}"></div>
         <button class="btn go" id="readyBtn" type="button"${sel ? '' : ' disabled'}>Gati! ✓</button>
       </div>
     </section>`;
+    $$('.htab').forEach(b => b.addEventListener('click', () => {
+      if (b.dataset.set === set.id) return;
+      Snd.init(); Snd.pop();
+      // Keep the name typed so far when switching sets.
+      S.players[i] = { heroId: null, name: $('#nameIn').value.trim().slice(0, 14) };
+      S.heroSet = b.dataset.set; save({ heroSet: S.heroSet });
+      render();
+    }));
     $$('.hero-c').forEach(b => b.addEventListener('click', () => {
       Snd.init(); Snd.pop();
       sel = b.dataset.id;
@@ -2464,15 +2867,23 @@ button{font:inherit;color:inherit}
   function renderQuest() {
     const tok = sceneTok;
     const done = load().done || [];
+    const qsId = S.questSet || (S.players.some(p => setOf(p.heroId) === 'dnd') ? 'dnd' : 'kids');
+    const qset = QUEST_SETS.find(t => t.id === qsId) || QUEST_SETS[0];
+    const QL = qset.ids.map(id => QUESTS[id]);
     view.innerHTML = `<section class="sheet">
-      <div class="team-row"><span class="tr-l">Heronjtë tanë:</span>${S.players.map((p, i) => { const d = drawingOf(p); return `<button class="mini-card" type="button" data-card="${i}">${d ? `<img src="${d}" alt="">` : `<span class="mc-e" aria-hidden="true">${H(p.heroId).e}</span>`}<span class="mc-t"><span class="mc-n">${esc(disp(p))}</span><span class="mc-l">Niv. ${levelOf(p)} · ✏️ Karta</span></span></button>`; }).join('')}<button class="linkbtn" id="rulesBtn2" type="button">📜 Si luhet</button><button class="linkbtn" id="diceBtn" type="button" aria-pressed="${!!S.realDice}">${diceLabel()}</button><button class="linkbtn" id="printOpen" type="button">🖨️ Karta për printim</button><button class="linkbtn" type="button" data-v3d="${teamModel()}">🧊 Personazhet 3D</button></div>
-      <div class="who"><h2>Cilën aventurë luajmë?</h2><p class="lead">Zgjidhni një, ose prekni «Surprizë» dhe zgjedh zari.</p></div>
-      <div class="quests">${QLIST.map(q => `<button class="quest-c" type="button" data-q="${q.id}"><span class="qe" aria-hidden="true">${q.e}</span><span class="qt">${q.title}</span><span class="qb">${q.blurb}</span>${done.indexOf(q.id) >= 0 ? '<span class="qd">⭐ E luajtur</span>' : ''}</button>`).join('')}</div>
+      <div class="team-row"><span class="tr-l">Heronjtë tanë:</span>${S.players.map((p, i) => { const d = drawingOf(p); return `<button class="mini-card" type="button" data-card="${i}">${d ? `<img src="${d}" alt="">` : `<span class="mc-e" aria-hidden="true">${heroE(p.heroId)}</span>`}<span class="mc-t"><span class="mc-n">${esc(disp(p))}</span><span class="mc-l">Niv. ${levelOf(p)} · ✏️ Karta</span></span></button>`; }).join('')}<button class="linkbtn" id="rulesBtn2" type="button">📜 Si luhet</button><button class="linkbtn" id="diceBtn" type="button" aria-pressed="${!!S.realDice}">${diceLabel()}</button><button class="linkbtn" id="printOpen" type="button">🖨️ Karta për printim</button><button class="linkbtn" type="button" data-v3d="${teamModel()}">🧊 Personazhet 3D</button></div>
+      <div class="who"><h2>Cilën aventurë luajmë?</h2><p class="lead">${qset.lead || 'Zgjidhni një, ose prekni «Surprizë» dhe zgjedh zari.'}</p></div>
+      <div class="htabs" role="group" aria-label="Llojet e aventurave">${QUEST_SETS.map(t => `<button class="htab" type="button" data-qset="${t.id}" aria-pressed="${t.id === qset.id}">${t.label}</button>`).join('')}</div>
+      <div class="quests">${QL.map(q => `<button class="quest-c" type="button" data-q="${q.id}"><span class="qe" aria-hidden="true">${q.e}</span><span class="qt">${q.title}</span><span class="qb">${q.blurb}</span>${done.indexOf(q.id) >= 0 ? '<span class="qd">⭐ E luajtur</span>' : ''}</button>`).join('')}</div>
       <button class="btn big berry" id="surpriseBtn" type="button"><span aria-hidden="true">🎲</span> Surprizë!</button>
     </section>`;
     let busy = false;
     $$('[data-card]').forEach(b => b.addEventListener('click', () => { if (busy) return; Snd.init(); Snd.pop(); S.cardIdx = +b.dataset.card; S.screen = 'card'; render(); }));
     $('#rulesBtn2').addEventListener('click', openRules);
+    $$('[data-qset]').forEach(b => b.addEventListener('click', () => {
+      if (busy || b.dataset.qset === qset.id) return;
+      Snd.init(); Snd.pop(); S.questSet = b.dataset.qset; render();
+    }));
     $('#printOpen').addEventListener('click', () => { Snd.init(); Snd.pop(); S.screen = 'print'; render(); });
     $('#diceBtn').addEventListener('click', () => {
       Snd.init(); Snd.pop();
@@ -2490,11 +2901,11 @@ button{font:inherit;color:inherit}
       Snd.init();
       // Prefer an adventure not played yet, and never the one just played.
       const lastQ = load().lastQuest;
-      let pool = QLIST.filter(q => q.id !== lastQ && done.indexOf(q.id) < 0);
-      if (!pool.length) pool = QLIST.filter(q => q.id !== lastQ);
+      let pool = QL.filter(q => q.id !== lastQ && done.indexOf(q.id) < 0);
+      if (!pool.length) pool = QL.filter(q => q.id !== lastQ);
       const pickId = pool[Math.floor(Math.random() * pool.length)].id;
       const cards = $$('.quest-c');
-      const target = QLIST.findIndex(q => q.id === pickId);
+      const target = QL.findIndex(q => q.id === pickId);
       // The highlight runs around the cards and stops on the chosen one (steps % N === target).
       const N = cards.length;
       const steps = RM ? target : 2 * N + target;
@@ -2529,37 +2940,98 @@ button{font:inherit;color:inherit}
   function renderPrint() {
     let inFrame = true;
     try { inFrame = window.self !== window.top; } catch (e) { inFrame = true; }
+    // Trading-card style: frame colour by strength, a type ribbon, the power as a "move", level stars to colour in.
+    // Hero cards come with the hero's picture, or blank for the child to draw (a drawing made in the game always wins).
+    const anyArt = HEROES.some(h => ART[h.id]);
+    const withArt = anyArt && S.printArt !== false;
+    const cardType = h => h.cls ? `⚔️ D&D · ${h.cls}` : (HERO_SETS[1].ids.indexOf(h.id) >= 0 ? '🐾 ⚔️ Në të dy grupet' : '🐾 Heronjtë e vegjël');
     const heroCard = (h, p) => {
       const sk = HERO_STR[h.id], s = STR[sk], d = p ? drawingOf(p) : '', L = p ? levelOf(p) : 0;
-      return `<div class="pcard hero-p s-${sk}"><div class="pc-head"><span class="pc-e" aria-hidden="true">${h.e}</span>${h.name}</div>` +
-        `<div class="pc-pic">${d ? `<img src="${d}" alt="">` : '<span>Vizato heroin këtu</span>'}</div>` +
-        `<div class="pc-line">Emri: <u>${p ? esc(disp(p)) : '&nbsp;'}</u></div>` +
-        `<div class="pc-line">${s.e} ${s.name} <small>(+1)</small></div>` +
-        `<div class="pc-line">⚡ ${h.power}</div>` +
-        `<div class="pc-line">Niveli: ${[1, 2, 3, 4, 5].map(k => `<i class="lvlbox${k <= L ? ' on' : ''}"></i>`).join('')}</div></div>`;
+      const a = !d && withArt && ART[h.id];
+      const art = d ? `<img src="${d}" alt="">` : a ? `<img class="art" src="${ART[h.id]}" alt="">` : '<span class="hint">Vizato heroin këtu</span>';
+      return `<div class="pcard tcard s-${sk}"><div class="tc-in">` +
+        `<div class="tc-top"><span class="tc-name">${h.name}</span><span class="tc-str" title="${s.name}">${s.e}</span></div>` +
+        `<div class="tc-art">${art}${a ? '' : `<span class="tc-badge" aria-hidden="true">${h.e}</span>`}</div>` +
+        `<div class="tc-type">${cardType(h)}</div>` +
+        `<div class="tc-row"><span class="ri" aria-hidden="true">⚡</span><b>${h.power}</b><span class="rv">🎲 2+</span></div>` +
+        `<div class="tc-row"><span class="ri" aria-hidden="true">${s.e}</span><b>${s.name}</b><span class="rv">+1</span></div>` +
+        `<div class="tc-nm">Emri: <u>${p ? esc(disp(p)) : '&nbsp;'}</u></div>` +
+        `<div class="tc-foot"><span class="tc-stars" aria-label="Niveli ${L}">${[1, 2, 3, 4, 5].map(k => k <= L ? '<i class="on">★</i>' : '<i>☆</i>').join('')}</span><span>Nr. ${HEROES.indexOf(h) + 1}/${HEROES.length}</span></div>` +
+        `</div></div>`;
     };
-    const itemCard = (e, name, eff, cls) => `<div class="pcard item-p ${cls || ''}"><div class="pc-big" aria-hidden="true">${e}</div><b>${name}</b><span>${eff}</span></div>`;
+    const itemCard = (e, name, eff, kind) => `<div class="pcard tcard icard k-${kind}"><div class="tc-in">` +
+      `<div class="tc-top"><span class="tc-name">${name}</span></div>` +
+      `<div class="tc-art"><span class="big" aria-hidden="true">${e}</span></div>` +
+      `<div class="tc-type">${kind === 'magic' ? '✨ Send magjik' : '🎒 Gjë e çantës'}</div>` +
+      `<div class="tc-text">${eff}</div>` +
+      `<div class="tc-foot"><span>Heronjtë e Vegjël</span><span class="tc-stars"><i class="on">${kind === 'magic' ? '★★★' : '★'}</i></span></div>` +
+      `</div></div>`;
+    const npcCard = n => `<div class="pcard tcard icard k-npc"><div class="tc-in">` +
+      `<div class="tc-top"><span class="tc-name">${n.name}</span><span class="tc-str" aria-hidden="true">${QUESTS[n.q] ? QUESTS[n.q].e : n.e}</span></div>` +
+      `<div class="tc-art"><img class="art" src="${ART[n.id]}" alt=""></div>` +
+      `<div class="tc-type">${n.role}</div>` +
+      `<div class="tc-text">${n.text}</div>` +
+      `<div class="tc-foot"><span>${QUESTS[n.q] ? QUESTS[n.q].title : ''}</span><span>Heronjtë e Vegjël</span></div>` +
+      `</div></div>`;
+    const npcs = NPCS.filter(n => ART[n.id]).map(npcCard);
+    // Backs: print this sheet on the other side of each card sheet (the grid is centred, so it lines up either way).
+    const BACK = window.CARD_BACK || '';
+    const brandWord = (w, start) => `<span class="w">${Array.from(w).map((ch, i) => `<span class="l" style="--c:var(--c${(start + i) % 5})">${ch}</span>`).join('')}</span>`;
+    const backCard = () => `<div class="pcard pback"><img class="bk" src="${BACK}" alt=""><div class="brand" aria-label="Heronjtë e Vegjël">${brandWord('Heronjtë', 0)}${brandWord('e Vegjël', 8)}</div><span class="tag">🎲 Aventura me zar</span></div>`;
     const sheet = (title, cards) => `<section class="psheet"><h3>Heronjtë e Vegjël · ${title}</h3><div class="pcards">${cards.join('')}</div></section>`;
-    const heroes = (S.players || []).map(p => heroCard(H(p.heroId), p)).concat(HEROES.map(h => heroCard(h, null))).slice(0, 9);
+    // Stand-up figures for the board: front and back of the same picture, folded over the head, with two feet.
+    const figPic = (id, e) => ART[id] ? `<img src="${ART[id]}" alt="">` : `<span class="st-e" aria-hidden="true">${e}</span>`;
+    const stand = (id, name, e, sk) => `<div class="stand ${sk ? 's-' + sk : 'k-npc'}"><div class="st-tab up"><span>${name}</span></div>` +
+      `<div class="st-fig up">${figPic(id, e)}</div><div class="st-fig">${figPic(id, e)}</div><div class="st-tab"><span>${name}</span></div></div>`;
+    const standNote = '<p class="pnote2">✂️ Pritini përgjatë vijës së plotë dhe palosini te vijat me pika: mesi bëhet maja e kokës, këmbët hapen poshtë. Me pak shirit ngjitës qëndrojnë më mirë.</p>';
+    const standSheet = (title, list) => `<section class="psheet"><h3>Heronjtë e Vegjël · ${title}</h3>${standNote}<div class="pstands">${list.join('')}</div></section>`;
+    const BOARDS = window.BOARDS || {};
+    const boardSheet = id => `<section class="psheet pboard"><h3>Heronjtë e Vegjël · ${id === 'dnd' ? 'Harta e misioneve ⚔️ D&amp;D' : 'Harta e aventurave 🐾'}</h3>` +
+      `<p class="pnote2">Në çdo hap të aventurës, heronjtë ecin një gur përpara.</p><div class="bmap"><img src="${BOARDS[id]}" alt="Harta"></div></section>`;
+    const mine = (S.players || []).map(p => setOf(p.heroId));
+    const first = HERO_SETS.find(t => t.id === (mine[0] || load().heroSet || 'kids')) || HERO_SETS[0];
+    const blanks = first.ids.concat(HEROES.map(h => h.id).filter(id => first.ids.indexOf(id) < 0)).map(H);
+    const heroes = (S.players || []).map(p => heroCard(H(p.heroId), p)).concat(blanks.map(h => heroCard(h, null))).slice(0, 9);
     const magic = [].concat(
       [1, 2, 3].map(() => itemCard('🧪', 'Pije magjike', '+2 te zari', 'magic')),
       [1, 2, 3].map(() => itemCard('🍀', 'Tërfil fati', 'Dy hedhje, mbaj më të mirën', 'magic')),
       [1, 2, 3].map(() => itemCard('💎', 'Gur i çmuar', 'Thesar! Ruaje mirë.', 'magic')));
-    const items = PRINT_ITEMS.map(([e, n]) => itemCard(e, n, 'Jepe dhe ia del pa zar'));
+    const items = PRINT_ITEMS.map(([e, n]) => itemCard(e, n, 'Jepe dhe ia del pa zar', 'bag'));
+    const heroStands = first.ids.concat(HEROES.map(h => h.id).filter(id => first.ids.indexOf(id) < 0)).map(id => stand(id, H(id).name, H(id).e, HERO_STR[id]));
+    const npcStands = NPCS.map(n => stand(n.id, n.name, n.e));
+    const boards = [first.id].concat(HERO_SETS.map(t => t.id).filter(id => id !== first.id)).filter(id => BOARDS[id]);
     const rc = $('.rules-card').cloneNode(true);
     ['.rfoot', 'h2', '.rsub'].forEach(s => { const x = rc.querySelector(s); if (x) x.remove(); });
     view.innerHTML = `<section class="printview">
-      <div class="who"><h2>🖨️ Karta për printim</h2><p class="lead">Printojini në letër A4, pritini përgjatë kornizave dhe luani edhe në tavolinë!</p>
+      <div class="who"><h2>🖨️ Karta për printim</h2><p class="lead">Printojini në letër A4, pritini përgjatë kornizave dhe luani edhe në tavolinë! Shënoni vetëm faqet që doni.${window.CARD_BACK ? ' Për pjesën e pasme, printoni faqen «Pjesa e pasme e kartave» në anën tjetër të çdo flete me karta.' : ''}</p>
+        ${anyArt ? `<div class="ptoggle" role="group" aria-label="Kartat e heronjve"><button class="htab" type="button" data-part="1" aria-pressed="${withArt}">🖼️ Me figura</button><button class="htab" type="button" data-part="0" aria-pressed="${!withArt}">✏️ Bosh, për t'i vizatuar</button></div>` : ''}
         <div class="row">${inFrame ? '<p class="pnote">Printimi nuk punon brenda claude.ai. Hapeni lojën nga faqja e saj në shfletues dhe printoni prej andej.</p>' : '<button class="btn go big" id="printBtn" type="button">🖨️ Printo</button>'}<button class="btn" id="printBack" type="button">← Kthehu</button></div></div>
       ${sheet('Kartat e heronjve', heroes)}
+      ${npcs.length ? sheet('Personazhet e aventurave', npcs.slice(0, 9)) : ''}
       ${sheet('Sendet magjike', magic)}
       ${sheet('Gjërat e çantës', items.slice(0, 9))}
       ${sheet('Gjërat e çantës', items.slice(9))}
+      ${BACK ? sheet('Pjesa e pasme e kartave', [1, 2, 3, 4, 5, 6, 7, 8, 9].map(backCard)) : ''}
+      ${boards.map(boardSheet).join('')}
+      ${standSheet('Figurat e heronjve', heroStands.slice(0, 12))}
+      ${standSheet('Figurat e personazheve', npcStands.slice(0, 12))}
       <section class="psheet prules"><h3>Heronjtë e Vegjël · Udhëzuesi i tregimtarit</h3>${rc.innerHTML}</section>
     </section>`;
     const pb = $('#printBtn');
     if (pb) pb.addEventListener('click', () => { Snd.pop(); try { window.print(); } catch (e) {} });
     $('#printBack').addEventListener('click', () => { Snd.pop(); S.screen = 'quest'; render(); });
+    $$('[data-part]').forEach(b => b.addEventListener('click', () => { Snd.pop(); S.printArt = b.dataset.part === '1'; renderPrint(); }));
+    // A tick on each page: unticked pages stay on screen (faded) but are left out of the printout.
+    const skip = S.printSkip || (S.printSkip = {}), seen = {};
+    const markLast = () => { const on = $$('.psheet').filter(x => !x.classList.contains('skip')); $$('.psheet').forEach(x => x.classList.toggle('plast', x === on[on.length - 1])); };
+    $$('.psheet').forEach(sec => {
+      const h = sec.querySelector('h3'), t = h.textContent; seen[t] = (seen[t] || 0) + 1;
+      const key = t + '#' + seen[t];
+      h.insertAdjacentHTML('beforeend', `<label class="pick"><input type="checkbox"${skip[key] ? '' : ' checked'}> Printo</label>`);
+      sec.classList.toggle('skip', !!skip[key]);
+      h.querySelector('input').addEventListener('change', e => { skip[key] = !e.target.checked; sec.classList.toggle('skip', skip[key]); markLast(); });
+    });
+    markLast();
   }
 
   /* ---------- hero cards: each child draws their own hero (kept on this device) ---------- */
@@ -2575,7 +3047,7 @@ button{font:inherit;color:inherit}
     const h = H(p.heroId), L = levelOf(p), doneN = (load().levels || {})[pkey(p)] || 0;
     view.innerHTML = `<section class="sheet">
       <div class="herocard">
-        <div class="hc-head"><span class="hc-e" aria-hidden="true">${h.e}</span><div><h2 class="hc-name">${esc(disp(p))}</h2><p class="hc-sub">Karta e heroit · ${h.name} · Niveli ${L}: ${levelTitle(L)}</p></div>${MODEL_OF_HERO[p.heroId] ? v3dBtn(MODEL_OF_HERO[p.heroId]) : ''}</div>
+        <div class="hc-head"><span class="hc-e" aria-hidden="true">${heroE(h.id)}</span><div><h2 class="hc-name">${esc(disp(p))}</h2><p class="hc-sub">Karta e heroit · ${h.name}${h.cls ? ` (${h.cls})` : ''} · Niveli ${L}: ${levelTitle(L)}</p></div>${MODEL_OF_HERO[p.heroId] ? v3dBtn(MODEL_OF_HERO[p.heroId]) : ''}</div>
         <div class="hc-body">
           <div class="hc-draw"><canvas id="pad" width="600" height="600" aria-label="Vizato heroin"></canvas><p class="hc-hint" id="padHint">Vizato heroin tënd me gisht!</p></div>
           <div class="hc-tools">

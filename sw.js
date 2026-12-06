@@ -1,6 +1,6 @@
 // Offline cache for Heronjtë e Vegjël. A new VERSION replaces the old cache on the next online visit.
-const VERSION = "heronjte-c50351b11b";
-const CORE = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png", "./apple-touch-icon.png", "./models/pufi.glb", "./models/roboti.glb", "./models/tigri.glb"];
+const VERSION = "heronjte-d7f90d084a";
+const CORE = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png", "./apple-touch-icon.png", "./models/pufi.glb", "./models/roboti.glb", "./models/tigri.glb", "./img/heroes/bard.webp", "./img/heroes/dino.webp", "./img/heroes/elfi.webp", "./img/heroes/golem.webp", "./img/heroes/grifon.webp", "./img/heroes/kalo.webp", "./img/heroes/kobold.webp", "./img/heroes/luan.webp", "./img/heroes/magj.webp", "./img/heroes/mimik.webp", "./img/heroes/ninx.webp", "./img/heroes/pelte.webp", "./img/heroes/prnc.webp", "./img/heroes/pufi.webp", "./img/heroes/robo.webp", "./img/heroes/supr.webp", "./img/heroes/tigr.webp", "./img/heroes/toli.webp", "./img/heroes/xhux.webp", "./img/heroes/zjarrmi.webp", "./img/card-back.webp", "./img/board-dnd.webp", "./img/board-kids.webp"];
 const FONT_CSS = "https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Grandstander:wght@600;800;900&display=swap";
 const VIEWER = "https://cdn.jsdelivr.net/npm/@google/model-viewer@3.4.0/dist/model-viewer.min.js";
 
