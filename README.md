@@ -8,6 +8,7 @@ Two ways to play, as tabs on the hero and adventure screens:
 
 How the kids shape the story:
 - **Encounters:** "what does your hero do?" Each approach shows how hard it is (🎲 2+, 3+, 4+) and what kind of check it is (💪 strength, 🧠 wits, ❤️ heart). A low roll is a funny "Oops!", then the other child helps and it works.
+- **Plain dice rolls:** every number gets the heroes through (and counts the apples, steps or crystals), but 1–2 brings a funny "Oops!" on the way and 5–6 a surprise for the bag, a 🍀 or a 🧪. The roll screen shows this before the die is thrown. Like D&D, the choices decide the road and the die decides how well it goes.
 - **Together (2 players):** both kids roll and keep the better die (🎲🎲 4+).
 - **Hero powers:** every hero's power works on 2+; once per adventure, twice from level 3, three times from level 5.
 - **The bag:** every adventure starts with a 🧪 magic drink (+2 to a roll) and a 🍀 lucky clover (roll twice, keep the better). Successes can turn up more as loot, a 6 finds a 💎, and things collected early (fruit, carrots, shells, fish, honey, a bone…) unlock a sure-fire option later.
@@ -25,6 +26,7 @@ How the kids shape the story:
 - **Boards:** the 🐾 world map and the ⚔️ D&D map, each over a whole page. At every step of the adventure the heroes move one stone forward.
 - **Stand-up figures:** every hero and adventure character as a fold-over paper figure (3 × 4 cm) to move on the board.
 - **Rules:** a one-page guide for the narrator.
+- **Adventure scripts:** for playing without a screen. Pick one or more adventures under **📜 Skenarët** and each prints as a script (about two pages): every scene to read aloud, the narrator tips, when to move a stone on the board, each choice and how high the die must roll, what 1–2 and 5–6 bring, the bag items, and where each road leads. The scripts are made from the adventures in the game, so the paper and the screen always tell the same story. **Printo vetëm skenarët** leaves only the scripts ticked.
 
 ## Character pictures
 
