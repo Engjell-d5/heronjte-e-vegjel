@@ -6,14 +6,14 @@
 <meta name="theme-color" content="#BFE4F7">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Heronjtë">
+<meta name="apple-mobile-web-app-title" content="Aventurat">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
-<script>window.HERO_ART = window.HERO_ART || {"bard":"img/heroes/bard.webp","dino":"img/heroes/dino.webp","elfi":"img/heroes/elfi.webp","golem":"img/heroes/golem.webp","grifon":"img/heroes/grifon.webp","kalo":"img/heroes/kalo.webp","kobold":"img/heroes/kobold.webp","luan":"img/heroes/luan.webp","magj":"img/heroes/magj.webp","mimik":"img/heroes/mimik.webp","ninx":"img/heroes/ninx.webp","pelte":"img/heroes/pelte.webp","prnc":"img/heroes/prnc.webp","pufi":"img/heroes/pufi.webp","robo":"img/heroes/robo.webp","supr":"img/heroes/supr.webp","tigr":"img/heroes/tigr.webp","toli":"img/heroes/toli.webp","xhux":"img/heroes/xhux.webp","zjarrmi":"img/heroes/zjarrmi.webp"}; window.CARD_BACK = window.CARD_BACK || 'img/card-back.webp'; window.BOARDS = window.BOARDS || {"dnd":"img/board-dnd.webp","kids":"img/board-kids.webp"};</script>
-<title>Heronjtë e Vegjël</title>
+<script>window.HERO_ART = window.HERO_ART || {"bard":"img/heroes/bard.webp","dino":"img/heroes/dino.webp","elfi":"img/heroes/elfi.webp","golem":"img/heroes/golem.webp","grifon":"img/heroes/grifon.webp","kalo":"img/heroes/kalo.webp","kobold":"img/heroes/kobold.webp","luan":"img/heroes/luan.webp","magj":"img/heroes/magj.webp","mimik":"img/heroes/mimik.webp","ninx":"img/heroes/ninx.webp","pelte":"img/heroes/pelte.webp","prnc":"img/heroes/prnc.webp","pufi":"img/heroes/pufi.webp","robo":"img/heroes/robo.webp","supr":"img/heroes/supr.webp","tigr":"img/heroes/tigr.webp","toli":"img/heroes/toli.webp","xhux":"img/heroes/xhux.webp","zjarrmi":"img/heroes/zjarrmi.webp"}; window.CARD_BACK = window.CARD_BACK || 'img/card-back.webp'; window.BOARDS = window.BOARDS || {"dnd":"img/board-dnd.webp","kids":"img/board-kids.webp"}; window.TIKODO = window.TIKODO || {"logo":"img/brand/tikodo-logo.webp","robot":"img/brand/tikodo-robot.webp"};</script>
+<title>TiKodo Aventurat</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -255,6 +255,15 @@ button{font:inherit;color:inherit}
 /* ---------- title / setup ---------- */
 .title{flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px}
 .cover-wrap{position:relative}
+/* TiKodo: the maker's logo on a plate above the game's name, and a line at the foot of the cover */
+.tk-plate{display:inline-flex;align-items:center;margin:0 0 .45rem;background:var(--card);border:3px solid var(--ink);border-radius:16px;padding:.3em .7em;box-shadow:0 4px 0 var(--ink)}
+.tk-plate img{display:block;height:clamp(30px,1.2rem + 2.6vw,54px);width:auto}
+.tk-word{font-family:var(--font-display);font-weight:900;font-size:clamp(1.4rem,1rem + 1.6vw,2.2rem)}
+.tk-foot{margin:0;align-self:center;display:flex;align-items:center;gap:8px;font-family:var(--font-display);font-weight:800;font-size:.95rem;color:var(--ink-soft)}
+.tk-foot a{color:var(--ink)}
+.tk-r{height:1.5em;width:auto;vertical-align:middle}
+.tk-h{display:inline-flex;align-items:center;gap:.3em}
+.tk-h .tk-r{height:1.25em}
 .cover{height:clamp(330px,60vh,560px)}
 .cover-text{position:absolute;left:0;top:0;right:0;padding:clamp(14px,3vw,34px);z-index:6;pointer-events:none}
 .logo{margin:0;font-family:var(--font-display);font-weight:900;font-size:clamp(2.5rem,1.4rem + 5.4vw,5.4rem);line-height:.98;display:flex;flex-wrap:wrap;gap:0 .26em}
@@ -397,7 +406,8 @@ button{font:inherit;color:inherit}
 .printview > .who{align-items:flex-start}
 .pnote{margin:0;color:var(--ink-soft);max-width:46ch}
 .psheet{background:var(--card);border:3px solid var(--ink);border-radius:18px;padding:12px}
-.psheet h3{margin:0 0 8px;font-family:var(--font-display);font-weight:800;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.psheet h3{margin:0 0 8px;font-family:var(--font-display);font-weight:800;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.psheet h3 .pick{margin-left:auto}
 /* choose which pages to print */
 .pick{font-family:var(--font-body);font-weight:700;font-size:.95rem;display:inline-flex;align-items:center;gap:6px;cursor:pointer;background:var(--sun-pale);border:2px solid var(--ink);border-radius:999px;padding:3px 12px 3px 8px}
 .pick input{width:20px;height:20px;margin:0;accent-color:var(--ink)}
@@ -430,6 +440,7 @@ button{font:inherit;color:inherit}
 .pback .bk{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .pback .brand{position:absolute;left:12.5%;right:12.5%;top:9.5%;background:#FFFBF0;border:.7cqw solid var(--ink);border-radius:6cqw;padding:2.4cqw 1cqw 3.6cqw;text-align:center;box-shadow:0 1.4cqw 0 var(--ink);font-family:var(--font-display);font-weight:900;font-size:12.2cqw;line-height:1}
 .pback .brand .w{display:block;white-space:nowrap}
+.pback .brand .tkb{display:block;width:82%;height:auto;margin:.4cqw auto 1.6cqw}
 .pback .brand .l{color:var(--c);text-shadow:.55cqw 0 0 var(--ink),-.55cqw 0 0 var(--ink),0 .55cqw 0 var(--ink),0 -.55cqw 0 var(--ink),.4cqw .4cqw 0 var(--ink),-.4cqw -.4cqw 0 var(--ink),.4cqw -.4cqw 0 var(--ink),-.4cqw .4cqw 0 var(--ink),0 1.1cqw 0 var(--ink)}
 .pback .tag{position:absolute;left:50%;bottom:9.5%;transform:translateX(-50%);white-space:nowrap;background:var(--sun);border:.6cqw solid var(--ink);border-radius:999px;padding:.8cqw 4cqw;font-family:var(--font-display);font-weight:800;font-size:5.6cqw;color:var(--ink)}
 .k-npc{--fr:linear-gradient(140deg,#9FE3F0,#3BA7C9 46%,#5CCB6E);--tint:#E0F4FA}
@@ -640,7 +651,7 @@ button{font:inherit;color:inherit}
       <ul>
         <li>Ju jeni tregimtari. Lexoni me zë kartën e bardhë; shiriti i verdhë «Për tregimtarin» është vetëm për ju.</li>
         <li>Fëmijët zgjedhin heroin dhe aventurën, ose prekin «Surprizë». Shkruani emrat e tyre, që secili të ketë nivelin e vet.</li>
-        <li>Heronjtë vijnë në dy grupe: «🐾 Heronjtë e vegjël» (kafshë, robot, princ) dhe «⚔️ Heronjtë e D&D» (kalorës, magjistar, elf, ninxha, bard, xhuxh). Te aventurat, «⚔️ Misionet D&D» fillojnë në bujtinë, si një lojë e vërtetë D&D.</li>
+        <li>Heronjtë vijnë në dy grupe: «🐾 Heronjtë e vegjël» (kafshë, robot, princ) dhe «⚔️ Heronjtë e legjendave» (kalorës, magjistar, elf, ninxha, bard, xhuxh). Te aventurat, «⚔️ Misionet e legjendave» fillojnë në bujtinë, si një lojë e vërtetë me role.</li>
         <li>Një aventurë zgjat rreth 10 minuta. Nëse loja mbyllet përgjysmë, në faqen e parë prekni «▶ Vazhdo aventurën».</li>
         <li>Me zar të vërtetë: në faqen e aventurave prekni «🎲 Zari». Pastaj fëmija hedh zarin në tavolinë dhe prek numrin që ra.</li>
       </ul>
@@ -717,7 +728,7 @@ button{font:inherit;color:inherit}
     { id: 'supr', e: '🦸‍♂️', name: 'Superheroi', power: 'Fluturimi', act: n => `${n} fluturon si superhero: Uuush!` },
     { id: 'robo', e: '🤖', name: 'Roboti', power: 'Dritat magjike', act: n => `${n} bën bip-bup dhe ndez dritat!` },
     { id: 'prnc', e: '🤴', name: 'Princi', power: 'Mburoja e fortë', act: n => `${n} ngre mburojën: Përpara!` },
-    // Kid versions of the classic D&D classes (the «⚔️ Heronjtë e D&D» tab).
+    // Kid versions of the classic fantasy classes (the «⚔️ Heronjtë e legjendave» tab).
     { id: 'kalo', e: '🤺', name: 'Kalorësi', cls: 'Luftëtar', power: 'Shpata që shkëlqen', act: n => `${n} ngre shpatën që shkëlqen: Për miqtë e mi!` },
     { id: 'elfi', e: '🧝‍♂️', name: 'Elfi', cls: 'Shigjetar', power: 'Shigjeta e yjeve', act: n => `${n} lëshon shigjetën e yjeve: Fiuuu!` },
     { id: 'ninx', e: '🥷', name: 'Ninxha', cls: 'Fshehtak', power: 'Hapat e heshtur', act: n => `${n} ecën pa zë, në majë të gishtave: Shhh!` },
@@ -727,8 +738,8 @@ button{font:inherit;color:inherit}
   // Two sets of heroes on the pick screen. The wizard belongs to both.
   const HERO_SETS = [
     { id: 'kids', label: '🐾 Heronjtë e vegjël', ids: ['luan', 'tigr', 'magj', 'dino', 'supr', 'robo', 'prnc'] },
-    { id: 'dnd', label: '⚔️ Heronjtë e D&D', ids: ['kalo', 'magj', 'elfi', 'ninx', 'bard', 'xhux'],
-      lead: 'Si në D&D: çdo hero ka klasën e vet.' }
+    { id: 'dnd', label: '⚔️ Heronjtë e legjendave', ids: ['kalo', 'magj', 'elfi', 'ninx', 'bard', 'xhux'],
+      lead: 'Si në lojërat me role: çdo hero ka klasën e vet.' }
   ];
   // The set a hero belongs to; for the wizard (in both) the set chosen last time.
   const setOf = id => {
@@ -766,6 +777,9 @@ button{font:inherit;color:inherit}
   // Pictures of the heroes (and of Pufi), made by build/art.py and listed by the build in window.HERO_ART.
   // Where a picture is missing the emoji stays.
   const ART = window.HERO_ART || {};
+  // TiKodo, the maker: the logo on the cover and the card backs, the robot on every printed page.
+  const TK = window.TIKODO || {};
+  const tkRobot = () => TK.robot ? `<img class="tk-r" src="${TK.robot}" alt="">` : '';
   const pic = (id, fallback) => ART[id] ? `<img class="hpic" src="${ART[id]}" alt="" draggable="false">` : fallback;
   const heroE = id => pic(id, H(id).e);
   // Adventure characters: a picture in the scenes and a printed card each, once art/ has a picture of them.
@@ -781,7 +795,7 @@ button{font:inherit;color:inherit}
   ];
   const npcE = id => { const n = NPCS.find(x => x.id === id); return pic(id, n ? n.e : '❓'); };
   const pufiE = () => npcE('pufi');
-  // Each hero has one strength (like a D&D ability). Matching approaches get +1 on the die.
+  // Each hero has one strength (like an ability in a role-playing game). Matching approaches get +1 on the die.
   const STR = {
     f: { e: '💪', name: 'Forcë', praise: 'Sa i fortë!' },
     m: { e: '🧠', name: 'Mençuri', praise: 'Sa i zgjuar!' },
@@ -981,7 +995,7 @@ button{font:inherit;color:inherit}
   }
   const cloudStone = ([x, y], rx) => `<ellipse cx="${(x * 1.6).toFixed(1)}" cy="${y + 0.6}" rx="${rx || 7}" ry="2.8" fill="#FFFFFF" stroke="#232C5E" stroke-width="0.6"/>`;
 
-  // Backdrop parts for the D&D missions.
+  // Backdrop parts for the legend missions.
   const PLANKS = (() => { let d = ''; for (let x = 10; x < 160; x += 10) d += `M${x} 0 V80 `; return `<path d="${d}" stroke="#A86F42" stroke-width=".7"/>`; })();
   const TAVERN = PLANKS + '<rect y="8" width="160" height="4" fill="#7A4A2A"/>' +
     '<rect x="14" y="22" width="26" height="20" rx="2" fill="#2B3A78" stroke="#6B4024" stroke-width="2"/><path d="M27 22 V42 M14 32 H40" stroke="#6B4024" stroke-width="1.2"/><circle cx="20" cy="27" r="1" fill="#FFF6C8"/><circle cx="21" cy="38" r=".8" fill="#FFF6C8"/><circle cx="34" cy="27" r="2.4" fill="#FFF6C8"/>' +
@@ -2364,7 +2378,7 @@ button{font:inherit;color:inherit}
       }
     },
 
-    // ---------- D&D missions (the «⚔️ Misionet D&D» tab) ----------
+    // ---------- legend missions (the «⚔️ Misionet e legjendave» tab) ----------
     bujtina: {
       id: 'bujtina', e: '🥧', title: 'Byrekët e Bujtinës', blurb: 'Koboldët e vegjël morën byrekët e festës.', start: 'intro', dnd: true,
       trail: () => ['🗺️', '🕸️', pathIcon('smell', '👃', 'crystal', '💎'), '📦', '🦎', '🥧'],
@@ -2372,7 +2386,7 @@ button{font:inherit;color:inherit}
         intro: { kind: 'next', bg: 'tavern', step: -1, heroPos: [[12, 97], [24, 97]],
           build: () => prop('📜', 30, 50, 9, { anim: 'sway' }) + prop(npcE('toli'), 56, 96, 24, { anim: 'bob2' }),
           text: () => 'Çdo aventurë e madhe fillon në një bujtinë! Ne jemi te bujtina «Dragoi i Gëzuar». Bujtinari Toli është i mërzitur: «Koboldët e vegjël vodhën të gjithë byrekët e festës!» Koboldët janë hardhuca të vogla që flasin. A e pranojmë misionin?',
-          tip: 'Si në D&D: secili fëmijë prezanton heroin e vet me zë, p.sh. «Unë jam Ardi, kalorësi!» Pastaj pyetini: A e pranoni misionin?',
+          tip: 'Si në lojërat me role: secili fëmijë prezanton heroin e vet me zë, p.sh. «Unë jam Ardi, kalorësi!» Pastaj pyetini: A e pranoni misionin?',
           button: 'Po! E pranojmë misionin!', next: 'map' },
         map: { kind: 'roll', bg: 'forest', step: 0, heroPos: [[8, 97], [18, 97]],
           build: () => prop('🌲', 34, 62, 14) + prop('🌲', 62, 58, 16) + prop('🌲', 90, 64, 13) + prop('🍪', 76, 95, 6, { cls: 'hide', attrs: 'id="crumb"' }),
@@ -2387,7 +2401,7 @@ button{font:inherit;color:inherit}
         web: { kind: 'enc', bg: 'dungeon', step: 1, heroPos: [[12, 97], [24, 97]],
           build: () => torches() + prop('🕸️', 66, 74, 30, { attrs: 'id="web"' }) + prop('🦇', 86, 26, 8, { anim: 'bob2' }),
           text: () => 'Hyrja e shpellës është e mbyllur me një rrjetë të madhe ngjitëse. Një lakuriq nate i vogël, Lili, na shikon nga lart. Si kalojmë?',
-          tip: 'Kjo është një «provë», si në D&D. Shenjat te zgjedhjet tregojnë llojin e provës: 💪 forcë, 🧠 mençuri, ❤️ zemër. Pyetini fëmijën: Çfarë bën heroi yt?',
+          tip: 'Kjo është një «provë», si në lojërat me role. Shenjat te zgjedhjet tregojnë llojin e provës: 💪 forcë, 🧠 mençuri, ❤️ zemër. Pyetini fëmijën: Çfarë bën heroi yt?',
           options: [
             { id: 'jump', e: '🦘', label: 'Kërce mbi rrjetë', dc: 4, str: 'f', fx: { type: 'jumps' },
               win: 'Hop! Kërcyem lart mbi rrjetë si kangurë.', oops: 'Hop… dhe mbetëm ngjitur te rrjeta si miza! Qeshim dhe shkëputemi: plop!' },
@@ -2403,7 +2417,7 @@ button{font:inherit;color:inherit}
         fork: { kind: 'choice', bg: 'dungeon', step: 2, heroPos: [[34, 97], [66, 97]],
           build: () => torches() + prop('🥧', 22, 62, 8, { anim: 'bob' }) + prop('💎', 78, 62, 8, { anim: 'glint' }),
           text: () => 'Shpella ndahet në dy tunele. Nga njëri vjen erë byreku, nga tjetri shkëlqejnë kristale. Nga shkojmë?',
-          tip: 'Lërini fëmijët të vendosin si grup, si në D&D. Pyetini: Pse zgjodhët atë rrugë?',
+          tip: 'Lërini fëmijët të vendosin si grup, si në lojërat me role. Pyetini: Pse zgjodhët atë rrugë?',
           options: [{ id: 'smell', e: '👃', label: 'Ndiq erën e byrekut', to: 'smell' }, { id: 'crystal', e: '💎', label: 'Te kristalet', to: 'crystal' }] },
         smell: { kind: 'roll', bg: 'dungeon', step: 2, heroPos: [[10, 97], [22, 97]],
           build: () => torches() + prop('🍯', 84, 94, 9, { cls: 'hide', attrs: 'id="honeyJar"' }),
@@ -2457,7 +2471,7 @@ button{font:inherit;color:inherit}
         end: { kind: 'end', bg: 'tavern', step: 5, heroPos: endHeroes,
           build: () => prop(npcE('toli'), 50, 96, 18, { anim: 'bob' }) + prop(npcE('kobold'), 34, 97, 9, { anim: 'bob2' }) + prop(npcE('kobold'), 66, 97, 9, { anim: 'bob' }) + prop('🥧', 50, 62, 12, { anim: 'glint' }) + confetti(28),
           text: () => 'Festa në bujtinë fillon! Heronjtë, Toli dhe koboldët hanë byrek bashkë. Toli i shkruan emrat tuaj në murin e heronjve të bujtinës.',
-          tip: 'Pyetini si në fund të një loje D&D: Cili ishte momenti juaj më i mirë?' }
+          tip: 'Pyetini si në fund të një loje me role: Cili ishte momenti juaj më i mirë?' }
       }
     },
 
@@ -2557,7 +2571,7 @@ button{font:inherit;color:inherit}
         intro: { kind: 'next', bg: 'castle', step: -1, heroPos: [[12, 97], [24, 97]],
           build: () => prop('🚩', 8, 24, 7) + prop('🚩', 92, 24, 7) + prop('👸', 58, 96, 24, { anim: 'bob2' }),
           text: () => 'Mbretëresha Ana ka thirrur grupin e heronjve: «Kurora e mbretërisë u zhduk natën! Dikush pa një dragua që fluturonte drejt malit me diçka që shkëlqente.» Ky është një mision i vërtetë. A e pranojmë?',
-          tip: 'Si në D&D: pyetini secilin fëmijë: Çfarë merr heroi yt me vete për rrugë? Pastaj: A e pranoni misionin?',
+          tip: 'Si në lojërat me role: pyetini secilin fëmijë: Çfarë merr heroi yt me vete për rrugë? Pastaj: A e pranoni misionin?',
           button: 'Po! E pranojmë misionin!', next: 'shrooms' },
         shrooms: { kind: 'roll', bg: 'night', step: 0, heroPos: [[8, 97], [18, 97]],
           build: () => twinkles(16) + '<div class="glow"></div>',
@@ -2643,7 +2657,7 @@ button{font:inherit;color:inherit}
         end: { kind: 'end', bg: 'castle', step: 5, heroPos: endHeroes,
           build: () => prop('👸', 40, 96, 18, { anim: 'bob', inner: '<i class="held">👑</i>' }) + prop(npcE('zjarrmi'), 66, 72, 24, { anim: 'fly' }) + prop('🏮', 52, 40, 8, { anim: 'bob2' }) + confetti(30),
           text: () => 'Kurora kthehet në kështjellë dhe mbretëresha Ana bën festë. Dragoi Zjarrmi merr dhuratë një fener të madh, që të mos ketë më frikë natën. Tani ai është miku i mbretërisë!',
-          tip: 'Pyetini si në fund të një loje D&D: Çfarë bëri heroi yt më mirë sot?' }
+          tip: 'Pyetini si në fund të një loje me role: Çfarë bëri heroi yt më mirë sot?' }
       }
     }
   };
@@ -2651,7 +2665,7 @@ button{font:inherit;color:inherit}
   // Two tabs on the adventures screen; the giant's castle fits both.
   const QUEST_SETS = [
     { id: 'kids', label: '🐾 Aventurat', ids: ['yll', 'ylber', 'bubi', 'det', 'hena', 'dino', 'gjigant', 'debore', 'ferma', 'nendet'] },
-    { id: 'dnd', label: '⚔️ Misionet D&D', ids: ['bujtina', 'kulla', 'dragoi', 'gjigant'], lead: 'Misione si në D&D: bujtina, shpella, kulla dhe dragoi. Zgjidhni një, ose prekni «Surprizë».' }
+    { id: 'dnd', label: '⚔️ Misionet e legjendave', ids: ['bujtina', 'kulla', 'dragoi', 'gjigant'], lead: 'Misione si në lojërat me role: bujtina, shpella, kulla dhe dragoi. Zgjidhni një, ose prekni «Surprizë».' }
   ];
   const curScene = () => QUESTS[S.quest] && QUESTS[S.quest].scenes[S.scene];
 
@@ -2919,7 +2933,7 @@ button{font:inherit;color:inherit}
     view.innerHTML = `<section class="title">
       <div class="cover-wrap">
         <div class="cover stage">${BD.meadow()}<div class="layer">${sunHTML()}${cloudsHTML()}${prop('🌈', 62, 50, 16)}${prop('🏰', 82, 62, 15)}${prop('🌳', 95, 68, 9)}${prop(heroE('luan'), 9, 95, 11, { anim: 'bob' })}${prop(heroE('tigr'), 19, 93, 10, { anim: 'bob2' })}${prop(heroE('robo'), 29, 95, 11, { anim: 'bob' })}${prop(pufiE(), 46, 95, 21, { anim: 'bob2' })}</div>
-          <div class="cover-text"><h1 class="logo" aria-label="Heronjtë e Vegjël">${word('Heronjtë', 0)} ${word('e', 8)} ${word('Vegjël', 9)}</h1><p class="sub">13 aventura me zar, edhe misione D&amp;D</p></div>
+          <div class="cover-text">${TK.logo ? `<span class="tk-plate"><img src="${TK.logo}" alt="TiKodo"></span>` : '<span class="tk-plate tk-word">TiKodo</span>'}<h1 class="logo" aria-label="TiKodo Aventurat">${word('Aventurat', 0)}</h1><p class="sub">13 aventura me zar për heronj të vegjël</p></div>
         </div>
         <button class="btn big go play pulse" id="playBtn" type="button">Luaj! <span aria-hidden="true">▶</span></button>
       </div>
@@ -2927,9 +2941,10 @@ button{font:inherit;color:inherit}
       <div class="roles">
         <div class="role you"><h3>Ju jeni tregimtari</h3><p>Lexoni me zë kartën e bardhë. Shiriti i verdhë është vetëm për ju: zëra, pyetje dhe lojëra të vogla.</p></div>
         <div class="role"><h3>Fëmijët janë heronjtë</h3><p>Ata vendosin çfarë bën heroi, hedhin zarin dhe përdorin fuqinë e heroit. Gjërat në çantë ndihmojnë: pija magjike 🧪 i shton zarit 2, tërfili i fatit 🍀 jep dy hedhje.</p></div>
-        <div class="role"><h3>Të gjithë fitojnë</h3><p>Nuk ka humbje: kur zari bie i ulët, shoku ndihmon. Pas çdo aventure heroi ngrihet një nivel dhe fuqia e tij forcohet. Dhjetë aventura, rreth 10 minuta secila.</p></div>
+        <div class="role"><h3>Të gjithë fitojnë</h3><p>Nuk ka humbje: kur zari bie i ulët, shoku ndihmon. Pas çdo aventure heroi ngrihet një nivel dhe fuqia e tij forcohet. 13 aventura, rreth 10 minuta secila.</p></div>
       </div>
       <button class="linkbtn" id="rulesBtn" type="button">📜 Si luhet: udhëzuesi i tregimtarit</button>
+      <p class="tk-foot">${tkRobot()}<span>Një lojë nga <a href="https://tikodo.al" target="_blank" rel="noopener">TiKodo</a> · Teknologjia për fëmijë</span></p>
       <p class="offline-note" id="offlineNote"${window.__offlineReady ? '' : ' hidden'}><span aria-hidden="true">✓</span> Loja punon edhe pa internet në këtë pajisje.</p>
     </section>`;
     $('#playBtn').addEventListener('click', () => { Snd.init(); Snd.pop(); wake(); S.screen = 'count'; render(); });
@@ -3097,7 +3112,7 @@ button{font:inherit;color:inherit}
     // Hero cards come with the hero's picture, or blank for the child to draw (a drawing made in the game always wins).
     const anyArt = HEROES.some(h => ART[h.id]);
     const withArt = anyArt && S.printArt !== false;
-    const cardType = h => h.cls ? `⚔️ D&D · ${h.cls}` : (HERO_SETS[1].ids.indexOf(h.id) >= 0 ? '🐾 ⚔️ Në të dy grupet' : '🐾 Heronjtë e vegjël');
+    const cardType = h => h.cls ? `⚔️ ${h.cls}` : (HERO_SETS[1].ids.indexOf(h.id) >= 0 ? '🐾 ⚔️ Në të dy grupet' : '🐾 Heronjtë e vegjël');
     const heroCard = (h, p) => {
       const sk = HERO_STR[h.id], s = STR[sk], d = p ? drawingOf(p) : '', L = p ? levelOf(p) : 0;
       const a = !d && withArt && ART[h.id];
@@ -3117,29 +3132,30 @@ button{font:inherit;color:inherit}
       `<div class="tc-art"><span class="big" aria-hidden="true">${e}</span></div>` +
       `<div class="tc-type">${kind === 'magic' ? '✨ Send magjik' : '🎒 Gjë e çantës'}</div>` +
       `<div class="tc-text">${eff}</div>` +
-      `<div class="tc-foot"><span>Heronjtë e Vegjël</span><span class="tc-stars"><i class="on">${kind === 'magic' ? '★★★' : '★'}</i></span></div>` +
+      `<div class="tc-foot"><span>TiKodo Aventurat</span><span class="tc-stars"><i class="on">${kind === 'magic' ? '★★★' : '★'}</i></span></div>` +
       `</div></div>`;
     const npcCard = n => `<div class="pcard tcard icard k-npc"><div class="tc-in">` +
       `<div class="tc-top"><span class="tc-name">${n.name}</span><span class="tc-str" aria-hidden="true">${QUESTS[n.q] ? QUESTS[n.q].e : n.e}</span></div>` +
       `<div class="tc-art"><img class="art" src="${ART[n.id]}" alt=""></div>` +
       `<div class="tc-type">${n.role}</div>` +
       `<div class="tc-text">${n.text}</div>` +
-      `<div class="tc-foot"><span>${QUESTS[n.q] ? QUESTS[n.q].title : ''}</span><span>Heronjtë e Vegjël</span></div>` +
+      `<div class="tc-foot"><span>${QUESTS[n.q] ? QUESTS[n.q].title : ''}</span><span>TiKodo Aventurat</span></div>` +
       `</div></div>`;
     const npcs = NPCS.filter(n => ART[n.id]).map(npcCard);
     // Backs: print this sheet on the other side of each card sheet (the grid is centred, so it lines up either way).
     const BACK = window.CARD_BACK || '';
     const brandWord = (w, start) => `<span class="w">${Array.from(w).map((ch, i) => `<span class="l" style="--c:var(--c${(start + i) % 5})">${ch}</span>`).join('')}</span>`;
-    const backCard = () => `<div class="pcard pback"><img class="bk" src="${BACK}" alt=""><div class="brand" aria-label="Heronjtë e Vegjël">${brandWord('Heronjtë', 0)}${brandWord('e Vegjël', 8)}</div><span class="tag">🎲 Aventura me zar</span></div>`;
-    const sheet = (title, cards) => `<section class="psheet"><h3>Heronjtë e Vegjël · ${title}</h3><div class="pcards">${cards.join('')}</div></section>`;
+    const backCard = () => `<div class="pcard pback"><img class="bk" src="${BACK}" alt=""><div class="brand" aria-label="TiKodo Aventurat">${TK.logo ? `<img class="tkb" src="${TK.logo}" alt="">` : brandWord('TiKodo', 3)}${brandWord('Aventurat', 0)}</div><span class="tag">🎲 Aventura me zar</span></div>`;
+    const brandH = () => `<span class="tk-h">${tkRobot()}TiKodo Aventurat</span> · `;
+    const sheet = (title, cards) => `<section class="psheet"><h3>${brandH()}${title}</h3><div class="pcards">${cards.join('')}</div></section>`;
     // Stand-up figures for the board: front and back of the same picture, folded over the head, with two feet.
     const figPic = (id, e) => ART[id] ? `<img src="${ART[id]}" alt="">` : `<span class="st-e" aria-hidden="true">${e}</span>`;
     const stand = (id, name, e, sk) => `<div class="stand ${sk ? 's-' + sk : 'k-npc'}"><div class="st-tab up"><span>${name}</span></div>` +
       `<div class="st-fig up">${figPic(id, e)}</div><div class="st-fig">${figPic(id, e)}</div><div class="st-tab"><span>${name}</span></div></div>`;
     const standNote = '<p class="pnote2">✂️ Pritini përgjatë vijës së plotë dhe palosini te vijat me pika: mesi bëhet maja e kokës, këmbët hapen poshtë. Me pak shirit ngjitës qëndrojnë më mirë.</p>';
-    const standSheet = (title, list) => `<section class="psheet"><h3>Heronjtë e Vegjël · ${title}</h3>${standNote}<div class="pstands">${list.join('')}</div></section>`;
+    const standSheet = (title, list) => `<section class="psheet"><h3>${brandH()}${title}</h3>${standNote}<div class="pstands">${list.join('')}</div></section>`;
     const BOARDS = window.BOARDS || {};
-    const boardSheet = id => `<section class="psheet pboard"><h3>Heronjtë e Vegjël · ${id === 'dnd' ? 'Harta e misioneve ⚔️ D&amp;D' : 'Harta e aventurave 🐾'}</h3>` +
+    const boardSheet = id => `<section class="psheet pboard"><h3>${brandH()}${id === 'dnd' ? 'Harta e misioneve ⚔️' : 'Harta e aventurave 🐾'}</h3>` +
       `<p class="pnote2">Në çdo hap të aventurës, heronjtë ecin një gur përpara.</p><div class="bmap"><img src="${BOARDS[id]}" alt="Harta"></div></section>`;
     const mine = (S.players || []).map(p => setOf(p.heroId));
     const first = HERO_SETS.find(t => t.id === (mine[0] || load().heroSet || 'kids')) || HERO_SETS[0];
@@ -3222,7 +3238,7 @@ button{font:inherit;color:inherit}
         return `<article class="sk"><header class="sk-h"><span class="sk-n">${num(k)}</span><span>${kind}</span>${chip}</header>` +
           (text ? `<p>📖 ${say(text)}</p>` : '') + (sc.kind === 'room' ? '' : tipP(sc.tip)) + body(k) + go + '</article>';
       };
-      return `<section class="psheet pscript" data-q="${id}"><h3>Heronjtë e Vegjël · Skenari ${q.e} ${esc(q.title)}</h3><div class="sk-top">` +
+      return `<section class="psheet pscript" data-q="${id}"><h3>${brandH()}Skenari ${q.e} ${esc(q.title)}</h3><div class="sk-top">` +
         `<p><b>${esc(q.blurb)}</b> Ju duhen: zari, figurat, harta dhe kartat e çantës. Lexoni me zë, skenë pas skene.</p>` +
         `<p class="sk-trail" aria-label="Gurët e hartës">${['🏁'].concat(trail).join('<i>›</i>')}</p>` +
         '<p class="sk-key">📖 lexoni me zë · 💡 vetëm për ju · 👣 ecni një gur në hartë · 🎲 3+ = zari 3 ose më shumë · 💪 🧠 ❤️ +1 kur përputhet me heroin · ' +
@@ -3251,7 +3267,7 @@ button{font:inherit;color:inherit}
       ${boards.map(boardSheet).join('')}
       ${standSheet('Figurat e heronjve', heroStands.slice(0, 12))}
       ${standSheet('Figurat e personazheve', npcStands.slice(0, 12))}
-      <section class="psheet prules"><h3>Heronjtë e Vegjël · Udhëzuesi i tregimtarit</h3>${rc.innerHTML}</section>
+      <section class="psheet prules"><h3>${brandH()}Udhëzuesi i tregimtarit</h3>${rc.innerHTML}</section>
     </section>`;
     const pb = $('#printBtn');
     if (pb) pb.addEventListener('click', () => { Snd.pop(); try { window.print(); } catch (e) {} });

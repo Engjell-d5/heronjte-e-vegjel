@@ -1,4 +1,4 @@
-"""Build the installable, offline copy of Heronjtë e Vegjël from the artifact page.
+"""Build the installable, offline copy of TiKodo Aventurat from the artifact page.
 
 Usage: python build_pwa.py <source index.html> <output folder>
 Writes index.html, sw.js, manifest.webmanifest and PNG icons into the output folder.
@@ -33,7 +33,8 @@ models = sorted(glob.glob(os.path.join(OUT, "models", "*.glb")))
 pics = sorted(glob.glob(os.path.join(OUT, "img", "heroes", "*.webp")))
 back = os.path.join(OUT, "img", "card-back.webp")
 boards = sorted(glob.glob(os.path.join(OUT, "img", "board-*.webp")))
-art_files = pics + ([back] if os.path.exists(back) else []) + boards
+brand = sorted(glob.glob(os.path.join(OUT, "img", "brand", "*.webp")))
+art_files = pics + ([back] if os.path.exists(back) else []) + boards + brand
 digest = hashlib.sha1(src.encode("utf-8"))
 for m in models + art_files:
     with open(m, "rb") as f:
@@ -41,10 +42,13 @@ for m in models + art_files:
 version = "heronjte-" + digest.hexdigest()[:10]
 art_map = {os.path.splitext(os.path.basename(p))[0]: "img/heroes/" + os.path.basename(p) for p in pics}
 board_map = {os.path.basename(p)[len("board-"):-len(".webp")]: "img/" + os.path.basename(p) for p in boards}
-art_script = "<script>window.HERO_ART = window.HERO_ART || %s;%s window.BOARDS = window.BOARDS || %s;</script>" % (
+# TiKodo logo files (build/brand.py makes them): tikodo-logo -> logo, tikodo-robot -> robot.
+brand_map = {os.path.basename(p)[len("tikodo-"):-len(".webp")]: "img/brand/" + os.path.basename(p) for p in brand}
+art_script = "<script>window.HERO_ART = window.HERO_ART || %s;%s window.BOARDS = window.BOARDS || %s; window.TIKODO = window.TIKODO || %s;</script>" % (
     json.dumps(art_map, separators=(",", ":")),
     " window.CARD_BACK = window.CARD_BACK || 'img/card-back.webp';" if os.path.exists(back) else "",
-    json.dumps(board_map, separators=(",", ":")))
+    json.dumps(board_map, separators=(",", ":")),
+    json.dumps(brand_map, separators=(",", ":")))
 
 register = """<script>
 (function () {
@@ -69,7 +73,7 @@ page = f"""<!doctype html>
 <meta name="theme-color" content="{SKY}">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Heronjtë">
+<meta name="apple-mobile-web-app-title" content="Aventurat">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png" type="image/png">
@@ -90,7 +94,7 @@ core = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./ico
         "./icon-maskable-512.png", "./apple-touch-icon.png"]
 core += ["./models/" + os.path.basename(m) for m in models]
 core += ["./" + os.path.relpath(p, OUT).replace(os.sep, "/") for p in art_files]
-sw = """// Offline cache for Heronjtë e Vegjël. A new VERSION replaces the old cache on the next online visit.
+sw = """// Offline cache for TiKodo Aventurat. A new VERSION replaces the old cache on the next online visit.
 const VERSION = %(version)s;
 const CORE = %(core)s;
 const FONT_CSS = %(font)s;
@@ -158,9 +162,9 @@ self.addEventListener('fetch', event => {
 io.open(os.path.join(OUT, "sw.js"), "w", encoding="utf-8", newline="\n").write(sw)
 
 manifest = {
-    "name": "Heronjtë e Vegjël",
-    "short_name": "Heronjtë",
-    "description": "Lojë aventure në shqip për fëmijë: prindi tregon, fëmijët hedhin zarin.",
+    "name": "TiKodo Aventurat",
+    "short_name": "Aventurat",
+    "description": "Aventura me zar në shqip për fëmijë, nga TiKodo: prindi tregon, fëmijët hedhin zarin.",
     "lang": "sq",
     "start_url": "./",
     "scope": "./",

@@ -1,14 +1,14 @@
-# Heronjtë e Vegjël
+# TiKodo Aventurat
 
-An Albanian dice-adventure game for small children (3–5). A parent narrates like a D&D game master; the kids pick heroes, decide what their hero does, roll the die and choose the path. Thirteen adventures, each a little different every time.
+An Albanian dice-adventure board game for small children (3–5), made by [TiKodo](https://tikodo.al) and sold as a boxed game that the web app supports. A parent narrates like the game master of a role-playing game; the kids pick heroes, decide what their hero does, roll the die and choose the path. Thirteen adventures, each a little different every time.
 
 Two ways to play, as tabs on the hero and adventure screens:
 - **🐾 Heronjtë e vegjël:** animal heroes, a robot, a superhero and a prince, with ten storybook adventures.
-- **⚔️ D&D:** kid versions of the classic classes (knight, wizard, elf ranger, ninja rogue, bard, dwarf) and three D&D missions that start in a tavern: kobolds who took the festival pies (with a mimic chest), a wizard's tower (stone golem, door riddle, runaway spellbook) and a dragon's mountain (griffon, jelly cube, a dragon afraid of the dark). The giant's castle appears in both tabs.
+- **⚔️ Heronjtë e legjendave:** kid versions of the classic fantasy classes (knight, wizard, elf ranger, ninja rogue, bard, dwarf) and three missions (**⚔️ Misionet e legjendave**) that start in a tavern: kobolds who took the festival pies (with a mimic chest), a wizard's tower (stone golem, door riddle, runaway spellbook) and a dragon's mountain (griffon, jelly cube, a dragon afraid of the dark). The giant's castle appears in both tabs.
 
 How the kids shape the story:
 - **Encounters:** "what does your hero do?" Each approach shows how hard it is (🎲 2+, 3+, 4+) and what kind of check it is (💪 strength, 🧠 wits, ❤️ heart). A low roll is a funny "Oops!", then the other child helps and it works.
-- **Plain dice rolls:** every number gets the heroes through (and counts the apples, steps or crystals), but 1–2 brings a funny "Oops!" on the way and 5–6 a surprise for the bag, a 🍀 or a 🧪. The roll screen shows this before the die is thrown. Like D&D, the choices decide the road and the die decides how well it goes.
+- **Plain dice rolls:** every number gets the heroes through (and counts the apples, steps or crystals), but 1–2 brings a funny "Oops!" on the way and 5–6 a surprise for the bag, a 🍀 or a 🧪. The roll screen shows this before the die is thrown. As in a role-playing game, the choices decide the road and the die decides how well it goes.
 - **Together (2 players):** both kids roll and keep the better die (🎲🎲 4+).
 - **Hero powers:** every hero's power works on 2+; once per adventure, twice from level 3, three times from level 5.
 - **The bag:** every adventure starts with a 🧪 magic drink (+2 to a roll) and a 🍀 lucky clover (roll twice, keep the better). Successes can turn up more as loot, a 6 finds a 💎, and things collected early (fruit, carrots, shells, fish, honey, a bone…) unlock a sure-fire option later.
@@ -22,11 +22,21 @@ How the kids shape the story:
 - **Hero cards:** with the hero's picture, or blank for the child to draw their own (a switch at the top; a drawing made in the game always wins).
 - **Adventure characters:** Pufi, Toli the innkeeper, the kobold, the mimic, the golem, the griffon, the jelly cube and Zjarrmi the dragon.
 - **Magic items and bag items:** to hand out during play.
-- **Card backs:** the "Heronjtë e Vegjël" back. Print that page on the other side of each card sheet; the grid is centred, so it lines up either way.
-- **Boards:** the 🐾 world map and the ⚔️ D&D map, each over a whole page. At every step of the adventure the heroes move one stone forward.
+- **Card backs:** the "TiKodo Aventurat" back. Print that page on the other side of each card sheet; the grid is centred, so it lines up either way.
+- **Boards:** the 🐾 world map and the ⚔️ missions map, each over a whole page. At every step of the adventure the heroes move one stone forward.
 - **Stand-up figures:** every hero and adventure character as a fold-over paper figure (3 × 4 cm) to move on the board.
 - **Rules:** a one-page guide for the narrator.
 - **Adventure scripts:** for playing without a screen. Pick one or more adventures under **📜 Skenarët** and each prints as a script (about two pages): every scene to read aloud, the narrator tips, when to move a stone on the board, each choice and how high the die must roll, what 1–2 and 5–6 bring, the bag items, and where each road leads. The scripts are made from the adventures in the game, so the paper and the screen always tell the same story. **Printo vetëm skenarët** leaves only the scripts ticked.
+
+## TiKodo branding
+
+The game is part of TiKodo ("Teknologjia për Fëmijë", tikodo.al) and keeps its own storybook look, with TiKodo's marks on top: the logo on the cover and on the card backs, the robot and the name "TiKodo Aventurat" at the top of every printed page, and a "Një lojë nga TiKodo" line on the cover. The logo files come from the TiKodo website; to make them again:
+
+```
+python build/brand.py ../tikodo_platform/packages/website/public
+```
+
+That writes `img/brand/tikodo-logo.webp` and `img/brand/tikodo-robot.webp`; the build caches them for offline play. The game does not use the "D&D" name: the knight/wizard set is **⚔️ Heronjtë e legjendave** and its adventures are **⚔️ Misionet e legjendave**.
 
 ## Character pictures
 
