@@ -344,7 +344,63 @@ button{font:inherit;color:inherit}
 .row2{display:flex;gap:8px;flex-wrap:wrap}
 .tool{flex:1 1 90px;font-family:var(--font-display);font-weight:800;font-size:.95rem;padding:.45em .6em;min-height:44px;background:var(--card);border:2.5px solid var(--ink);border-radius:12px;box-shadow:0 3px 0 var(--ink);cursor:pointer}
 .tool[aria-pressed="true"]{background:var(--sun)}
-.hc-stats{margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.hc-stats{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.hero-c .hs{font-size:.78rem;font-weight:800;background:var(--sun-pale);border:2px solid var(--ink);border-radius:999px;padding:0 .5em;margin:2px 0}
+.opt.strong{background:linear-gradient(180deg,#FFFFFF,#FFF0B8);box-shadow:0 6px 0 var(--ink),0 0 0 3px var(--sun)}
+.strchip{font-family:var(--font-display);font-weight:800;background:var(--sun);border:2px solid var(--ink);border-radius:999px;padding:.05em .6em;margin-right:4px}
+.numpad{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%}
+.numpad.bump{animation:bump .35s}
+.numpad.done .pk:not(.picked){opacity:.35}
+.pk-row{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;width:100%;max-width:420px}
+.pk{aspect-ratio:1;min-height:44px;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);padding:16%;background:radial-gradient(circle at 30% 25%,#FFFFFF,#ECEFF9);border:3px solid var(--ink);border-radius:14px;box-shadow:0 4px 0 var(--ink);cursor:pointer}
+.pk:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.pk .pip{width:78%;height:78%}
+.pk.picked{background:var(--sun)}
+.btn.cont{flex-direction:column;align-self:flex-start;gap:2px;margin-top:34px;padding:.5em 1.2em;font-size:1.25rem}
+.btn.cont small{font-size:.8rem;font-weight:700;opacity:.95}
+.cont + .roles{margin-top:6px}
+
+/* ---------- printable cards (63 × 88 mm, A4 sheets) ---------- */
+.printview{display:grid;gap:16px;width:100%}
+.printview > .who{align-items:flex-start}
+.pnote{margin:0;color:var(--ink-soft);max-width:46ch}
+.psheet{background:var(--card);border:3px solid var(--ink);border-radius:18px;padding:12px}
+.psheet h3{margin:0 0 8px;font-family:var(--font-display);font-weight:800}
+.pcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.pcard{aspect-ratio:63/88;border:3px solid var(--ink);border-radius:14px;background:#FFFFFF;display:flex;flex-direction:column;overflow:hidden;font-family:var(--font-display);color:var(--ink)}
+.hero-p .pc-head{display:flex;align-items:center;gap:6px;padding:6px 8px;font-weight:800;border-bottom:3px solid var(--ink)}
+.s-f .pc-head{background:#FFD6DC}.s-m .pc-head{background:#D4E4FF}.s-z .pc-head{background:#FFF0B3}
+.pc-e{font-family:var(--font-emoji);font-size:1.4em;line-height:1}
+.pc-pic{flex:1;min-height:0;margin:6px 8px;border:2px dashed #9AA0BF;border-radius:10px;display:grid;place-items:center;overflow:hidden}
+.pc-pic img{width:100%;height:100%;object-fit:contain}
+.pc-pic span{color:#8A90AE;font-size:.8em;text-align:center;padding:4px}
+.pc-line{padding:1px 8px;font-size:.78em;font-weight:700}
+.pc-line:last-child{padding-bottom:7px}
+.pc-line u{display:inline-block;min-width:58%;border-bottom:1.5px solid var(--ink);text-decoration:none}
+.lvlbox{display:inline-block;width:.95em;height:.95em;border:1.5px solid var(--ink);border-radius:3px;margin-right:2px;vertical-align:middle}
+.lvlbox.on{background:var(--sun)}
+.item-p{align-items:center;justify-content:center;gap:6px;text-align:center;padding:8px}
+.item-p .pc-big{font-family:var(--font-emoji);font-size:3.2em;line-height:1}
+.item-p b{font-size:1.05em}
+.item-p span{font-size:.78em;font-weight:700;color:var(--ink-soft)}
+.item-p.magic{background:linear-gradient(180deg,#FFFFFF,#FFF4CC)}
+.prules ul{font-size:.95rem;margin:0 0 6px;padding-left:1.2em}
+.prules h3{margin:10px 0 2px}
+@media print{
+  @page{size:A4;margin:8mm}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  html,body{background:#FFFFFF !important;background-image:none !important;height:auto}
+  :root{padding:0 !important}
+  #app{padding:0 !important;max-width:none;min-height:0}
+  .bar,.pop,.printview > .who{display:none !important}
+  .printview{display:block}
+  .psheet{border:0;border-radius:0;padding:0;break-after:page;page-break-after:always}
+  .psheet:last-child{break-after:auto;page-break-after:auto}
+  .psheet h3{font-size:10pt;color:#666}
+  .pcards{grid-template-columns:repeat(3,63mm);gap:2mm;justify-content:center}
+  .pcard{width:63mm;height:88mm;aspect-ratio:auto;font-size:11pt;border-width:2px}
+  .prules{font-size:11pt}
+}
 @media (max-width:640px){.hc-stats{grid-template-columns:1fr}}
 .hc-stats div{background:var(--sun-pale);border:2px solid var(--ink);border-radius:12px;padding:6px 10px}
 .hc-stats dt{font-size:.78rem;font-weight:700;color:var(--ink-soft)}
@@ -436,7 +492,8 @@ button{font:inherit;color:inherit}
       <ul>
         <li>Ju jeni tregimtari. Lexoni me zë kartën e bardhë; shiriti i verdhë «Për tregimtarin» është vetëm për ju.</li>
         <li>Fëmijët zgjedhin heroin dhe aventurën, ose prekin «Surprizë». Shkruani emrat e tyre, që secili të ketë nivelin e vet.</li>
-        <li>Një aventurë zgjat rreth 10 minuta.</li>
+        <li>Një aventurë zgjat rreth 10 minuta. Nëse loja mbyllet përgjysmë, në faqen e parë prekni «▶ Vazhdo aventurën».</li>
+        <li>Me zar të vërtetë: në faqen e aventurave prekni «🎲 Zari». Pastaj fëmija hedh zarin në tavolinë dhe prek numrin që ra.</li>
       </ul>
       <h3>Radha</h3>
       <ul>
@@ -447,6 +504,7 @@ button{font:inherit;color:inherit}
       <ul>
         <li>Pyetni: «Çfarë bën heroi yt?» dhe lexoni zgjedhjet me zë.</li>
         <li>🎲 3+ do të thotë që zari duhet të bjerë 3 ose më shumë. Sa më i vogël numri, aq më e lehtë.</li>
+        <li>Çdo hero ka një pikë të fortë: 💪 Forcë, 🧠 Mençuri ose ❤️ Zemër. Zgjedhjet që i përshtaten kanë shenjën «+1» dhe i shtojnë zarit 1.</li>
         <li>«Pa zar» do të thotë që përdoret diçka nga çanta, dhe ia dalin menjëherë.</li>
         <li>🤝 Bashkë me shokun (dy fëmijë): hidhen dy zare dhe mbahet më i madhi.</li>
         <li>⚡ Fuqia e heroit ia del me 2 ose më shumë. Përdoret një herë në aventurë; dy herë nga niveli 3, tri herë nga niveli 5.</li>
@@ -527,6 +585,29 @@ button{font:inherit;color:inherit}
   ];
   const NUM = ['zero', 'një', 'dy', 'tre', 'katër', 'pesë', 'gjashtë', 'shtatë', 'tetë'];
   const H = id => HEROES.find(h => h.id === id) || HEROES[0];
+  // Each hero has one strength (like a D&D ability). Matching approaches get +1 on the die.
+  const STR = {
+    f: { e: '💪', name: 'Forcë', praise: 'Sa i fortë!' },
+    m: { e: '🧠', name: 'Mençuri', praise: 'Sa i zgjuar!' },
+    z: { e: '❤️', name: 'Zemër', praise: 'Sa zemër e madhe!' }
+  };
+  const HERO_STR = { luan: 'f', tigr: 'f', dino: 'f', magj: 'm', robo: 'm', supr: 'z', prnc: 'z' };
+  const heroStr = p => STR[HERO_STR[p.heroId] || 'f'];
+  // Which strength each encounter approach uses: quest.scene.option.
+  const STR_OF = {
+    'yll.forest.honey': 'm', 'yll.forest.lullaby': 'z', 'yll.bridge.sing': 'z', 'yll.bridge.joke': 'm',
+    'ylber.pond.jump': 'f', 'ylber.pond.faces': 'z',
+    'bubi.hedgehog.hearts': 'z', 'bubi.hedgehog.apple': 'm', 'bubi.turtle.knock': 'f', 'bubi.turtle.sing': 'z',
+    'det.crab.tickle': 'z', 'det.crab.side': 'f',
+    'hena.fix.tools': 'm', 'hena.fix.kick': 'f', 'hena.fix.manual': 'm',
+    'hena.meteors.zig': 'f', 'hena.meteors.shield': 'm', 'hena.meteors.slow': 'm', 'hena.glupi.dance': 'z',
+    'dino.crossing.stones': 'f', 'dino.crossing.ride': 'z', 'dino.crossing.swim': 'f', 'dino.volcano.song': 'z', 'dino.volcano.water': 'm',
+    'gjigant.gate.vine': 'f', 'gjigant.gate.knock': 'z', 'gjigant.gate.secret': 'm', 'gjigant.dog.pet': 'z', 'gjigant.dog.ball': 'f',
+    'debore.bear.sing': 'z', 'debore.bear.hug': 'f', 'debore.wall.carve': 'f', 'debore.wall.penguins': 'z',
+    'ferma.pig.bath': 'm', 'ferma.pig.song': 'z', 'ferma.goat.hay': 'm', 'ferma.goat.catch': 'f',
+    'nendet.puffer.soft': 'z', 'nendet.puffer.song': 'z', 'nendet.puffer.hide': 'm',
+    'nendet.shark.tooth': 'f', 'nendet.shark.laugh': 'z', 'nendet.shark.sponge': 'm'
+  };
   const numW = (n, fem) => (n === 3 && fem) ? 'tri' : NUM[n];
   const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -566,7 +647,8 @@ button{font:inherit;color:inherit}
     return { screen: 'title', count: players ? players.length : 0, players: players ? players.slice() : [], pickIdx: 0,
       quest: null, rand: null, scene: null, path: null, door: null, rb: 0, stars: 0, turn: 0, cloud: 0,
       bag: [], powerUsed: [], leveled: false,
-      sound: S ? S.sound : load().sound !== false };
+      sound: S ? S.sound : load().sound !== false,
+      realDice: S ? !!S.realDice : load().realDice === true };
   }
   function newRand(q) {
     const pool = q === 'bubi' ? TOYS : ANIMALS;
@@ -863,7 +945,7 @@ button{font:inherit;color:inherit}
     return `<div class="turn" id="turn"><span class="te" aria-hidden="true">${H(p.heroId).e}</span><span class="tt">${text}</span><span class="lvl" title="Niveli ${L}">Niv. ${L}</span></div>`;
   }
   // The difficulty strip: faces that win are green, so a 5-year-old can see "3 or more".
-  const dcHTML = dc => `<div class="dcs" id="dcs"><span class="dcl">Duhet ${dc} ose më shumë:</span>${[1, 2, 3, 4, 5, 6].map(k => `<i class="${k >= dc ? 'ok' : ''}" data-k="${k}">${k}</i>`).join('')}</div>`;
+  const dcHTML = (dc, chip) => `<div class="dcs" id="dcs"><span class="dcl">Duhet ${dc} ose më shumë:</span>${chip ? `<span class="strchip">${chip}</span>` : ''}${[1, 2, 3, 4, 5, 6].map(k => `<i class="${k >= dc ? 'ok' : ''}" data-k="${k}">${k}</i>`).join('')}</div>`;
   const helpHTML = () => '<div class="dcs"><span class="dcl">Me ndihmë, çdo numër fiton!</span></div>';
   function markDc(n) { const i = $(`#dcs [data-k="${n}"]`); if (i) i.classList.add('hit'); }
   // Bag boosts the kids may spend on a dice check: the magic drink adds 2, the lucky clover rolls twice.
@@ -872,49 +954,75 @@ button{font:inherit;color:inherit}
     const b = [['potion', '🧪 +2'], ['clover', '🍀 Dy zare']].filter(x => bag.indexOf(x[0]) >= 0);
     return b.length ? `<div class="boosts" id="boosts"><span class="dcl">Nga çanta:</span>${b.map(x => `<button class="boost" type="button" data-b="${x[0]}" aria-pressed="false">${x[1]}</button>`).join('')}</div>` : '';
   }
+  // Real-dice mode: six big faces; the child rolls a real die on the table and taps what came up.
+  const padHTML = () => `<div class="numpad" id="numpad"><span class="dcl" id="padMsg">Hidhni zarin e vërtetë dhe prekni numrin që ra:</span><div class="pk-row">${[1, 2, 3, 4, 5, 6].map(k => `<button class="pk" type="button" data-k="${k}" aria-label="${k}">${PIPS[k].map(q => `<i class="pip" style="grid-area:${Math.ceil(q / 3)} / ${(q - 1) % 3 + 1}"></i>`).join('')}</button>`).join('')}</div></div>`;
   function rollUI(tok, onRoll, o) {
     o = o || {};
     const p = S.players[S.turn];
+    const real = !!S.realDice;
     $('#action').innerHTML =
       turnHTML(p, o.prompt ? esc(o.prompt) : `${esc(disp(p))}, hidh zarin!`) +
-      (o.dc ? dcHTML(o.dc) + boostsHTML() : o.help ? helpHTML() : '') +
-      `<button class="die-btn" id="die" type="button" aria-label="Hidh zarin">${dieHTML()}</button>` +
-      '<div class="after" id="after"><span class="hint"><span class="fing" aria-hidden="true">👆</span>Prek zarin</span></div>';
+      (o.dc ? dcHTML(o.dc, o.plus ? `${o.plusE} +${o.plus}` : '') + boostsHTML() : o.help ? helpHTML() : '') +
+      (real ? padHTML() : `<button class="die-btn" id="die" type="button" aria-label="Hidh zarin">${dieHTML()}</button>`) +
+      `<div class="after" id="after">${real ? '' : '<span class="hint"><span class="fing" aria-hidden="true">👆</span>Prek zarin</span>'}</div>`;
     markActive(true);
     $$('#boosts .boost').forEach(b => b.addEventListener('click', () => {
       Snd.init(); Snd.pop();
       b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true'));
     }));
-    let used = false;
-    $('#die').addEventListener('click', async () => {
-      if (used) return; used = true;
-      Snd.init();
-      const boosts = $$('#boosts .boost[aria-pressed="true"]').map(b => b.dataset.b);
+    let used = false, boosts = [], twice = false;
+    const take = () => {
+      boosts = $$('#boosts .boost[aria-pressed="true"]').map(b => b.dataset.b);
       const bx = $('#boosts'); if (bx) bx.remove();
       boosts.forEach(id => removeItem(id));
-      $('#die').classList.add('rolling');
-      $('#after').innerHTML = '';
-      const r1 = 1 + Math.floor(Math.random() * 6);
-      const twice = !!o.adv || boosts.indexOf('clover') >= 0;
-      const r2 = twice ? 1 + Math.floor(Math.random() * 6) : null;
+      twice = !!o.adv || boosts.indexOf('clover') >= 0;
+    };
+    const finish = async (r1, r2) => {
       const face = twice ? Math.max(r1, r2) : r1;
-      const bonus = boosts.indexOf('potion') >= 0 ? 2 : 0;
+      const bonus = (boosts.indexOf('potion') >= 0 ? 2 : 0) + (o.plus || 0);
       const n = face + bonus;
-      await spinDie(face);
+      if (!real) await spinDie(face);
       if (!alive(tok)) return;
       Snd.land();
       const turn = $('#turn');
       turn.classList.add('got');
       const pre = twice ? `${o.adv ? '🤝' : '🍀'} ${r1} dhe ${r2}. ` : '';
-      turn.innerHTML = `<span class="num">${n}</span><span class="tt">${pre}${bonus ? `${face} + 2 = ${n}!` : cap(NUM[n]) + '!'}</span>`;
+      turn.innerHTML = `<span class="num">${n}</span><span class="tt">${pre}${bonus ? `${face} + ${bonus} = ${n}!` : cap(NUM[n]) + '!'}</span>`;
       await sleep(RM ? 100 : 420);
       if (!alive(tok)) return;
-      await countStars(tok, n);
+      await countStars(tok, n, real ? $('#numpad') : null);
       if (!alive(tok)) return;
       S.turn = (S.turn + 1) % S.players.length;
       markActive(false);
       await onRoll(n, p, { face, bonus, twice });
-    });
+    };
+    if (real) {
+      const vals = [];
+      $$('#numpad .pk').forEach(b => b.addEventListener('click', async () => {
+        if (used) return;
+        Snd.init(); Snd.pop();
+        if (!vals.length) take();
+        vals.push(+b.dataset.k);
+        if (twice && vals.length < 2) {
+          $('#padMsg').textContent = 'Edhe një herë! Hidhni zarin dhe prekni numrin e dytë:';
+          restartAnim($('#numpad'), 'bump', 360);
+          return;
+        }
+        used = true;
+        b.classList.add('picked');
+        $('#numpad').classList.add('done');
+        await finish(vals[0], vals.length > 1 ? vals[1] : null);
+      }));
+    } else {
+      $('#die').addEventListener('click', async () => {
+        if (used) return; used = true;
+        Snd.init(); take();
+        $('#die').classList.add('rolling');
+        $('#after').innerHTML = '';
+        const r1 = 1 + Math.floor(Math.random() * 6);
+        await finish(r1, twice ? 1 + Math.floor(Math.random() * 6) : null);
+      });
+    }
   }
 
   /* ---------- what happens in the picture after a roll ---------- */
@@ -1975,9 +2083,12 @@ button{font:inherit;color:inherit}
   const powerUses = p => Math.min(3, 1 + Math.floor((levelOf(p) - 1) / 2));
   const powerLeft = i => powerUses(S.players[i]) - ((S.powerUsed || [])[i] || 0);
   function encOptions(sc) {
-    const h = H(S.players[S.turn].heroId);
+    const p = S.players[S.turn], h = H(p.heroId), mine = HERO_STR[p.heroId];
     const list = sc.options.filter(o => !o.need || (S.bag || []).indexOf(o.need) >= 0)
-      .map(o => ({ id: o.id, e: val(o.e), label: val(o.label), dc: o.dc, need: o.need, src: o }));
+      .map(o => {
+        const str = o.str || STR_OF[`${S.quest}.${S.scene}.${o.id}`] || null;
+        return { id: o.id, e: val(o.e), label: val(o.label), dc: o.dc, need: o.need, str, strong: !!(o.dc && str && str === mine), src: o };
+      });
     if (two() && !sc.noTeam) list.push({ id: 'team', adv: true, e: '🤝', label: 'Bashkë me shokun', dc: 4,
       src: { win: 'Punuam bashkë si një skuadër e vërtetë!', oops: 'U përplasëm me njëri-tjetrin: bump! Qeshim dhe provojmë përsëri.' } });
     if (!sc.noPower) list.push({ id: 'power', power: true, e: h.e, label: h.power, dc: 2, src: { win: sc.powerWin, oops: 'Fuqia doli si një teshtitje e vogël: aaapçi!' } });
@@ -1986,13 +2097,13 @@ button{font:inherit;color:inherit}
   function optBadge(c) {
     if (c.power) { const left = powerLeft(S.turn); return left > 0 ? `⚡ ${left} herë` : 'E përdorur'; }
     if (c.need) return 'Pa zar';
-    return (c.adv ? '🎲🎲 ' : '🎲 ') + c.dc + '+';
+    return (c.adv ? '🎲🎲 ' : '🎲 ') + c.dc + '+' + (c.strong ? ` · ${STR[c.str].e}+1` : '');
   }
   function encChoose(sc, tok) {
     const p = S.players[S.turn];
     const list = encOptions(sc);
     $('#action').innerHTML = turnHTML(p, `${esc(disp(p))}, çfarë bën?`) +
-      `<div class="choices opts">${list.map(c => `<button class="choice opt${c.power ? ' power' : ''}${c.need ? ' useitem' : ''}${c.adv ? ' team' : ''}" type="button" data-id="${c.id}"${c.power && powerLeft(S.turn) <= 0 ? ' disabled' : ''}><span class="ce" aria-hidden="true">${c.e}</span><span class="ol">${esc(c.label)}</span><span class="dc">${optBadge(c)}</span></button>`).join('')}</div>`;
+      `<div class="choices opts">${list.map(c => `<button class="choice opt${c.power ? ' power' : ''}${c.need ? ' useitem' : ''}${c.adv ? ' team' : ''}${c.strong ? ' strong' : ''}" type="button" data-id="${c.id}"${c.power && powerLeft(S.turn) <= 0 ? ' disabled' : ''}><span class="ce" aria-hidden="true">${c.e}</span><span class="ol">${esc(c.label)}</span><span class="dc">${optBadge(c)}</span></button>`).join('')}</div>`;
     markActive(true);
     let done = false;
     $$('#action .opt').forEach(b => b.addEventListener('click', async () => {
@@ -2023,7 +2134,7 @@ button{font:inherit;color:inherit}
           rollUI(tok, async n2 => { await encWin(sc, tok, c, n2, actor, false, true); },
             { prompt: two() ? `${disp(helper)} ndihmon: hidh zarin!` : `${disp(helper)}, provo përsëri!`, help: true });
         }, { once: true });
-      }, { dc: c.dc, adv: !!c.adv, prompt: c.adv ? 'Bashkë: hidhni zarin!' : '' });
+      }, { dc: c.dc, adv: !!c.adv, prompt: c.adv ? 'Bashkë: hidhni zarin!' : '', plus: c.strong ? 1 : 0, plusE: c.strong ? STR[c.str].e : '' });
     }));
   }
   async function encWin(sc, tok, c, n, actor, crit, helped) {
@@ -2040,6 +2151,7 @@ button{font:inherit;color:inherit}
     const parts = [];
     if (helped) parts.push(two() ? 'Me ndihmën e shokut, ia dolëm!' : 'Me pak ndihmë, ia dolëm!');
     if (crit) parts.push('SUPER! Gjashtë!');
+    if (c.strong) parts.push(STR[c.str].praise);
     if (c.power) parts.push(act(actor));
     parts.push(val(c.src.win), val(sc.resolve));
     if (sc.gainText) parts.push(val(sc.gainText));
@@ -2184,6 +2296,7 @@ button{font:inherit;color:inherit}
     else if (S.screen === 'pick') renderPick();
     else if (S.screen === 'quest') renderQuest();
     else if (S.screen === 'card') renderCard();
+    else if (S.screen === 'print') renderPrint();
     else renderScene();
     watchStages();
     const se = document.scrollingElement; if (se) se.scrollTop = 0;
@@ -2212,6 +2325,7 @@ button{font:inherit;color:inherit}
         </div>
         <button class="btn big go play pulse" id="playBtn" type="button">Luaj! <span aria-hidden="true">▶</span></button>
       </div>
+      ${(() => { const g = loadGame(); if (!g) return ''; const q = QUESTS[g.quest]; return `<button class="btn berry cont" id="contBtn" type="button"><span>▶ Vazhdo aventurën</span><small>${q.e} ${q.title} · ${g.players.map(p => esc(disp(p))).join(', ')}</small></button>`; })()}
       <div class="roles">
         <div class="role you"><h3>Ju jeni tregimtari</h3><p>Lexoni me zë kartën e bardhë. Shiriti i verdhë është vetëm për ju: zëra, pyetje dhe lojëra të vogla.</p></div>
         <div class="role"><h3>Fëmijët janë heronjtë</h3><p>Ata vendosin çfarë bën heroi, hedhin zarin dhe përdorin fuqinë e heroit. Gjërat në çantë ndihmojnë: pija magjike 🧪 i shton zarit 2, tërfili i fatit 🍀 jep dy hedhje.</p></div>
@@ -2222,6 +2336,16 @@ button{font:inherit;color:inherit}
     </section>`;
     $('#playBtn').addEventListener('click', () => { Snd.init(); Snd.pop(); wake(); S.screen = 'count'; render(); });
     $('#rulesBtn').addEventListener('click', openRules);
+    const cb = $('#contBtn');
+    if (cb) cb.addEventListener('click', () => {
+      const g = loadGame(); if (!g) { render(); return; }
+      Snd.init(); Snd.pop(); wake();
+      const keep = { sound: S.sound, realDice: S.realDice };
+      S = Object.assign(fresh(g.players), g, keep);
+      if (!Array.isArray(S.bag)) S.bag = [];
+      if (!Array.isArray(S.powerUsed)) S.powerUsed = [];
+      render();
+    });
   }
 
   function renderCount() {
@@ -2253,7 +2377,7 @@ button{font:inherit;color:inherit}
       <div class="who">${S.count > 1 ? `<span class="badge">Lojtari ${i + 1}</span>` : ''}<h2>Kush je ti?</h2><p class="lead">Le ta zgjedhë fëmija vetë.</p></div>
       <div class="heroes">${HEROES.map(h => {
         const t = taken.indexOf(h.id);
-        return `<button class="hero-c" type="button" data-id="${h.id}" aria-pressed="${sel === h.id}"${t >= 0 ? ' disabled' : ''}><span class="he" aria-hidden="true">${h.e}</span><span class="hn">${h.name}</span><span class="hp">${t >= 0 ? '✓ ' + esc(disp(S.players[t])) : h.power}</span></button>`;
+        return `<button class="hero-c" type="button" data-id="${h.id}" aria-pressed="${sel === h.id}"${t >= 0 ? ' disabled' : ''}><span class="he" aria-hidden="true">${h.e}</span><span class="hn">${h.name}</span><span class="hs">${STR[HERO_STR[h.id]].e} ${STR[HERO_STR[h.id]].name}</span><span class="hp">${t >= 0 ? '✓ ' + esc(disp(S.players[t])) : h.power}</span></button>`;
       }).join('')}</div>
       <div class="namerow">
         <div class="field"><label for="nameIn">Emri i fëmijës (nëse doni)</label><input id="nameIn" type="text" maxlength="14" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Shkruani emrin" value="${esc(cur.name || '')}"></div>
@@ -2288,7 +2412,7 @@ button{font:inherit;color:inherit}
     const tok = sceneTok;
     const done = load().done || [];
     view.innerHTML = `<section class="sheet">
-      <div class="team-row"><span class="tr-l">Heronjtë tanë:</span>${S.players.map((p, i) => { const d = drawingOf(p); return `<button class="mini-card" type="button" data-card="${i}">${d ? `<img src="${d}" alt="">` : `<span class="mc-e" aria-hidden="true">${H(p.heroId).e}</span>`}<span class="mc-t"><span class="mc-n">${esc(disp(p))}</span><span class="mc-l">Niv. ${levelOf(p)} · ✏️ Karta</span></span></button>`; }).join('')}<button class="linkbtn" id="rulesBtn2" type="button">📜 Si luhet</button></div>
+      <div class="team-row"><span class="tr-l">Heronjtë tanë:</span>${S.players.map((p, i) => { const d = drawingOf(p); return `<button class="mini-card" type="button" data-card="${i}">${d ? `<img src="${d}" alt="">` : `<span class="mc-e" aria-hidden="true">${H(p.heroId).e}</span>`}<span class="mc-t"><span class="mc-n">${esc(disp(p))}</span><span class="mc-l">Niv. ${levelOf(p)} · ✏️ Karta</span></span></button>`; }).join('')}<button class="linkbtn" id="rulesBtn2" type="button">📜 Si luhet</button><button class="linkbtn" id="diceBtn" type="button" aria-pressed="${!!S.realDice}">${diceLabel()}</button><button class="linkbtn" id="printOpen" type="button">🖨️ Karta për printim</button></div>
       <div class="who"><h2>Cilën aventurë luajmë?</h2><p class="lead">Zgjidhni një, ose prekni «Surprizë» dhe zgjedh zari.</p></div>
       <div class="quests">${QLIST.map(q => `<button class="quest-c" type="button" data-q="${q.id}"><span class="qe" aria-hidden="true">${q.e}</span><span class="qt">${q.title}</span><span class="qb">${q.blurb}</span>${done.indexOf(q.id) >= 0 ? '<span class="qd">⭐ E luajtur</span>' : ''}</button>`).join('')}</div>
       <button class="btn big berry" id="surpriseBtn" type="button"><span aria-hidden="true">🎲</span> Surprizë!</button>
@@ -2296,6 +2420,12 @@ button{font:inherit;color:inherit}
     let busy = false;
     $$('[data-card]').forEach(b => b.addEventListener('click', () => { if (busy) return; Snd.init(); Snd.pop(); S.cardIdx = +b.dataset.card; S.screen = 'card'; render(); }));
     $('#rulesBtn2').addEventListener('click', openRules);
+    $('#printOpen').addEventListener('click', () => { Snd.init(); Snd.pop(); S.screen = 'print'; render(); });
+    $('#diceBtn').addEventListener('click', () => {
+      Snd.init(); Snd.pop();
+      S.realDice = !S.realDice; save({ realDice: S.realDice });
+      const b = $('#diceBtn'); b.setAttribute('aria-pressed', String(S.realDice)); b.textContent = diceLabel();
+    });
     $$('.quest-c').forEach(b => b.addEventListener('click', async () => {
       if (busy) return; busy = true;
       Snd.init(); Snd.pop(); b.classList.add('picked');
@@ -2328,6 +2458,57 @@ button{font:inherit;color:inherit}
     });
   }
 
+  /* ---------- save & continue ---------- */
+  const SAVE = STORE + ':save';
+  function saveGame() { try { localStorage.setItem(SAVE, JSON.stringify(S)); } catch (e) {} }
+  function clearSave() { try { localStorage.removeItem(SAVE); } catch (e) {} }
+  function loadGame() {
+    try {
+      const g = JSON.parse(localStorage.getItem(SAVE) || 'null');
+      return g && g.screen === 'scene' && QUESTS[g.quest] && QUESTS[g.quest].scenes[g.scene] && Array.isArray(g.players) && g.players.length ? g : null;
+    } catch (e) { return null; }
+  }
+  const diceLabel = () => S.realDice ? '🎲 Zari: i vërtetë' : '🎲 Zari: në ekran';
+
+  /* ---------- printable cards for playing at the table ---------- */
+  const PRINT_ITEMS = [['🍎', 'Fruta'], ['🍓', 'Luleshtrydhe'], ['🥕', 'Karotë'], ['🐚', 'Guaskë'], ['🍪', 'Biskotë'], ['🍬', 'Karamele'],
+    ['✨', 'Pluhur yjesh'], ['🥚', 'Vezë'], ['🦴', 'Kockë'], ['🧤', 'Doreza'], ['🐟', 'Peshk'], ['🍯', 'Mjaltë'], ['🌽', 'Misër'], ['🌼', 'Lule'], ['⚪', 'Perlë']];
+  function renderPrint() {
+    let inFrame = true;
+    try { inFrame = window.self !== window.top; } catch (e) { inFrame = true; }
+    const heroCard = (h, p) => {
+      const sk = HERO_STR[h.id], s = STR[sk], d = p ? drawingOf(p) : '', L = p ? levelOf(p) : 0;
+      return `<div class="pcard hero-p s-${sk}"><div class="pc-head"><span class="pc-e" aria-hidden="true">${h.e}</span>${h.name}</div>` +
+        `<div class="pc-pic">${d ? `<img src="${d}" alt="">` : '<span>Vizato heroin këtu</span>'}</div>` +
+        `<div class="pc-line">Emri: <u>${p ? esc(disp(p)) : '&nbsp;'}</u></div>` +
+        `<div class="pc-line">${s.e} ${s.name} <small>(+1)</small></div>` +
+        `<div class="pc-line">⚡ ${h.power}</div>` +
+        `<div class="pc-line">Niveli: ${[1, 2, 3, 4, 5].map(k => `<i class="lvlbox${k <= L ? ' on' : ''}"></i>`).join('')}</div></div>`;
+    };
+    const itemCard = (e, name, eff, cls) => `<div class="pcard item-p ${cls || ''}"><div class="pc-big" aria-hidden="true">${e}</div><b>${name}</b><span>${eff}</span></div>`;
+    const sheet = (title, cards) => `<section class="psheet"><h3>Heronjtë e Vegjël · ${title}</h3><div class="pcards">${cards.join('')}</div></section>`;
+    const heroes = (S.players || []).map(p => heroCard(H(p.heroId), p)).concat(HEROES.map(h => heroCard(h, null))).slice(0, 9);
+    const magic = [].concat(
+      [1, 2, 3].map(() => itemCard('🧪', 'Pije magjike', '+2 te zari', 'magic')),
+      [1, 2, 3].map(() => itemCard('🍀', 'Tërfil fati', 'Dy hedhje, mbaj më të mirën', 'magic')),
+      [1, 2, 3].map(() => itemCard('💎', 'Gur i çmuar', 'Thesar! Ruaje mirë.', 'magic')));
+    const items = PRINT_ITEMS.map(([e, n]) => itemCard(e, n, 'Jepe dhe ia del pa zar'));
+    const rc = $('.rules-card').cloneNode(true);
+    ['.rfoot', 'h2', '.rsub'].forEach(s => { const x = rc.querySelector(s); if (x) x.remove(); });
+    view.innerHTML = `<section class="printview">
+      <div class="who"><h2>🖨️ Karta për printim</h2><p class="lead">Printojini në letër A4, pritini përgjatë kornizave dhe luani edhe në tavolinë!</p>
+        <div class="row">${inFrame ? '<p class="pnote">Printimi nuk punon brenda claude.ai. Hapeni lojën nga faqja e saj në shfletues dhe printoni prej andej.</p>' : '<button class="btn go big" id="printBtn" type="button">🖨️ Printo</button>'}<button class="btn" id="printBack" type="button">← Kthehu</button></div></div>
+      ${sheet('Kartat e heronjve', heroes)}
+      ${sheet('Sendet magjike', magic)}
+      ${sheet('Gjërat e çantës', items.slice(0, 9))}
+      ${sheet('Gjërat e çantës', items.slice(9))}
+      <section class="psheet prules"><h3>Heronjtë e Vegjël · Udhëzuesi i tregimtarit</h3>${rc.innerHTML}</section>
+    </section>`;
+    const pb = $('#printBtn');
+    if (pb) pb.addEventListener('click', () => { Snd.pop(); try { window.print(); } catch (e) {} });
+    $('#printBack').addEventListener('click', () => { Snd.pop(); S.screen = 'quest'; render(); });
+  }
+
   /* ---------- hero cards: each child draws their own hero (kept on this device) ---------- */
   const drawKey = p => STORE + ':draw:' + pkey(p);
   function drawingOf(p) { try { return localStorage.getItem(drawKey(p)) || ''; } catch (e) { return ''; } }
@@ -2352,6 +2533,7 @@ button{font:inherit;color:inherit}
               <div><dt>Fuqia</dt><dd>${h.power}</dd></div>
               <div><dt>Në çdo aventurë</dt><dd>⚡ ${powerUses(p)} herë</dd></div>
               <div><dt>Aventura të kryera</dt><dd>${doneN}</dd></div>
+              <div><dt>Pika e fortë (+1)</dt><dd>${heroStr(p).e} ${heroStr(p).name}</dd></div>
             </dl>
           </div>
         </div>
@@ -2426,6 +2608,8 @@ button{font:inherit;color:inherit}
     const tok = sceneTok;
     const sc = curScene();
     if (!sc) { S.screen = 'quest'; render(); return; }
+    // Save at the start of every scene, so a closed game can continue from here.
+    if (sc.kind === 'end') clearSave(); else saveGame();
     view.innerHTML = `<section class="scene">
       <div class="stage" id="stage" style="${sc.style ? sc.style() : ''}">${BD[sc.bg]()}<div class="layer" id="layer"></div></div>
       <div class="panel">
@@ -2448,7 +2632,7 @@ button{font:inherit;color:inherit}
   /* ---------- chrome ---------- */
   $('#homeBtn').addEventListener('click', () => { Snd.pop(); $('#homePop').hidden = false; $('#homeNo').focus(); });
   $('#homeNo').addEventListener('click', () => { $('#homePop').hidden = true; });
-  $('#homeYes').addEventListener('click', () => { $('#homePop').hidden = true; S = fresh(); render(); });
+  $('#homeYes').addEventListener('click', () => { $('#homePop').hidden = true; clearSave(); S = fresh(); render(); });
   $('#sndBtn').addEventListener('click', () => { S.sound = !S.sound; save({ sound: S.sound }); Snd.init(); Snd.pop(); renderBar(); });
   // The installable copy announces when everything is cached for offline play.
   window.addEventListener('offline-ready', () => { const n = $('#offlineNote'); if (n) n.hidden = false; });
