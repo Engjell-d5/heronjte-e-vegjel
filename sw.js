@@ -1,5 +1,5 @@
 // Offline cache for Heronjtë e Vegjël. A new VERSION replaces the old cache on the next online visit.
-const VERSION = "heronjte-c025f0f9a6";
+const VERSION = "heronjte-c50351b11b";
 const CORE = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png", "./apple-touch-icon.png", "./models/pufi.glb", "./models/roboti.glb", "./models/tigri.glb"];
 const FONT_CSS = "https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Grandstander:wght@600;800;900&display=swap";
 const VIEWER = "https://cdn.jsdelivr.net/npm/@google/model-viewer@3.4.0/dist/model-viewer.min.js";

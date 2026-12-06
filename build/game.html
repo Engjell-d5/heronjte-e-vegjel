@@ -942,10 +942,12 @@ button{font:inherit;color:inherit}
   }
   function heroSpot() { const h = $('#hero0'); return h ? [parseFloat(h.style.left), parseFloat(h.style.top) - 16] : [15, 60]; }
   // 3D models of some characters (made with lowpoly-forge, see build/3d).
+  // A host that stores the files elsewhere (the claude.ai copy) sets window.HERO_MODEL_URLS.
+  const MURL = window.HERO_MODEL_URLS || {};
   const MODELS = {
-    pufi: { file: 'models/pufi.glb', name: 'Pufi', e: '🐲' },
-    tigri: { file: 'models/tigri.glb', name: 'Tigri', e: '🐯' },
-    roboti: { file: 'models/roboti.glb', name: 'Roboti', e: '🤖' }
+    pufi: { file: MURL.pufi || 'models/pufi.glb', name: 'Pufi', e: '🐲' },
+    tigri: { file: MURL.tigri || 'models/tigri.glb', name: 'Tigri', e: '🐯' },
+    roboti: { file: MURL.roboti || 'models/roboti.glb', name: 'Roboti', e: '🤖' }
   };
   const MODEL_OF_HERO = { tigr: 'tigri', robo: 'roboti' };
   const MV_URL = 'https://cdn.jsdelivr.net/npm/@google/model-viewer@3.4.0/dist/model-viewer.min.js';
