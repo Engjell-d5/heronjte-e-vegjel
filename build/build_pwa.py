@@ -3,6 +3,7 @@
 Usage: python build_pwa.py <source index.html> <output folder>
 Writes index.html, sw.js, manifest.webmanifest and PNG icons into the output folder.
 """
+import glob
 import hashlib
 import io
 import json
@@ -17,13 +18,21 @@ os.makedirs(OUT, exist_ok=True)
 
 FONT_CSS = ("https://fonts.googleapis.com/css2?family=Andika:wght@400;700"
             "&family=Grandstander:wght@600;800;900&display=swap")
+MV_URL = "https://cdn.jsdelivr.net/npm/@google/model-viewer@3.4.0/dist/model-viewer.min.js"
 INK, SKY, SUN, BERRY = "#232C5E", "#BFE4F7", "#FFC83D", "#E8456B"
 
 src = io.open(SRC, encoding="utf-8").read()
 assert FONT_CSS in src, "font URL in the page changed; update FONT_CSS"
+assert MV_URL in src, "model-viewer URL in the page changed; update MV_URL"
 head_part, body_part = src.split('<div id="app">', 1)
 body_part = '<div id="app">' + body_part
-version = "heronjte-" + hashlib.sha1(src.encode("utf-8")).hexdigest()[:10]
+# 3D characters (build/3d exports them to <output>/models). A changed model also changes VERSION.
+models = sorted(glob.glob(os.path.join(OUT, "models", "*.glb")))
+digest = hashlib.sha1(src.encode("utf-8"))
+for m in models:
+    with open(m, "rb") as f:
+        digest.update(f.read())
+version = "heronjte-" + digest.hexdigest()[:10]
 
 register = """<script>
 (function () {
@@ -66,10 +75,12 @@ io.open(os.path.join(OUT, "index.html"), "w", encoding="utf-8", newline="\n").wr
 
 core = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png",
         "./icon-maskable-512.png", "./apple-touch-icon.png"]
+core += ["./models/" + os.path.basename(m) for m in models]
 sw = """// Offline cache for Heronjtë e Vegjël. A new VERSION replaces the old cache on the next online visit.
 const VERSION = %(version)s;
 const CORE = %(core)s;
 const FONT_CSS = %(font)s;
+const VIEWER = %(mv)s;
 
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
@@ -84,6 +95,10 @@ self.addEventListener('install', event => {
         await Promise.all(urls.map(u => fetch(u).then(r => r.ok ? cache.put(u, r) : null).catch(() => null)));
       }
     } catch (e) { /* fonts fall back to system fonts if this fails */ }
+    try {
+      const res = await fetch(VIEWER);
+      if (res.ok) await cache.put(VIEWER, res);
+    } catch (e) { /* the 3D viewer is then cached the first time it opens online */ }
     await self.skipWaiting();
   })());
 });
@@ -116,7 +131,7 @@ self.addEventListener('fetch', event => {
     try {
       const res = await fetch(req);
       const url = new URL(req.url);
-      if (res.ok && (url.origin === self.location.origin || /^fonts\\.(googleapis|gstatic)\\.com$/.test(url.hostname))) {
+      if (res.ok && (url.origin === self.location.origin || /^(fonts\\.(googleapis|gstatic)\\.com|cdn\\.jsdelivr\\.net)$/.test(url.hostname))) {
         await cache.put(req, res.clone());
       }
       return res;
@@ -125,7 +140,7 @@ self.addEventListener('fetch', event => {
     }
   })());
 });
-""" % {"version": json.dumps(version), "core": json.dumps(core), "font": json.dumps(FONT_CSS)}
+""" % {"version": json.dumps(version), "core": json.dumps(core), "font": json.dumps(FONT_CSS), "mv": json.dumps(MV_URL)}
 io.open(os.path.join(OUT, "sw.js"), "w", encoding="utf-8", newline="\n").write(sw)
 
 manifest = {
@@ -185,4 +200,4 @@ icon(192, 0.56, True).save(os.path.join(OUT, "icon-192.png"))
 icon(512, 0.56, True).save(os.path.join(OUT, "icon-512.png"))
 icon(512, 0.46, False).save(os.path.join(OUT, "icon-maskable-512.png"))
 icon(180, 0.56, False).convert("RGB").save(os.path.join(OUT, "apple-touch-icon.png"))
-print("built", version, "->", OUT)
+print("built", version, "->", OUT, "with", len(models), "3D models")

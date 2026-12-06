@@ -1,0 +1,4 @@
+# lowpoly-forge working files (rebuilt by build/3d/forge_build.py)
+build/3d/.forge-workspace/
+build/3d/*.png
+__pycache__/

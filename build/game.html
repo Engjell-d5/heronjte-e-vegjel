@@ -400,7 +400,29 @@ button{font:inherit;color:inherit}
   .pcards{grid-template-columns:repeat(3,63mm);gap:2mm;justify-content:center}
   .pcard{width:63mm;height:88mm;aspect-ratio:auto;font-size:11pt;border-width:2px}
   .prules{font-size:11pt}
+  .prules ul{font-size:10.5pt;line-height:1.42;gap:2px}
+  .prules h3{margin:7px 0 2px}
 }
+/* ---------- 3D characters & AR ---------- */
+.pop-card.viewer-card{display:flex;flex-direction:column;width:min(760px,100%);height:min(94vh,720px);overflow:auto;gap:10px;padding:14px 16px 16px;font-size:1rem}
+.viewer-card > *{flex:none}
+.viewer-card .row{margin-top:0}
+.viewer-card h2{margin:0;font-family:var(--font-display);font-weight:900;font-size:1.5rem;line-height:1.1}
+.vtabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.vtab{display:inline-flex;align-items:center;gap:6px;font-family:var(--font-display);font-weight:800;font-size:1.05rem;background:var(--card);border:2.5px solid var(--ink);border-radius:999px;padding:.3em .9em .3em .5em;box-shadow:0 3px 0 var(--ink);cursor:pointer}
+.vtab span{font-family:var(--font-emoji);font-size:1.4rem;line-height:1}
+.vtab[aria-pressed="true"]{background:var(--sun)}
+.viewer-card > .vstage{position:relative;flex:1 1 auto;min-height:170px;border:3px solid var(--ink);border-radius:18px;background:radial-gradient(circle at 50% 30%,#FFFFFF,#DCE7FF 75%);overflow:hidden}
+.vstage model-viewer{display:block;width:100%;height:100%;--poster-color:transparent;--progress-bar-color:var(--berry)}
+.vload{position:absolute;inset:0;margin:0;display:grid;place-items:center;font-family:var(--font-display);font-weight:800;color:var(--ink-soft);pointer-events:none}
+.arbtn{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);white-space:nowrap;font-size:1.15rem}
+.arbtn:active{transform:translateX(-50%) translateY(4px)}
+.vhelp{margin:0;font-family:var(--font-body);font-weight:700;font-size:.95rem;color:var(--ink-soft)}
+@media (max-height:520px){.viewer-card h2,.viewer-card .vhelp:not([id]){display:none}.pop-card.viewer-card{height:calc(100vh - 24px);gap:8px;padding:10px 12px 12px}.pop:has(.viewer-card){padding:12px}}
+.btn.v3d{font-size:1.05rem;padding:.4em 1em;border-radius:16px;box-shadow:0 4px 0 var(--ink)}
+.hc-head .v3d{margin-left:auto}
+.v3drow{display:flex;justify-content:center;margin-top:4px}
+
 @media (max-width:640px){.hc-stats{grid-template-columns:1fr}}
 .hc-stats div{background:var(--sun-pale);border:2px solid var(--ink);border-radius:12px;padding:6px 10px}
 .hc-stats dt{font-size:.78rem;font-weight:700;color:var(--ink-soft)}
@@ -524,6 +546,7 @@ button{font:inherit;color:inherit}
       <ul>
         <li>Pas çdo aventure, heroi i secilit fëmijë ngrihet një nivel: Hero i ri, Hero trim, Hero i fortë, Hero i madh, Hero legjendar.</li>
         <li>Te «Heronjtë tanë», në faqen e aventurave, çdo fëmijë hap kartën e heroit dhe e vizaton heroin me gisht.</li>
+        <li>🧊 Te «Personazhet 3D», Pufi, Tigri dhe Roboti rrotullohen me gisht. Në tabletë, «📷 Vendose në tavolinë» i shfaq mbi tavolinën tuaj me kamerë.</li>
       </ul>
       <h3>Këshilla për tregimtarin</h3>
       <ul>
@@ -533,6 +556,16 @@ button{font:inherit;color:inherit}
         <li>Lavdëroni idetë, jo vetëm zarin: «Sa ide e mirë!»</li>
       </ul>
       <div class="rfoot"><button class="btn go" id="rulesClose" type="button">Mbyll</button></div>
+    </div>
+  </div>
+  <div class="pop" id="viewerPop" hidden>
+    <div class="pop-card viewer-card" role="dialog" aria-modal="true" aria-labelledby="viewerTitle">
+      <h2 id="viewerTitle">🧊 Personazhet në 3D</h2>
+      <div class="vtabs" id="vtabs"></div>
+      <div class="vstage" id="vstage"><p class="vload" id="vload">Duke u ngarkuar…</p></div>
+      <p class="vhelp">Rrotullojeni me gisht. Me dy gishta e zmadhoni ose e zvogëloni.</p>
+      <p class="vhelp" id="vnoar" hidden>📷 Për ta vendosur në tavolinë, hapeni lojën në tabletë ose telefon, nga faqja e saj.</p>
+      <div class="row"><button class="btn go" id="viewerClose" type="button">Mbyll</button></div>
     </div>
   </div>
 </div>
@@ -908,6 +941,23 @@ button{font:inherit;color:inherit}
     return S.players.map((p, i) => prop(H(p.heroId).e, (pos[i] || pos[0])[0], (pos[i] || pos[0])[1], 12, { cls: 'hero', attrs: `id="hero${i}"` })).join('');
   }
   function heroSpot() { const h = $('#hero0'); return h ? [parseFloat(h.style.left), parseFloat(h.style.top) - 16] : [15, 60]; }
+  // 3D models of some characters (made with lowpoly-forge, see build/3d).
+  const MODELS = {
+    pufi: { file: 'models/pufi.glb', name: 'Pufi', e: '🐲' },
+    tigri: { file: 'models/tigri.glb', name: 'Tigri', e: '🐯' },
+    roboti: { file: 'models/roboti.glb', name: 'Roboti', e: '🤖' }
+  };
+  const MODEL_OF_HERO = { tigr: 'tigri', robo: 'roboti' };
+  const MV_URL = 'https://cdn.jsdelivr.net/npm/@google/model-viewer@3.4.0/dist/model-viewer.min.js';
+  let mvLoad = null, vmodel = 'pufi';
+  function loadMV() {
+    if (window.customElements && customElements.get('model-viewer')) return Promise.resolve();
+    if (!mvLoad) mvLoad = import(MV_URL).then(() => customElements.whenDefined('model-viewer')).catch(err => { mvLoad = null; throw err; });
+    return mvLoad;
+  }
+  const v3dBtn = (id, label) => `<button class="btn v3d" type="button" data-v3d="${id}">🧊 ${label || 'Shiko në 3D'}</button>`;
+  const teamModel = () => { const p = S.players.find(x => MODEL_OF_HERO[x.heroId]); return p ? MODEL_OF_HERO[p.heroId] : 'pufi'; };
+
   function nextBtn(tok, label, fn, delay) {
     setTimeout(() => {
       if (!alive(tok)) return;
@@ -1192,7 +1242,7 @@ button{font:inherit;color:inherit}
             prop('🐲', 62, 93, 26, { attrs: 'id="pufi"', inner: '<i class="tear">💧</i>' }),
           text: () => 'Ky është Pufi, një dragua i vogël. Pufi është i mërzitur, sepse ylli i tij i artë ka humbur! Le ta ndihmojmë ta gjejë.',
           tip: 'Bëni zërin e Pufit që qan: «Buu-huu, ylli im!» Pastaj pyetini fëmijët: A do ta ndihmojmë?',
-          button: 'Po! Le të nisemi!', next: 'orchard' },
+          button: 'Po! Le të nisemi!', next: 'orchard', model: 'pufi' },
         orchard: { kind: 'roll', bg: 'meadow', step: 0, heroPos: [[8, 96], [19, 96]],
           build: () => sunHTML() + cloudsHTML() + treeHTML(fruit().e) + prop('🧺', 68, 95, 12, { attrs: 'id="basket"' }) + prop('🐲', 88, 94, 16, { attrs: 'id="pufi"', anim: 'bob2' }),
           text: () => `Pufi ka uri. Ja një pemë plot me ${fruit().many}! Hidh zarin për të mbledhur ${fruit().many}.`,
@@ -1274,7 +1324,7 @@ button{font:inherit;color:inherit}
         end: { kind: 'end', bg: 'night', step: 6, heroPos: () => two() ? [[24, 97], [76, 97]] : [[26, 97]],
           build: () => twinkles(24) + prop('🌙', 86, 28, 10) + confetti(34) + prop('🐲', 50, 68, 26, { anim: 'fly', attrs: 'id="pufi"', inner: '<i class="held">⭐</i>' }),
           text: () => 'Pufi e gjeti yllin e tij! Ai fluturon lart në qiell dhe ylli shkëlqen përsëri.',
-          tip: 'Duartrokitni të gjithë! Pyetini: Cila pjesë ju pëlqeu më shumë?' }
+          tip: 'Duartrokitni të gjithë! Pyetini: Cila pjesë ju pëlqeu më shumë?', model: 'pufi' }
       }
     },
 
@@ -2166,7 +2216,7 @@ button{font:inherit;color:inherit}
   function enterScene(sc, tok) {
     if (sc.kind === 'next') {
       story(sc.text(), sc.tip || '');
-      $('#action').innerHTML = '<div class="after" id="after"></div>';
+      $('#action').innerHTML = '<div class="after" id="after"></div>' + (sc.model ? `<div class="v3drow">${v3dBtn(sc.model, `Shiko ${MODELS[sc.model].name}n në 3D`)}</div>` : '');
       nextBtn(tok, sc.button || 'Përpara', () => go(sc.next));
     } else if (sc.kind === 'roll') {
       story(sc.text(), sc.tip || '');
@@ -2279,6 +2329,7 @@ button{font:inherit;color:inherit}
         <p class="medal-cap">Niveli i ri!</p>
         <div class="medals">${S.players.map(p => { const L = levelOf(p); return `<span class="medal up"><span class="me" aria-hidden="true">🏅${drawingOf(p) ? `<img class="mthumb" src="${drawingOf(p)}" alt="">` : H(p.heroId).e}</span><span class="mt">${esc(disp(p))}<small>Niveli ${L} · ${levelTitle(L)}</small><small>⚡ Fuqia: ${powerUses(p)} herë në aventurë</small></span></span>`; }).join('')}</div>
         <div class="row"><button class="btn go" id="againBtn" type="button">↻ Aventurë tjetër</button><button class="btn" id="newBtn" type="button">Heronj të tjerë</button></div>
+        ${sc.model ? `<div class="v3drow">${v3dBtn(sc.model, `Shiko ${MODELS[sc.model].name}n në 3D`)}</div>` : ''}
       </div>`;
       $('#againBtn').addEventListener('click', () => { Snd.pop(); const ps = S.players; S = fresh(ps); S.screen = 'quest'; render(); });
       $('#newBtn').addEventListener('click', () => { Snd.pop(); S = fresh(); S.screen = 'count'; render(); });
@@ -2412,7 +2463,7 @@ button{font:inherit;color:inherit}
     const tok = sceneTok;
     const done = load().done || [];
     view.innerHTML = `<section class="sheet">
-      <div class="team-row"><span class="tr-l">Heronjtë tanë:</span>${S.players.map((p, i) => { const d = drawingOf(p); return `<button class="mini-card" type="button" data-card="${i}">${d ? `<img src="${d}" alt="">` : `<span class="mc-e" aria-hidden="true">${H(p.heroId).e}</span>`}<span class="mc-t"><span class="mc-n">${esc(disp(p))}</span><span class="mc-l">Niv. ${levelOf(p)} · ✏️ Karta</span></span></button>`; }).join('')}<button class="linkbtn" id="rulesBtn2" type="button">📜 Si luhet</button><button class="linkbtn" id="diceBtn" type="button" aria-pressed="${!!S.realDice}">${diceLabel()}</button><button class="linkbtn" id="printOpen" type="button">🖨️ Karta për printim</button></div>
+      <div class="team-row"><span class="tr-l">Heronjtë tanë:</span>${S.players.map((p, i) => { const d = drawingOf(p); return `<button class="mini-card" type="button" data-card="${i}">${d ? `<img src="${d}" alt="">` : `<span class="mc-e" aria-hidden="true">${H(p.heroId).e}</span>`}<span class="mc-t"><span class="mc-n">${esc(disp(p))}</span><span class="mc-l">Niv. ${levelOf(p)} · ✏️ Karta</span></span></button>`; }).join('')}<button class="linkbtn" id="rulesBtn2" type="button">📜 Si luhet</button><button class="linkbtn" id="diceBtn" type="button" aria-pressed="${!!S.realDice}">${diceLabel()}</button><button class="linkbtn" id="printOpen" type="button">🖨️ Karta për printim</button><button class="linkbtn" type="button" data-v3d="${teamModel()}">🧊 Personazhet 3D</button></div>
       <div class="who"><h2>Cilën aventurë luajmë?</h2><p class="lead">Zgjidhni një, ose prekni «Surprizë» dhe zgjedh zari.</p></div>
       <div class="quests">${QLIST.map(q => `<button class="quest-c" type="button" data-q="${q.id}"><span class="qe" aria-hidden="true">${q.e}</span><span class="qt">${q.title}</span><span class="qb">${q.blurb}</span>${done.indexOf(q.id) >= 0 ? '<span class="qd">⭐ E luajtur</span>' : ''}</button>`).join('')}</div>
       <button class="btn big berry" id="surpriseBtn" type="button"><span aria-hidden="true">🎲</span> Surprizë!</button>
@@ -2522,7 +2573,7 @@ button{font:inherit;color:inherit}
     const h = H(p.heroId), L = levelOf(p), doneN = (load().levels || {})[pkey(p)] || 0;
     view.innerHTML = `<section class="sheet">
       <div class="herocard">
-        <div class="hc-head"><span class="hc-e" aria-hidden="true">${h.e}</span><div><h2 class="hc-name">${esc(disp(p))}</h2><p class="hc-sub">Karta e heroit · ${h.name} · Niveli ${L}: ${levelTitle(L)}</p></div></div>
+        <div class="hc-head"><span class="hc-e" aria-hidden="true">${h.e}</span><div><h2 class="hc-name">${esc(disp(p))}</h2><p class="hc-sub">Karta e heroit · ${h.name} · Niveli ${L}: ${levelTitle(L)}</p></div>${MODEL_OF_HERO[p.heroId] ? v3dBtn(MODEL_OF_HERO[p.heroId]) : ''}</div>
         <div class="hc-body">
           <div class="hc-draw"><canvas id="pad" width="600" height="600" aria-label="Vizato heroin"></canvas><p class="hc-hint" id="padHint">Vizato heroin tënd me gisht!</p></div>
           <div class="hc-tools">
@@ -2641,7 +2692,49 @@ button{font:inherit;color:inherit}
   $('#rulesBarBtn').addEventListener('click', openRules);
   $('#rulesClose').addEventListener('click', () => { $('#rulesPop').hidden = true; });
   $('#rulesPop').addEventListener('click', e => { if (e.target.id === 'rulesPop') $('#rulesPop').hidden = true; });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') { $('#rulesPop').hidden = true; $('#homePop').hidden = true; } });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') { $('#rulesPop').hidden = true; $('#homePop').hidden = true; closeViewer(); } });
+
+  /* ---------- 3D characters & AR (model-viewer loads only when the viewer opens) ---------- */
+  function openViewer(id) {
+    Snd.init(); Snd.pop();
+    vmodel = MODELS[id] ? id : 'pufi';
+    $('#viewerPop').hidden = false;
+    $('#vnoar').hidden = true;
+    $('#vtabs').innerHTML = Object.keys(MODELS).map(k => `<button class="vtab" type="button" data-vm="${k}" aria-pressed="${k === vmodel}"><span aria-hidden="true">${MODELS[k].e}</span>${MODELS[k].name}</button>`).join('');
+    $$('#vtabs .vtab').forEach(b => b.addEventListener('click', () => { Snd.pop(); showModel(b.dataset.vm); }));
+    showModel(vmodel);
+    $('#viewerClose').focus({ preventScroll: true });
+  }
+  function showModel(id) {
+    vmodel = id;
+    $$('#vtabs .vtab').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.vm === id)));
+    const m = MODELS[id], ld = $('#vload');
+    ld.hidden = false; ld.textContent = 'Duke u ngarkuar…';
+    loadMV().then(() => {
+      if ($('#viewerPop').hidden || vmodel !== id) return;
+      const stage = $('#vstage');
+      let mv = stage.querySelector('model-viewer');
+      if (!mv) {
+        stage.insertAdjacentHTML('beforeend', `<model-viewer loading="eager" camera-controls auto-rotate auto-rotate-delay="0" rotation-per-second="24deg" interaction-prompt="none" touch-action="none" camera-orbit="25deg 75deg auto" shadow-intensity="1" shadow-softness="0.8" exposure="1.05" environment-image="neutral" ar ar-modes="webxr scene-viewer quick-look" ar-placement="floor" ar-scale="auto"><button slot="ar-button" class="btn go arbtn" type="button">📷 Vendose në tavolinë</button></model-viewer>`);
+        mv = stage.querySelector('model-viewer');
+        mv.addEventListener('load', () => { $('#vload').hidden = true; $('#vnoar').hidden = !!mv.canActivateAR; });
+        mv.addEventListener('error', () => { const l = $('#vload'); l.hidden = false; l.textContent = 'Modeli nuk u ngarkua. Provoni përsëri.'; });
+        mv.addEventListener('ar-status', e => { if (e.detail && e.detail.status === 'failed') $('#vnoar').hidden = false; });
+      }
+      mv.setAttribute('alt', `${m.name} në 3D`);
+      mv.setAttribute('src', m.file);
+    }).catch(() => { ld.hidden = false; ld.textContent = 'Pamja 3D ka nevojë për internet herën e parë.'; });
+  }
+  function closeViewer() {
+    const pop = $('#viewerPop');
+    if (pop.hidden) return;
+    pop.hidden = true;
+    const mv = $('#vstage model-viewer');
+    if (mv) mv.remove(); // frees the tablet's graphics memory
+  }
+  document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-v3d]'); if (b) openViewer(b.dataset.v3d); });
+  $('#viewerClose').addEventListener('click', () => { Snd.pop(); closeViewer(); });
+  $('#viewerPop').addEventListener('click', e => { if (e.target.id === 'viewerPop') closeViewer(); });
 
   /* ---------- boot (keeps the game going if the page is updated while open) ---------- */
   const hot = window.claude && window.claude.hot;

@@ -1,7 +1,8 @@
 // Offline cache for Heronjtë e Vegjël. A new VERSION replaces the old cache on the next online visit.
-const VERSION = "heronjte-0500edde4a";
-const CORE = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png", "./apple-touch-icon.png"];
+const VERSION = "heronjte-c025f0f9a6";
+const CORE = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png", "./apple-touch-icon.png", "./models/pufi.glb", "./models/roboti.glb", "./models/tigri.glb"];
 const FONT_CSS = "https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Grandstander:wght@600;800;900&display=swap";
+const VIEWER = "https://cdn.jsdelivr.net/npm/@google/model-viewer@3.4.0/dist/model-viewer.min.js";
 
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
@@ -16,6 +17,10 @@ self.addEventListener('install', event => {
         await Promise.all(urls.map(u => fetch(u).then(r => r.ok ? cache.put(u, r) : null).catch(() => null)));
       }
     } catch (e) { /* fonts fall back to system fonts if this fails */ }
+    try {
+      const res = await fetch(VIEWER);
+      if (res.ok) await cache.put(VIEWER, res);
+    } catch (e) { /* the 3D viewer is then cached the first time it opens online */ }
     await self.skipWaiting();
   })());
 });
@@ -48,7 +53,7 @@ self.addEventListener('fetch', event => {
     try {
       const res = await fetch(req);
       const url = new URL(req.url);
-      if (res.ok && (url.origin === self.location.origin || /^fonts\.(googleapis|gstatic)\.com$/.test(url.hostname))) {
+      if (res.ok && (url.origin === self.location.origin || /^(fonts\.(googleapis|gstatic)\.com|cdn\.jsdelivr\.net)$/.test(url.hostname))) {
         await cache.put(req, res.clone());
       }
       return res;
