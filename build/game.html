@@ -309,6 +309,47 @@ button{font:inherit;color:inherit}
 .medal.up{animation:popIn .5s both}
 .sum-gem{font-family:var(--font-emoji);font-size:1.5rem;margin-left:8px}
 
+/* ---------- narrator rules sheet & hero cards ---------- */
+.pop-card.rules-card{max-width:680px;width:100%;max-height:86vh;overflow:auto;text-align:left;font-family:var(--font-body);font-weight:400;font-size:1rem;line-height:1.5;display:block;padding:18px 22px 0}
+.rules-card h2{margin:0;font-family:var(--font-display);font-weight:900;font-size:1.8rem;line-height:1.1}
+.rules-card .rsub{margin:2px 0 6px;color:var(--ink-soft)}
+.rules-card h3{margin:14px 0 4px;font-family:var(--font-display);font-weight:800;font-size:1.1rem}
+.rules-card ul{margin:0;padding-left:1.2em;display:grid;gap:4px}
+.rules-card .rfoot{position:sticky;bottom:0;background:var(--card);padding:12px 0 16px;margin-top:10px;display:flex;justify-content:center}
+@media (max-width:600px){#rulesBarBtn{display:none}}
+.linkbtn{font-family:var(--font-display);font-weight:800;font-size:1rem;background:var(--card);border:2.5px solid var(--ink);border-radius:999px;padding:.35em 1em;box-shadow:0 3px 0 var(--ink);cursor:pointer}
+.title .linkbtn{align-self:flex-start}
+.team-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center}
+.tr-l{font-family:var(--font-display);font-weight:800;color:var(--ink-soft)}
+.mini-card{display:flex;align-items:center;gap:8px;background:var(--card);border:3px solid var(--ink);border-radius:16px;box-shadow:0 4px 0 var(--ink);padding:6px 12px 6px 6px;cursor:pointer;font-family:var(--font-display);text-align:left}
+.mini-card img,.mini-card .mc-e{width:48px;height:48px;border-radius:10px;border:2px solid var(--ink);object-fit:cover;background:#FFFFFF;display:grid;place-items:center;font-family:var(--font-emoji);font-size:1.8rem;flex:none}
+.mc-t{display:flex;flex-direction:column;line-height:1.15}
+.mc-n{font-weight:800;font-size:1.05rem}
+.mc-l{font-size:.8rem;color:var(--ink-soft);font-weight:700}
+.mthumb{width:1.6rem;height:1.6rem;border-radius:6px;border:2px solid var(--ink);object-fit:cover;vertical-align:middle;background:#FFFFFF}
+.herocard{width:100%;max-width:820px;background:var(--card);border:4px solid var(--ink);border-radius:26px;box-shadow:0 7px 0 var(--ink);padding:16px;display:grid;gap:14px}
+.hc-head{display:flex;align-items:center;gap:12px}
+.hc-e{font-family:var(--font-emoji);font-size:2.6rem;line-height:1}
+.hc-name{margin:0;font-family:var(--font-display);font-weight:900;font-size:clamp(1.6rem,1.2rem + 2vw,2.4rem);line-height:1.1}
+.hc-sub{margin:0;color:var(--ink-soft);font-weight:700}
+.hc-body{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px;align-items:start}
+@media (max-width:640px){.hc-body{grid-template-columns:1fr}}
+.hc-draw{position:relative}
+#pad{display:block;width:100%;aspect-ratio:1;background:#FFFFFF;border:3px solid var(--ink);border-radius:18px;touch-action:none;cursor:crosshair}
+.hc-hint{position:absolute;left:0;right:0;top:45%;margin:0;text-align:center;font-family:var(--font-display);font-weight:800;color:#AEB4CF;pointer-events:none}
+.hc-tools{display:grid;gap:10px}
+.swatches{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.sw2{aspect-ratio:1;min-height:40px;border-radius:50%;background:var(--c);border:3px solid var(--ink);cursor:pointer;padding:0}
+.sw2[aria-pressed="true"]{box-shadow:0 0 0 4px var(--sun-pale),0 0 0 7px var(--ink)}
+.row2{display:flex;gap:8px;flex-wrap:wrap}
+.tool{flex:1 1 90px;font-family:var(--font-display);font-weight:800;font-size:.95rem;padding:.45em .6em;min-height:44px;background:var(--card);border:2.5px solid var(--ink);border-radius:12px;box-shadow:0 3px 0 var(--ink);cursor:pointer}
+.tool[aria-pressed="true"]{background:var(--sun)}
+.hc-stats{margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+@media (max-width:640px){.hc-stats{grid-template-columns:1fr}}
+.hc-stats div{background:var(--sun-pale);border:2px solid var(--ink);border-radius:12px;padding:6px 10px}
+.hc-stats dt{font-size:.78rem;font-weight:700;color:var(--ink-soft)}
+.hc-stats dd{margin:0;font-family:var(--font-display);font-weight:800;font-size:1.05rem}
+
 .sum{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
 .sum-top{display:flex;align-items:center;gap:8px;font-family:var(--font-display);font-weight:900;font-size:3rem;line-height:1;font-variant-numeric:tabular-nums}
 .sum-star{font-family:var(--font-emoji);display:inline-block;animation:spin 4s linear infinite}
@@ -378,12 +419,62 @@ button{font:inherit;color:inherit}
     <div class="trail" id="trail" aria-label="Harta e aventurës"></div>
     <div class="pill" id="starPill" aria-label="Yjet tanë"><span class="pe" aria-hidden="true">⭐</span><span id="starN">0</span></div>
     <button class="icon-btn" id="sndBtn" type="button" aria-label="Ndiz ose fik tingujt">🔊</button>
+    <button class="icon-btn" id="rulesBarBtn" type="button" aria-label="Si luhet">📜</button>
   </header>
   <main id="view"></main>
   <div class="pop" id="homePop" hidden>
     <div class="pop-card" role="dialog" aria-modal="true" aria-labelledby="popQ">
       <p id="popQ">Të fillojmë nga e para?</p>
       <div class="row"><button class="btn go" id="homeYes" type="button">Po</button><button class="btn" id="homeNo" type="button">Jo</button></div>
+    </div>
+  </div>
+  <div class="pop" id="rulesPop" hidden>
+    <div class="pop-card rules-card" role="dialog" aria-modal="true" aria-labelledby="rulesTitle">
+      <h2 id="rulesTitle">📜 Si luhet</h2>
+      <p class="rsub">Udhëzuesi i tregimtarit, në një faqe.</p>
+      <h3>Para lojës</h3>
+      <ul>
+        <li>Ju jeni tregimtari. Lexoni me zë kartën e bardhë; shiriti i verdhë «Për tregimtarin» është vetëm për ju.</li>
+        <li>Fëmijët zgjedhin heroin dhe aventurën, ose prekin «Surprizë». Shkruani emrat e tyre, që secili të ketë nivelin e vet.</li>
+        <li>Një aventurë zgjat rreth 10 minuta.</li>
+      </ul>
+      <h3>Radha</h3>
+      <ul>
+        <li>Fëmijët luajnë me radhë: emri i atij që e ka radhën shfaqet në shiritin e verdhë mbi zar.</li>
+        <li>Çdo hedhje e zarit sjell aq yje sa tregon zari. Numërojini bashkë me zë.</li>
+      </ul>
+      <h3>Kur heroi vendos</h3>
+      <ul>
+        <li>Pyetni: «Çfarë bën heroi yt?» dhe lexoni zgjedhjet me zë.</li>
+        <li>🎲 3+ do të thotë që zari duhet të bjerë 3 ose më shumë. Sa më i vogël numri, aq më e lehtë.</li>
+        <li>«Pa zar» do të thotë që përdoret diçka nga çanta, dhe ia dalin menjëherë.</li>
+        <li>🤝 Bashkë me shokun (dy fëmijë): hidhen dy zare dhe mbahet më i madhi.</li>
+        <li>⚡ Fuqia e heroit ia del me 2 ose më shumë. Përdoret një herë në aventurë; dy herë nga niveli 3, tri herë nga niveli 5.</li>
+      </ul>
+      <h3>Kur zari bie i ulët</h3>
+      <ul>
+        <li>Askush nuk humbet. Del një «Oops!» qesharak, pastaj shoku ndihmon dhe ia dalin bashkë.</li>
+        <li>Gjashtë është SUPER: heronjtë gjejnë një gur të çmuar 💎.</li>
+      </ul>
+      <h3>Çanta</h3>
+      <ul>
+        <li>🧪 Pija magjike i shton zarit 2. 🍀 Tërfili i fatit jep dy hedhje dhe mbahet më e mira. Zgjidhen mbi zar, para hedhjes.</li>
+        <li>Çdo aventurë fillon me një pije magjike dhe një tërfil fati. Ndonjëherë gjenden të tjera si thesar.</li>
+        <li>Gjërat që mbledhin gjatë rrugës (fruta, karota, guaska, një kockë…) hapin më vonë një zgjedhje pa zar.</li>
+      </ul>
+      <h3>Nivelet dhe karta e heroit</h3>
+      <ul>
+        <li>Pas çdo aventure, heroi i secilit fëmijë ngrihet një nivel: Hero i ri, Hero trim, Hero i fortë, Hero i madh, Hero legjendar.</li>
+        <li>Te «Heronjtë tanë», në faqen e aventurave, çdo fëmijë hap kartën e heroit dhe e vizaton heroin me gisht.</li>
+      </ul>
+      <h3>Këshilla për tregimtarin</h3>
+      <ul>
+        <li>Bëni zëra të ndryshëm për çdo personazh dhe ndaluni pak, që fëmijët të përgjigjen.</li>
+        <li>Nëse fëmija shpik një ide tjetër, pranojeni! Zgjidhni zgjedhjen më të afërt, hidhni zarin dhe tregoni çfarë ndodh.</li>
+        <li>Lojërat me trup (kërcime, gudulisje, fryrje) janë pjesë e aventurës. Bëjini bashkë.</li>
+        <li>Lavdëroni idetë, jo vetëm zarin: «Sa ide e mirë!»</li>
+      </ul>
+      <div class="rfoot"><button class="btn go" id="rulesClose" type="button">Mbyll</button></div>
     </div>
   </div>
 </div>
@@ -2074,7 +2165,7 @@ button{font:inherit;color:inherit}
         <div class="sum-top"><span class="sum-star" aria-hidden="true">⭐</span><span>${S.stars}</span>${gems ? `<span class="sum-gem" title="Gurë të çmuar">💎×${gems}</span>` : ''}</div>
         <p class="sum-t">Mblodhëm gjithsej ${S.stars} yje!</p>
         <p class="medal-cap">Niveli i ri!</p>
-        <div class="medals">${S.players.map(p => { const L = levelOf(p); return `<span class="medal up"><span class="me" aria-hidden="true">🏅${H(p.heroId).e}</span><span class="mt">${esc(disp(p))}<small>Niveli ${L} · ${levelTitle(L)}</small><small>⚡ Fuqia: ${powerUses(p)} herë në aventurë</small></span></span>`; }).join('')}</div>
+        <div class="medals">${S.players.map(p => { const L = levelOf(p); return `<span class="medal up"><span class="me" aria-hidden="true">🏅${drawingOf(p) ? `<img class="mthumb" src="${drawingOf(p)}" alt="">` : H(p.heroId).e}</span><span class="mt">${esc(disp(p))}<small>Niveli ${L} · ${levelTitle(L)}</small><small>⚡ Fuqia: ${powerUses(p)} herë në aventurë</small></span></span>`; }).join('')}</div>
         <div class="row"><button class="btn go" id="againBtn" type="button">↻ Aventurë tjetër</button><button class="btn" id="newBtn" type="button">Heronj të tjerë</button></div>
       </div>`;
       $('#againBtn').addEventListener('click', () => { Snd.pop(); const ps = S.players; S = fresh(ps); S.screen = 'quest'; render(); });
@@ -2092,6 +2183,7 @@ button{font:inherit;color:inherit}
     else if (S.screen === 'count') renderCount();
     else if (S.screen === 'pick') renderPick();
     else if (S.screen === 'quest') renderQuest();
+    else if (S.screen === 'card') renderCard();
     else renderScene();
     watchStages();
     const se = document.scrollingElement; if (se) se.scrollTop = 0;
@@ -2125,9 +2217,11 @@ button{font:inherit;color:inherit}
         <div class="role"><h3>Fëmijët janë heronjtë</h3><p>Ata vendosin çfarë bën heroi, hedhin zarin dhe përdorin fuqinë e heroit. Gjërat në çantë ndihmojnë: pija magjike 🧪 i shton zarit 2, tërfili i fatit 🍀 jep dy hedhje.</p></div>
         <div class="role"><h3>Të gjithë fitojnë</h3><p>Nuk ka humbje: kur zari bie i ulët, shoku ndihmon. Pas çdo aventure heroi ngrihet një nivel dhe fuqia e tij forcohet. Dhjetë aventura, rreth 10 minuta secila.</p></div>
       </div>
+      <button class="linkbtn" id="rulesBtn" type="button">📜 Si luhet: udhëzuesi i tregimtarit</button>
       <p class="offline-note" id="offlineNote"${window.__offlineReady ? '' : ' hidden'}><span aria-hidden="true">✓</span> Loja punon edhe pa internet në këtë pajisje.</p>
     </section>`;
     $('#playBtn').addEventListener('click', () => { Snd.init(); Snd.pop(); wake(); S.screen = 'count'; render(); });
+    $('#rulesBtn').addEventListener('click', openRules);
   }
 
   function renderCount() {
@@ -2194,11 +2288,14 @@ button{font:inherit;color:inherit}
     const tok = sceneTok;
     const done = load().done || [];
     view.innerHTML = `<section class="sheet">
+      <div class="team-row"><span class="tr-l">Heronjtë tanë:</span>${S.players.map((p, i) => { const d = drawingOf(p); return `<button class="mini-card" type="button" data-card="${i}">${d ? `<img src="${d}" alt="">` : `<span class="mc-e" aria-hidden="true">${H(p.heroId).e}</span>`}<span class="mc-t"><span class="mc-n">${esc(disp(p))}</span><span class="mc-l">Niv. ${levelOf(p)} · ✏️ Karta</span></span></button>`; }).join('')}<button class="linkbtn" id="rulesBtn2" type="button">📜 Si luhet</button></div>
       <div class="who"><h2>Cilën aventurë luajmë?</h2><p class="lead">Zgjidhni një, ose prekni «Surprizë» dhe zgjedh zari.</p></div>
       <div class="quests">${QLIST.map(q => `<button class="quest-c" type="button" data-q="${q.id}"><span class="qe" aria-hidden="true">${q.e}</span><span class="qt">${q.title}</span><span class="qb">${q.blurb}</span>${done.indexOf(q.id) >= 0 ? '<span class="qd">⭐ E luajtur</span>' : ''}</button>`).join('')}</div>
       <button class="btn big berry" id="surpriseBtn" type="button"><span aria-hidden="true">🎲</span> Surprizë!</button>
     </section>`;
     let busy = false;
+    $$('[data-card]').forEach(b => b.addEventListener('click', () => { if (busy) return; Snd.init(); Snd.pop(); S.cardIdx = +b.dataset.card; S.screen = 'card'; render(); }));
+    $('#rulesBtn2').addEventListener('click', openRules);
     $$('.quest-c').forEach(b => b.addEventListener('click', async () => {
       if (busy) return; busy = true;
       Snd.init(); Snd.pop(); b.classList.add('picked');
@@ -2229,6 +2326,93 @@ button{font:inherit;color:inherit}
       await sleep(RM ? 100 : 650);
       if (alive(tok)) startQuest(pickId);
     });
+  }
+
+  /* ---------- hero cards: each child draws their own hero (kept on this device) ---------- */
+  const drawKey = p => STORE + ':draw:' + pkey(p);
+  function drawingOf(p) { try { return localStorage.getItem(drawKey(p)) || ''; } catch (e) { return ''; } }
+  function saveDrawing(p, url) { try { if (url) localStorage.setItem(drawKey(p), url); else localStorage.removeItem(drawKey(p)); } catch (e) {} }
+  const INKS = ['#232C5E', '#E8456B', '#FF8A3D', '#FFC83D', '#2F9D4E', '#4FA3F0', '#9B5DE5', '#8B5A2B'];
+
+  function renderCard() {
+    const i = Math.min(S.cardIdx || 0, S.players.length - 1);
+    const p = S.players[i];
+    if (!p) { S.screen = 'quest'; render(); return; }
+    const h = H(p.heroId), L = levelOf(p), doneN = (load().levels || {})[pkey(p)] || 0;
+    view.innerHTML = `<section class="sheet">
+      <div class="herocard">
+        <div class="hc-head"><span class="hc-e" aria-hidden="true">${h.e}</span><div><h2 class="hc-name">${esc(disp(p))}</h2><p class="hc-sub">Karta e heroit · ${h.name} · Niveli ${L}: ${levelTitle(L)}</p></div></div>
+        <div class="hc-body">
+          <div class="hc-draw"><canvas id="pad" width="600" height="600" aria-label="Vizato heroin"></canvas><p class="hc-hint" id="padHint">Vizato heroin tënd me gisht!</p></div>
+          <div class="hc-tools">
+            <div class="swatches">${INKS.map((c, k) => `<button class="sw2" type="button" data-c="${c}" style="--c:${c}" aria-label="Ngjyra ${k + 1}" aria-pressed="${k === 0}"></button>`).join('')}</div>
+            <div class="row2"><button class="tool" type="button" data-w="9" aria-pressed="true">✏️ I hollë</button><button class="tool" type="button" data-w="26" aria-pressed="false">🖍️ I trashë</button><button class="tool" type="button" data-e="1" aria-pressed="false">🧽 Gomë</button></div>
+            <div class="row2"><button class="tool" type="button" id="undoBtn">↶ Kthe</button><button class="tool" type="button" id="clearBtn">🗑️ Fshi</button></div>
+            <dl class="hc-stats">
+              <div><dt>Fuqia</dt><dd>${h.power}</dd></div>
+              <div><dt>Në çdo aventurë</dt><dd>⚡ ${powerUses(p)} herë</dd></div>
+              <div><dt>Aventura të kryera</dt><dd>${doneN}</dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+      <div class="row"><button class="btn go big" id="saveCard" type="button">Ruaj ✓</button><button class="btn" id="cancelCard" type="button">Anulo</button></div>
+    </section>`;
+
+    const cv = $('#pad'), ctx = cv.getContext('2d');
+    let color = INKS[0], width = 9, eraser = false, strokes = [], cur = null, base = null, cleared = false;
+    const hint = () => { const el = $('#padHint'); if (el) el.hidden = !!(base || strokes.length); };
+    const paintBg = () => { ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, 600, 600); if (base) ctx.drawImage(base, 0, 0, 600, 600); };
+    const style = s => { ctx.strokeStyle = s.e ? '#FFFFFF' : s.c; ctx.lineWidth = s.w; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; };
+    const drawStroke = s => {
+      style(s); ctx.beginPath(); ctx.moveTo(s.pts[0][0], s.pts[0][1]);
+      if (s.pts.length === 1) ctx.lineTo(s.pts[0][0] + 0.1, s.pts[0][1] + 0.1);
+      for (let k = 1; k < s.pts.length; k++) ctx.lineTo(s.pts[k][0], s.pts[k][1]);
+      ctx.stroke();
+    };
+    const redraw = () => { paintBg(); strokes.forEach(drawStroke); hint(); };
+    const saved = drawingOf(p);
+    if (saved) { const img = new Image(); img.onload = () => { base = img; redraw(); }; img.src = saved; }
+    redraw();
+
+    const pos = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * 600 / r.width, (e.clientY - r.top) * 600 / r.height]; };
+    cv.addEventListener('pointerdown', e => {
+      e.preventDefault();
+      try { cv.setPointerCapture(e.pointerId); } catch (err) {}
+      cur = { c: color, w: eraser ? 40 : width, e: eraser, pts: [pos(e)] };
+      strokes.push(cur); drawStroke(cur); hint();
+    });
+    cv.addEventListener('pointermove', e => {
+      if (!cur) return;
+      e.preventDefault();
+      const pt = pos(e), prev = cur.pts[cur.pts.length - 1];
+      cur.pts.push(pt);
+      style(cur); ctx.beginPath(); ctx.moveTo(prev[0], prev[1]); ctx.lineTo(pt[0], pt[1]); ctx.stroke();
+    });
+    ['pointerup', 'pointercancel'].forEach(ev => cv.addEventListener(ev, () => { cur = null; }));
+
+    $$('.sw2').forEach(b => b.addEventListener('click', () => {
+      Snd.pop(); color = b.dataset.c; eraser = false;
+      $$('.sw2').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+      $$('[data-e]').forEach(x => x.setAttribute('aria-pressed', 'false'));
+    }));
+    $$('[data-w]').forEach(b => b.addEventListener('click', () => {
+      Snd.pop(); width = +b.dataset.w; eraser = false;
+      $$('[data-w],[data-e]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    }));
+    $$('[data-e]').forEach(b => b.addEventListener('click', () => {
+      Snd.pop(); eraser = true;
+      $$('[data-w],[data-e]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    }));
+    $('#undoBtn').addEventListener('click', () => { Snd.pop(); strokes.pop(); redraw(); });
+    $('#clearBtn').addEventListener('click', () => { Snd.boing(); strokes = []; base = null; cleared = true; redraw(); });
+    $('#saveCard').addEventListener('click', () => {
+      Snd.init(); Snd.sparkle();
+      if (!base && !strokes.length) { if (cleared) saveDrawing(p, ''); }
+      else { try { saveDrawing(p, cv.toDataURL('image/jpeg', 0.85)); } catch (e) {} }
+      S.screen = 'quest'; render();
+    });
+    $('#cancelCard').addEventListener('click', () => { Snd.pop(); S.screen = 'quest'; render(); });
   }
 
   function startQuest(id) {
@@ -2268,6 +2452,12 @@ button{font:inherit;color:inherit}
   $('#sndBtn').addEventListener('click', () => { S.sound = !S.sound; save({ sound: S.sound }); Snd.init(); Snd.pop(); renderBar(); });
   // The installable copy announces when everything is cached for offline play.
   window.addEventListener('offline-ready', () => { const n = $('#offlineNote'); if (n) n.hidden = false; });
+  // The narrator's one-page rules.
+  function openRules() { Snd.init(); Snd.pop(); $('#rulesPop').hidden = false; const c = $('#rulesClose'); if (c) c.focus(); }
+  $('#rulesBarBtn').addEventListener('click', openRules);
+  $('#rulesClose').addEventListener('click', () => { $('#rulesPop').hidden = true; });
+  $('#rulesPop').addEventListener('click', e => { if (e.target.id === 'rulesPop') $('#rulesPop').hidden = true; });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') { $('#rulesPop').hidden = true; $('#homePop').hidden = true; } });
 
   /* ---------- boot (keeps the game going if the page is updated while open) ---------- */
   const hot = window.claude && window.claude.hot;
@@ -2284,6 +2474,9 @@ button{font:inherit;color:inherit}
         if (!S.quest) S.quest = 'yll';
         if (!S.rand) S.rand = newRand(S.quest);
         if (!curScene()) S.screen = S.players.length ? 'quest' : 'title';
+      }
+      if (S.screen === 'card' && !S.players.length) {
+        S.screen = 'title';
       }
     }
     render();
