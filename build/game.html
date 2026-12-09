@@ -217,6 +217,9 @@ button{font:inherit;color:inherit}
 .die-wrap{display:block;width:var(--d);height:var(--d);perspective:calc(var(--d) * 5)}
 .die{display:block;position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform 1.15s cubic-bezier(.12,.7,.22,1)}
 .face{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);padding:13%;background:radial-gradient(circle at 30% 25%,#FFFFFF,#ECEFF9);border:4px solid var(--ink);border-radius:15%;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+/* Solid body: a closed inner cube in ink colour (see cubeHTML). Six rounded cards alone are hollow and
+   see-through at every corner; with it the corners read as the die's dark outline. */
+.core{position:absolute;inset:0;background:var(--ink)}
 .pip{display:block;width:72%;height:72%;place-self:center;border-radius:50%;background:var(--ink)}
 .f1 .pip{background:var(--berry);width:90%;height:90%}
 .die-btn:not(.rolling) .die-wrap{animation:nudge 2.4s ease-in-out infinite}
@@ -378,10 +381,14 @@ button{font:inherit;color:inherit}
 .numpad.bump{animation:bump .35s}
 .numpad.done .pk:not(.picked){opacity:.35}
 .pk-row{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;width:100%;max-width:420px}
-.pk{aspect-ratio:1;min-height:44px;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);padding:16%;background:radial-gradient(circle at 30% 25%,#FFFFFF,#ECEFF9);border:3px solid var(--ink);border-radius:14px;box-shadow:0 4px 0 var(--ink);cursor:pointer}
-.pk:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+/* Real-dice mode: each button is a small solid die (same cube as the big one), sitting on a soft shadow. */
+.pk{--d:clamp(30px,9vw,46px);position:relative;aspect-ratio:1;min-height:44px;display:grid;place-items:center;padding:0;background:none;border:0;border-radius:14px;cursor:pointer;container-type:inline-size}
+@supports (width:1cqw){.pk{--d:68cqw}}
+.pk::after{content:"";position:absolute;left:18%;right:18%;bottom:3%;height:12%;border-radius:50%;background:rgba(35,44,94,.18);z-index:-1}
+.pk .face{border-width:2.5px}
 .pk .pip{width:78%;height:78%}
-.pk.picked{background:var(--sun)}
+.pk:active .die-wrap{transform:translateY(3px)}
+.pk.picked .face{background:radial-gradient(circle at 30% 25%,#FFF8D6,#FFD54A)}
 .btn.cont{flex-direction:column;align-self:flex-start;gap:2px;margin-top:34px;padding:.5em 1.2em;font-size:1.25rem}
 .btn.cont small{font-size:.8rem;font-weight:700;opacity:.95}
 .cont + .roles{margin-top:6px}
@@ -1066,15 +1073,25 @@ button{font:inherit;color:inherit}
   const FACE_ROT = { 1: [0, 0], 2: [0, -90], 3: [-90, 0], 4: [90, 0], 5: [0, 90], 6: [0, 180] };
   const PIPS = { 1: [5], 2: [3, 7], 3: [3, 5, 7], 4: [1, 3, 7, 9], 5: [1, 3, 5, 7, 9], 6: [1, 3, 4, 6, 7, 9] };
   const dieRot = { x: 0, y: 180 };
-  const dieTf = () => `rotateX(-14deg) rotateY(18deg) rotateX(${dieRot.x}deg) rotateY(${dieRot.y}deg)`;
-  function dieHTML() {
+  // A die seen a little from above and from the side, so its top and one side show: x/y turn face n to the front.
+  const dieTfFor = (x, y) => `rotateX(-14deg) rotateY(18deg) rotateX(${x}deg) rotateY(${y}deg)`;
+  const dieTf = () => dieTfFor(dieRot.x, dieRot.y);
+  // The six faces of a solid cube. Under them sits a closed square cube in ink colour, 2px further in, so where
+  // the rounded faces meet at a corner you see the dark outline, never through the die.
+  function cubeHTML() {
     let faces = '';
+    for (let n = 1; n <= 6; n++) faces += `<span class="core" style="transform:${FACE_TF[n]} translateZ(calc(var(--d) / 2 - 2px))"></span>`;
     for (let n = 1; n <= 6; n++) {
       faces += `<span class="face f${n}" style="transform:${FACE_TF[n]} translateZ(calc(var(--d) / 2))">` +
         PIPS[n].map(p => `<i class="pip" style="grid-area:${Math.ceil(p / 3)} / ${(p - 1) % 3 + 1}"></i>`).join('') + '</span>';
     }
-    return `<span class="die-wrap" id="dieWrap"><span class="die" id="dieCube" style="transform:${dieTf()}">${faces}</span></span>`;
+    return faces;
   }
+  function dieHTML() {
+    return `<span class="die-wrap" id="dieWrap"><span class="die" id="dieCube" style="transform:${dieTf()}">${cubeHTML()}</span></span>`;
+  }
+  // A small solid die resting with face k up front: one per button in real-dice mode.
+  const miniDieHTML = k => `<span class="die-wrap"><span class="die" style="transform:${dieTfFor(FACE_ROT[k][0], FACE_ROT[k][1])}">${cubeHTML()}</span></span>`;
   function spinDie(n) {
     const [bx, by] = FACE_ROT[n];
     dieRot.x = (Math.floor(dieRot.x / 360) + 2 + Math.floor(Math.random() * 2)) * 360 + bx;
@@ -1194,7 +1211,7 @@ button{font:inherit;color:inherit}
     return b.length ? `<div class="boosts" id="boosts"><span class="dcl">Nga çanta:</span>${b.map(x => `<button class="boost" type="button" data-b="${x[0]}" aria-pressed="false">${x[1]}</button>`).join('')}</div>` : '';
   }
   // Real-dice mode: six big faces; the child rolls a real die on the table and taps what came up.
-  const padHTML = () => `<div class="numpad" id="numpad"><span class="dcl" id="padMsg">Hidhni zarin e vërtetë dhe prekni numrin që ra:</span><div class="pk-row">${[1, 2, 3, 4, 5, 6].map(k => `<button class="pk" type="button" data-k="${k}" aria-label="${k}">${PIPS[k].map(q => `<i class="pip" style="grid-area:${Math.ceil(q / 3)} / ${(q - 1) % 3 + 1}"></i>`).join('')}</button>`).join('')}</div></div>`;
+  const padHTML = () => `<div class="numpad" id="numpad"><span class="dcl" id="padMsg">Hidhni zarin e vërtetë dhe prekni numrin që ra:</span><div class="pk-row">${[1, 2, 3, 4, 5, 6].map(k => `<button class="pk" type="button" data-k="${k}" aria-label="${k}">${miniDieHTML(k)}</button>`).join('')}</div></div>`;
   function rollUI(tok, onRoll, o) {
     o = o || {};
     const p = S.players[S.turn];
