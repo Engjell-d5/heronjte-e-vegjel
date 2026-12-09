@@ -2,7 +2,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Grandstander:wght@600;800;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Grandstander:wght@800;900&family=Nunito:wght@400;600;700;800&display=swap">
 <style>
 /* Layout: a one-screen storybook. A framed picture "stage" sits above (or beside, on wide screens) the narrator's
    read-aloud card and one big action for the kids: the die, a choice, or "forward". Sticker look: ink outlines,
@@ -13,13 +13,16 @@
   --page:#BFE4F7;
   --dot:rgba(35,44,94,.08);
   --card:#FFFFFF;
-  --sun:#FFC83D;
+  /* Sun (stars, rewards) and leaf (Luaj, success) are TiKodo's brand colours; so are the fonts: Fredoka for
+     titles and buttons, Nunito for reading, as in the app. Grandstander stays only in the cover's big title. */
+  --sun:#FFC233;
   --sun-pale:#FFF1C2;
   --berry:#E8456B;
-  --leaf:#2F9D4E;
+  --leaf:#18A864;
   --c0:#FFC83D; --c1:#F2557A; --c2:#5CCB6E; --c3:#4FA3F0; --c4:#B07AE6;
-  --font-display:"Grandstander","Baloo 2","Comic Sans MS",system-ui,sans-serif;
-  --font-body:"Andika","Trebuchet MS",system-ui,sans-serif;
+  --font-display:"Fredoka","Baloo 2",ui-rounded,system-ui,sans-serif;
+  --font-body:"Nunito",ui-rounded,"Segoe UI",system-ui,sans-serif;
+  --font-title:"Grandstander","Fredoka",ui-rounded,system-ui,sans-serif;
   --font-emoji:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;
   color-scheme:light;
 }
@@ -32,6 +35,19 @@ button{font:inherit;color:inherit}
 
 #app{min-height:100%;max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:12px;padding-block:12px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 #view{flex:1;display:flex;flex-direction:column;min-height:0}
+
+/* ---------- TiKodo bar (only on app.tikodo.al) ----------
+   Drawn in the app's own look (white, hairline border, brand ink and orange), not the storybook's sticker look,
+   so it reads as TiKodo around the game: back into the app on the left, who is logged in on the right. */
+.tk-strip{display:flex;align-items:center;justify-content:space-between;gap:12px;font-family:var(--font-body);font-weight:800;color:#171A33}
+.tk-back,.tk-me{display:inline-flex;align-items:center;gap:8px;background:#FFFFFF;border:1px solid #E1E3EE;border-radius:999px;box-shadow:0 2px 8px rgba(23,26,51,.08);font-size:.95rem;line-height:1.2}
+.tk-back{padding:7px 16px 7px 12px;text-decoration:none;color:#171A33;transition:color .15s,border-color .15s}
+.tk-back:hover{color:#C2470A;border-color:#C2470A}
+.tk-back img{display:block;height:22px;width:auto}
+.tk-me{padding:4px 14px 4px 4px;min-width:0;max-width:45%}
+.tk-me i{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#FF6A13;color:#FFFFFF;font-style:normal;font-size:.9rem}
+.tk-me span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (max-width:520px){.tk-bl{display:none}}
 
 /* ---------- top bar ---------- */
 .bar{display:flex;align-items:center;gap:8px}
@@ -254,7 +270,7 @@ button{font:inherit;color:inherit}
 .tk-h .tk-r{height:1.25em}
 .cover{height:clamp(330px,60vh,560px)}
 .cover-text{position:absolute;left:0;top:0;right:0;padding:clamp(14px,3vw,34px);z-index:6;pointer-events:none}
-.logo{margin:0;font-family:var(--font-display);font-weight:900;font-size:clamp(2.5rem,1.4rem + 5.4vw,5.4rem);line-height:.98;display:flex;flex-wrap:wrap;gap:0 .26em}
+.logo{margin:0;font-family:var(--font-title);font-weight:900;font-size:clamp(2.5rem,1.4rem + 5.4vw,5.4rem);line-height:.98;display:flex;flex-wrap:wrap;gap:0 .26em}
 .logo .w{display:inline-flex;white-space:nowrap}
 .logo .l{display:inline-block;color:var(--c);text-shadow:3px 0 0 var(--ink),-3px 0 0 var(--ink),0 3px 0 var(--ink),0 -3px 0 var(--ink),2px 2px 0 var(--ink),-2px -2px 0 var(--ink),2px -2px 0 var(--ink),-2px 2px 0 var(--ink),0 8px 0 var(--ink);animation:letterIn .75s cubic-bezier(.3,1.5,.5,1) both;animation-delay:calc(var(--i) * 55ms)}
 .sub{display:inline-block;margin:.7rem 0 0;font-family:var(--font-display);font-weight:800;font-size:clamp(1rem,.8rem + 1vw,1.5rem);background:var(--card);border:3px solid var(--ink);border-radius:14px;padding:.25em .7em;box-shadow:0 4px 0 var(--ink);transform:rotate(-2deg)}
@@ -505,7 +521,7 @@ button{font:inherit;color:inherit}
   html,body{background:#FFFFFF !important;background-image:none !important;height:auto}
   :root{padding:0 !important}
   #app{padding:0 !important;max-width:none;min-height:0}
-  .bar,.pop,.printview > .who{display:none !important}
+  .tk-strip,.bar,.pop,.printview > .who{display:none !important}
   .printview{display:block}
   .psheet{border:0;border-radius:0;padding:0;break-after:page;page-break-after:always}
   .psheet:last-child,.psheet.plast{break-after:auto;page-break-after:auto}
@@ -620,6 +636,7 @@ button{font:inherit;color:inherit}
 </style>
 
 <div id="app">
+  <nav class="tk-strip" id="tkStrip" aria-label="TiKodo" hidden></nav>
   <header class="bar" id="bar" hidden>
     <button class="icon-btn" id="homeBtn" type="button" aria-label="Fillo nga e para">🏠</button>
     <div class="trail" id="trail" aria-label="Harta e aventurës"></div>
@@ -812,6 +829,21 @@ button{font:inherit;color:inherit}
   const numW = (n, fem) => (n === 3 && fem) ? 'tri' : NUM[n];
   const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  // On app.tikodo.al the account check (build/build_platform.py) sets window.TIKODO_PLATFORM: { home, name }.
+  // Then a TiKodo bar on top leads back into the app and shows who is logged in. The name is the account
+  // holder's, often a parent's, so it is never put on a hero. The GitHub Pages copy has no such bar.
+  function tkStrip() {
+    const el = $('#tkStrip'), P = window.TIKODO_PLATFORM;
+    if (!el || !P) return;
+    const full = String(P.name || '').trim(), first = full.split(/\s+/)[0];
+    el.innerHTML = `<a class="tk-back" href="${esc(P.home || '/')}" aria-label="Kthehu te TiKodo"><span aria-hidden="true">←</span>` +
+      (TK.logo ? `<img src="${TK.logo}" alt="">` : '<b>TiKodo</b>') + '<span class="tk-bl" aria-hidden="true">Kthehu te TiKodo</span></a>' +
+      (first ? `<span class="tk-me" title="Keni hyrë si ${esc(full)}"><i aria-hidden="true">${esc(first.charAt(0).toUpperCase())}</i><span>${esc(first)}</span></span>` : '');
+    el.hidden = false;
+  }
+  tkStrip();
+  window.addEventListener('tikodo-account', tkStrip);
   const disp = p => { const n = (p.name || '').trim(); return n ? cap(n) : H(p.heroId).name; };
   const act = p => H(p.heroId).act(disp(p));
   const shuffle = a => a.map(v => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
