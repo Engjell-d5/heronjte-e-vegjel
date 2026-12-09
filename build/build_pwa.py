@@ -20,8 +20,8 @@ SRC, OUT = sys.argv[1], sys.argv[2]
 GATE = next((a.split("=", 1)[1] for a in sys.argv[3:] if a.startswith("--gate=")), None)
 os.makedirs(OUT, exist_ok=True)
 
-FONT_CSS = ("https://fonts.googleapis.com/css2?family=Andika:wght@400;700"
-            "&family=Grandstander:wght@600;800;900&display=swap")
+FONT_CSS = ("https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700"
+            "&family=Grandstander:wght@800;900&family=Nunito:wght@400;600;700;800&display=swap")
 MV_URL = "https://cdn.jsdelivr.net/npm/@google/model-viewer@3.4.0/dist/model-viewer.min.js"
 INK, SKY, SUN, BERRY = "#232C5E", "#BFE4F7", "#FFC83D", "#E8456B"
 
@@ -76,15 +76,38 @@ gate = "" if not GATE else """<style>html.tk-gate body{visibility:hidden}html.tk
 .tk-gate-msg{visibility:visible;position:fixed;inset:0;display:grid;place-items:center;padding:24px;text-align:center;font:600 1.15rem/1.5 system-ui,sans-serif;color:%(ink)s;background:%(sky)s}</style>
 <script>
 (function () {
-  var SLUG = %(slug)s, LOJA = 'aventurat', OK = 'tikodo_gate_' + SLUG;
+  var SLUG = %(slug)s, LOJA = 'aventurat', OK = 'tikodo_gate_' + SLUG, NAME = 'tikodo_gate_name';
   var root = document.documentElement;
   root.classList.add('tk-gate');
+  // Tells the game it runs inside TiKodo: it draws a bar back to the app's games page, with the
+  // account's name (kept for offline play; filled in from /user/profile below).
+  var known = '';
+  try { known = localStorage.getItem(NAME) || ''; } catch (e) {}
+  window.TIKODO_PLATFORM = { home: '/lojerat', name: known };
+  function account(t) {
+    fetch(API + '/user/profile', { headers: { Authorization: 'Bearer ' + t } })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        var u = d && (d.user || d), n = u && typeof u.name === 'string' ? u.name.trim() : '';
+        if (!n || n === window.TIKODO_PLATFORM.name) return;
+        window.TIKODO_PLATFORM.name = n;
+        try { localStorage.setItem(NAME, n); } catch (e) {}
+        window.dispatchEvent(new Event('tikodo-account'));
+      })
+      .catch(function () {});
+  }
   var API = window.TIKODO_API || (/(^|\\.)tikodo\\.al$/.test(location.hostname)
     ? 'https://api.tikodo.al' : location.protocol + '//' + location.hostname + ':3001');
   var activate = '/aktivizo?loja=' + LOJA;
   function open() { root.classList.remove('tk-gate'); }
   function remembered() { try { return localStorage.getItem(OK) === '1'; } catch (e) { return false; } }
-  function remember(v) { try { v ? localStorage.setItem(OK, '1') : localStorage.removeItem(OK); } catch (e) {} }
+  function remember(v) {
+    try {
+      if (v) { localStorage.setItem(OK, '1'); return; }
+      localStorage.removeItem(OK);
+      localStorage.removeItem(NAME); // a logout or another account: don't greet them by the old name
+    } catch (e) {}
+  }
   function token() {
     try { var t = localStorage.getItem('auth_token'); if (t) return t; } catch (e) {}
     var m = document.cookie.match(/(?:^|;\\s*)tikodo_token=([^;]+)/);
@@ -114,7 +137,7 @@ gate = "" if not GATE else """<style>html.tk-gate body{visibility:hidden}html.tk
       }
       if (!r.ok) throw new Error('HTTP ' + r.status);
       return r.json().then(function (d) {
-        if (d && d.access) { remember(true); open(); }
+        if (d && d.access) { remember(true); open(); account(t); }
         else { remember(false); location.replace(activate); }
       });
     })
