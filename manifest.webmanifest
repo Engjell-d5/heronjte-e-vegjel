@@ -1,7 +1,7 @@
 {
   "name": "TiKodo Aventurat",
   "short_name": "Aventurat",
-  "description": "Aventura me zar në shqip për fëmijë, nga TiKodo: prindi tregon, fëmijët hedhin zarin.",
+  "description": "Aventura në shqip për fëmijë, nga TiKodo: prindi tregon, fëmijët hedhin zarin.",
   "lang": "sq",
   "start_url": "./",
   "scope": "./",

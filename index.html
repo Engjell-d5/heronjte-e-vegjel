@@ -2983,7 +2983,7 @@ button{font:inherit;color:inherit}
     view.innerHTML = `<section class="title">
       <div class="cover-wrap">
         <div class="cover stage">${BD.meadow()}<div class="layer">${sunHTML()}${cloudsHTML()}${prop('🌈', 62, 50, 16)}${prop('🏰', 82, 62, 15)}${prop('🌳', 95, 68, 9)}${prop(heroE('luan'), 9, 95, 11, { anim: 'bob' })}${prop(heroE('tigr'), 19, 93, 10, { anim: 'bob2' })}${prop(heroE('robo'), 29, 95, 11, { anim: 'bob' })}${prop(pufiE(), 46, 95, 21, { anim: 'bob2' })}</div>
-          <div class="cover-text">${TK.logo ? `<span class="tk-plate"><img src="${TK.logo}" alt="TiKodo"></span>` : '<span class="tk-plate tk-word">TiKodo</span>'}<h1 class="logo" aria-label="TiKodo Aventurat">${word('Aventurat', 0)}</h1><p class="sub">13 aventura me zar për heronj të vegjël</p></div>
+          <div class="cover-text">${TK.logo ? `<span class="tk-plate"><img src="${TK.logo}" alt="TiKodo"></span>` : '<span class="tk-plate tk-word">TiKodo</span>'}<h1 class="logo" aria-label="TiKodo Aventurat">${word('Aventurat', 0)}</h1><p class="sub">13 aventura për heronj të vegjël</p></div>
         </div>
         <button class="btn big go play pulse" id="playBtn" type="button">Luaj! <span aria-hidden="true">▶</span></button>
       </div>
@@ -3195,7 +3195,7 @@ button{font:inherit;color:inherit}
     // Backs: print this sheet on the other side of each card sheet (the grid is centred, so it lines up either way).
     const BACK = window.CARD_BACK || '';
     const brandWord = (w, start) => `<span class="w">${Array.from(w).map((ch, i) => `<span class="l" style="--c:var(--c${(start + i) % 5})">${ch}</span>`).join('')}</span>`;
-    const backCard = () => `<div class="pcard pback"><img class="bk" src="${BACK}" alt=""><div class="brand" aria-label="TiKodo Aventurat">${TK.logo ? `<img class="tkb" src="${TK.logo}" alt="">` : brandWord('TiKodo', 3)}${brandWord('Aventurat', 0)}</div><span class="tag">🎲 Aventura me zar</span></div>`;
+    const backCard = () => `<div class="pcard pback"><img class="bk" src="${BACK}" alt=""><div class="brand" aria-label="TiKodo Aventurat">${TK.logo ? `<img class="tkb" src="${TK.logo}" alt="">` : brandWord('TiKodo', 3)}${brandWord('Aventurat', 0)}</div><span class="tag">🎲 Hidh zarin!</span></div>`;
     const brandH = () => `<span class="tk-h">${tkRobot()}TiKodo Aventurat</span> · `;
     const sheet = (title, cards) => `<section class="psheet"><h3>${brandH()}${title}</h3><div class="pcards">${cards.join('')}</div></section>`;
     // Stand-up figures for the board: front and back of the same picture, folded over the head, with two feet.
