@@ -693,7 +693,7 @@ button{font:inherit;color:inherit}
       <ul>
         <li>Pas çdo aventure, heroi i secilit fëmijë ngrihet një nivel: Hero i ri, Hero trim, Hero i fortë, Hero i madh, Hero legjendar.</li>
         <li>Te «Heronjtë tanë», në faqen e aventurave, çdo fëmijë hap kartën e heroit dhe e vizaton heroin me gisht.</li>
-        <li>🧊 Te «Personazhet 3D», Pufi, Tigri dhe Roboti rrotullohen me gisht. Në tabletë, «📷 Vendose në tavolinë» i shfaq mbi tavolinën tuaj me kamerë.</li>
+        <li>🧊 Te «Personazhet 3D», Pufi, Tigri dhe Roboti rrotullohen me gisht. Në tablet, «📷 Vendose në tavolinë» i shfaq mbi tavolinën tuaj me kamerë.</li>
       </ul>
       <h3>Këshilla për tregimtarin</h3>
       <ul>
@@ -711,7 +711,7 @@ button{font:inherit;color:inherit}
       <div class="vtabs" id="vtabs"></div>
       <div class="vstage" id="vstage"><p class="vload" id="vload">Duke u ngarkuar…</p></div>
       <p class="vhelp">Rrotullojeni me gisht. Me dy gishta e zmadhoni ose e zvogëloni.</p>
-      <p class="vhelp" id="vnoar" hidden>📷 Për ta vendosur në tavolinë, hapeni lojën në tabletë ose telefon, nga faqja e saj.</p>
+      <p class="vhelp" id="vnoar" hidden>📷 Për ta vendosur në tavolinë, hapeni lojën në tablet ose telefon, nga faqja e saj.</p>
       <div class="row"><button class="btn go" id="viewerClose" type="button">Mbyll</button></div>
     </div>
   </div>
@@ -798,7 +798,7 @@ button{font:inherit;color:inherit}
     { id: 'mimik', e: '🧰', name: 'Mimiku', q: 'bujtina', role: 'Arka e gjallë', text: 'Ham-ham! I pëlqejnë biskotat.' },
     { id: 'golem', e: '🗿', name: 'Golemi', q: 'kulla', role: 'Rojtari i kullës', text: 'I madh si mal, i butë si qengj.' },
     { id: 'grifon', e: '🦅', name: 'Grifoni', q: 'dragoi', role: 'Gjysmë shqiponjë, gjysmë luan', text: 'Mban mbi shpinë vetëm heronjtë e vërtetë.' },
-    { id: 'pelte', e: '🧊', name: 'Kubi i peltes', q: 'dragoi', role: 'Roja i dragoit', text: 'Blob-blob! Kërcen si trampolinë.' },
+    { id: 'pelte', e: '🧊', name: 'Kubi i peltesë', q: 'dragoi', role: 'Roja i dragoit', text: 'Blob-blob! Kërcen si trampolinë.' },
     { id: 'zjarrmi', e: '🐉', name: 'Zjarrmi', q: 'dragoi', role: 'Dragoi i malit', text: 'Ka frikë nga errësira, ndaj i do fenerët.' }
   ];
   const npcE = id => { const n = NPCS.find(x => x.id === id); return pic(id, n ? n.e : '❓'); };
@@ -1517,7 +1517,7 @@ button{font:inherit;color:inherit}
           tip: 'Bëni zërin e Krokit. Pastaj pyetini fëmijën: Çfarë e bën të lumtur një krokodil?',
           options: [
             { id: 'sing', e: '🎵', label: 'Këndo një këngë', dc: 3, fx: { type: 'float', items: ['🎵', '🎶'] },
-              win: 'La-la-la! Kroki kërcen nga gëzimi.', oops: 'Kënga doli si kukurigu i gjelit! Kroki qesh: Edhe një herë!' },
+              win: 'La-la-la! Kroki kërcen nga gëzimi.', oops: 'Kënga doli si kikiriki i gjelit! Kroki qesh: Edhe një herë!' },
             { id: 'joke', e: '😂', label: 'Tregoji një shaka', dc: 4,
               win: 'Kroki qesh aq shumë, sa i dalin lot gëzimi.', oops: 'Shakaja ishte aq e gjatë, sa Krokin e zuri gjumi! Rrr-fiu. E zgjojmë.' },
             { id: 'fruit', need: 'fruit', e: () => fruit().e, label: () => `Jepi ${fruit().many}`, win: () => `Kroki ha ${fruit().many} dhe buzëqesh me të gjithë dhëmbët.` }
@@ -1695,7 +1695,7 @@ button{font:inherit;color:inherit}
           text: () => 'Breshka fle te pellgu, brenda guaskës së saj. Si ta zgjojmë butë-butë?',
           tip: 'Pyetini fëmijën: Çfarë bën heroi yt? Pastaj trokisni butë në tavolinë: tok, tok!',
           options: [
-            { id: 'knock', e: '✊', label: 'Troket butë', dc: 3,
+            { id: 'knock', e: '✊', label: 'Trokit butë', dc: 3,
               win: 'Tok, tok! Breshka nxjerr kokën.', oops: 'Trokitëm aq butë, sa breshka filloi të gërhasë: rrr-fiu!' },
             { id: 'sing', e: '🎵', label: 'Këndoji butë', dc: 2,
               win: 'Breshka zgjohet ngadalë nga kënga e butë.', oops: 'Kënga ishte aq e butë, sa breshka gërhiti më fort: rrr-fiu!' },
@@ -1709,7 +1709,7 @@ button{font:inherit;color:inherit}
           text: () => 'Tani zbukurojmë shtëpinë për festën. Hidh zarin për të fryrë balona!',
           tip: 'Fryni faqet si balona: fff!',
           fx: { type: 'lights', items: ['🎈'], size: 9, hue: true, area: [16, 86, 26, 56] },
-          win: (n, p) => `${act(p)} Fryem ${n === 1 ? 'një balonë' : numW(n, true) + ' balona'}! Shtëpia duket shumë bukur.`,
+          win: (n, p) => `${act(p)} Frymë ${n === 1 ? 'një balonë' : numW(n, true) + ' balona'}! Shtëpia duket shumë bukur.`,
           low: 'Oops! Një balonë na shpëtoi nga dora dhe fluturoi nëpër dhomë: fsss! Hi-hi!',
           high: 'SUPER! Në kutinë e balonave gjejmë edhe një tërfil fati!', bonus: 'clover',
           next: 'gifts' },
@@ -1831,14 +1831,14 @@ button{font:inherit;color:inherit}
           tip: 'Bëni zërin e çelësit: klik, klak!',
           sound: () => Snd.click(),
           bump: () => restartAnim($('#lockE'), 'wig', 650),
-          mid: p => `${act(p)} Klik! Dryni lëviz pak. Edhe pak!`,
+          mid: p => `${act(p)} Klik! Dryri lëviz pak. Edhe pak!`,
           done: async () => {
             const l = $('#lockE'); if (l) { l.textContent = '🔓'; restartAnim(l, 'wig', 650); }
             await sleep(RM ? 100 : 500);
             const c = $('#chest'); if (c) c.classList.add('open');
             await sleep(RM ? 100 : 700);
           },
-          win: p => `${act(p)} Klik-klak! Dryni hapet dhe arka hapet!`,
+          win: p => `${act(p)} Klik-klak! Dryri hapet dhe arka hapet!`,
           tipAfter: 'Hapni duart ngadalë, si arka që hapet!', next: 'end' },
         end: { kind: 'end', bg: 'beach', step: 6, heroPos: endHeroes,
           build: () => sunHTML() + chestHTML(false, true) + prop('🐬', 74, 62, 16, { anim: 'fly' }) + confetti(30),
@@ -1862,7 +1862,7 @@ button{font:inherit;color:inherit}
           tip: 'Lexoni zgjedhjet me zë dhe pyetini fëmijën: Çfarë bën heroi yt? Numri te zgjedhja tregon sa duhet të bjerë zari.',
           options: [
             { id: 'tools', e: '🔧', label: 'Me vegla', dc: 3, fx: { type: 'float', items: ['🔧', '🔩', '✨'] },
-              win: 'Tak-tak-tak! Vidhat zënë vend.', oops: 'Vidhat kërcejnë si karamele! Zuku qesh: blup-blup!' },
+              win: 'Tak-tak-tak! Vidat zënë vend.', oops: 'Vidat kërcejnë si karamele! Zuku qesh: blup-blup!' },
             { id: 'kick', e: '🦶', label: 'Një shkelm i vogël', dc: 4,
               win: 'Bum! Ndonjëherë një shkelm i vogël mjafton.', oops: 'Shkelmi i vogël goditi një kovë: klang! Zuku mbulon veshët dhe qesh.' },
             { id: 'manual', e: '📖', label: 'Lexo udhëzimet', dc: 2,
@@ -2058,8 +2058,8 @@ button{font:inherit;color:inherit}
           tip: 'Shikoni bashkë numrat te zgjedhjet: sa më i vogël numri, aq më e lehtë. Pastaj pyetini fëmijën: Çfarë bën heroi yt?',
           options: [
             { id: 'vine', e: '🌿', label: 'Ngjitu në dredhkë', dc: 4, fx: { type: 'jumps' },
-              win: 'U ngjitëm në dredhkë si majmunë.', oops: 'Dredhka na bëri gudulisje dhe ramë mbi bar: bump! Qeshim.' },
-            { id: 'knock', e: '✊', label: 'Troket në portë', dc: 3,
+              win: 'U ngjitëm në dredhkë si majmunë.', oops: 'Dredhka na gudulisi dhe ramë mbi bar: bump! Qeshim.' },
+            { id: 'knock', e: '✊', label: 'Trokit në portë', dc: 3,
               win: 'Tok-tok-tok! Porta hapet vetë: kriii!', oops: 'Trokitëm te një pemë në vend të portës! Pema pyet: Kush është?' },
             { id: 'secret', e: '🔍', label: 'Kërko hyrjen e fshehtë', dc: 3,
               win: 'Gjetëm një derë të vogël të fshehtë pas shkurreve!', oops: 'Hyrja e fshehtë ishte vetëm vrima e një lepuri! Lepuri pyet: Kush është?' }
@@ -2282,7 +2282,7 @@ button{font:inherit;color:inherit}
           next: 'goat' },
         goat: { kind: 'enc', bg: 'farm', step: 3, heroPos: [[12, 97], [24, 97]],
           build: () => sunHTML() + prop('🐐', 74, 29, 10, { attrs: 'id="goat"', anim: 'bob2' }) + prop('👨‍🌾', 46, 96, 15),
-          text: () => 'Dhia Bela është hipur mbi çatinë e hambarit dhe nuk di si të zbresë! Çfarë bëjmë?',
+          text: () => 'Dhia Bela ka hipur mbi çatinë e hambarit dhe nuk di si të zbresë! Çfarë bëjmë?',
           tip: 'Bëni «mee-mee» si dhia. Pastaj pyetini fëmijën: Çfarë bën heroi yt?',
           options: [
             { id: 'hay', e: '🌾', label: 'Bëj një grumbull bari', dc: 3,
@@ -2339,7 +2339,7 @@ button{font:inherit;color:inherit}
             { id: 'soft', e: '🤫', label: 'Fol butë', dc: 3,
               win: 'Peshku-balonë shfryhet ngadalë: fssss.', oops: 'Folëm aq butë, sa as vetë nuk e dëgjuam veten! Provojmë përsëri.' },
             { id: 'song', e: '🎵', label: 'Këndo me flluska', dc: 4, fx: { type: 'float', items: ['🎵', '🎶'] },
-              win: 'Blub-blub-la-la! Peshku qesh dhe shfryhet.', oops: 'Flluskat e këngës i bënë gudulisje dhe u fry edhe më shumë! Hi-hi!' },
+              win: 'Blub-blub-la-la! Peshku qesh dhe shfryhet.', oops: 'Flluskat e këngës e gudulisën dhe u fry edhe më shumë! Hi-hi!' },
             { id: 'hide', e: '🐚', label: 'Fshihu pas guaskës', dc: 2,
               win: 'U fshehëm pas guaskës. Peshku nuk ka më frikë dhe shfryhet.', oops: 'Guaska ishte shtëpia e një gaforreje! Ajo na nxori jashtë: kllak!' }
           ],
@@ -2389,7 +2389,7 @@ button{font:inherit;color:inherit}
           next: 'clam' },
         clam: { kind: 'team', bg: 'deep', step: 4, heroPos: [[12, 97], [24, 97]],
           build: () => '<div class="glow"></div>' + prop('⚪', 50, 60, 8, { cls: 'hide', attrs: 'id="pearl3"' }) + prop('🐚', 50, 95, 30, { cls: 'boss', attrs: 'id="boss"' }),
-          text: t => 'Brenda shpellës, perla e tretë është në një guaskë gjigante që fle. ' + (t ? 'Hidhni zarin, një nga një, për t’i bërë gudulisje!' : 'Hidh zarin dy herë për t’i bërë gudulisje!'),
+          text: t => 'Brenda shpellës, perla e tretë është në një guaskë gjigante që fle. ' + (t ? 'Hidhni zarin, një nga një, për ta gudulisur!' : 'Hidh zarin dy herë për ta gudulisur!'),
           tip: 'Bëni gudulisje butë me gishta në ajër!',
           sound: () => Snd.giggle(),
           bump: () => wiggle('#boss'),
@@ -2477,8 +2477,8 @@ button{font:inherit;color:inherit}
           text: () => 'Një arkë thesari! Por kur i afrohemi, arka hap dy sy dhe bën «HAM!». Është një mimik: një arkë e gjallë që ka shumë uri. Brenda është çelësi i shpellës. Çfarë bëjmë?',
           tip: 'Bëni zërin e mimikut: «Ham-ham, kam uri!» Pastaj pyetini fëmijën: Çfarë bën heroi yt?',
           options: [
-            { id: 'tickle', e: '🤭', label: 'Bëji gudulisje', dc: 3, str: 'z',
-              win: 'Mimiku qesh: hi-hi-hi!', oops: 'Mimiku na bëri gudulisje ne me gjuhë: blllll! Hi-hi!' },
+            { id: 'tickle', e: '🤭', label: 'Gudulise', dc: 3, str: 'z',
+              win: 'Mimiku qesh: hi-hi-hi!', oops: 'Mimiku na gudulisi me gjuhë: blllll! Hi-hi!' },
             { id: 'lift', e: '💪', label: 'Ngrije kapakun', dc: 4, str: 'f',
               win: 'Hop! E ngritëm kapakun e rëndë.', oops: 'Kapaku ishte i rëndë si gjiganti! U ulëm të pushojmë pak.' },
             { id: 'ask', e: '💬', label: 'Pyete: Çfarë do?', dc: 3, str: 'm',
@@ -2559,9 +2559,9 @@ button{font:inherit;color:inherit}
             { id: 'please', e: '🙏', label: 'Thuaj fjalën magjike', dc: 3, str: 'm',
               win: 'Thamë «Ju lutem!», fjalën më magjike nga të gjitha, dhe golemi tundi kokën: «Sa sjellje e mirë!»', oops: 'Thamë «Abrakadabra» dhe golemit i mbiu një lule në kokë! Provojmë përsëri.' },
             { id: 'push', e: '💪', label: 'Shtyje butë', dc: 4, str: 'f',
-              win: 'Shtymë butë dhe golemi rrëshqiti anash: krrr!', oops: 'Golemi nuk lëvizi fare. Ai vetëm qeshi: «Më bëni gudulisje!»' },
+              win: 'Shtymë butë dhe golemi rrëshqiti anash: krrr!', oops: 'Golemi nuk lëvizi fare. Ai vetëm qeshi: «Më gudulisni!»' },
             { id: 'dance', e: '🕺', label: 'Kërce para tij', dc: 2, str: 'z',
-              win: 'Golemi kërcen me ne: bum-tak, bum-tak!', oops: 'Golemi provoi të kërcente dhe u ngatërrua te këmbët e veta: bum! Ai qesh.' },
+              win: 'Golemi kërcen me ne: bum-tak, bum-tak!', oops: 'Golemi provoi të kërcente dhe u pengua te këmbët e veta: bum! Ai qesh.' },
             { id: 'dust', need: 'dust', e: '✨', label: 'Hidh pluhur yjesh', win: 'Golemi teshtin yje të vegjël, «aaa-pçiii!», dhe qesh me zë të trashë.' }
           ],
           powerWin: 'Golemi habitet: «Uau! Ju jeni heronj të vërtetë!»',
@@ -2662,7 +2662,7 @@ button{font:inherit;color:inherit}
           tip: 'Dridhuni të gjithë si pelte: blob-blob-blob! Pastaj pyetini fëmijën: Çfarë bën heroi yt?',
           options: [
             { id: 'bounce', e: '🦘', label: 'Kërce mbi të', dc: 4, str: 'f', fx: { type: 'jumps' },
-              win: 'Boing, boing! Kubi ishte si trampolinë dhe na hodhi përtej!', oops: 'Boing… dhe na ngeli këmba brenda pelteje! E nxjerrim: plop!' },
+              win: 'Boing, boing! Kubi ishte si trampolinë dhe na hodhi përtej!', oops: 'Boing… dhe na ngeli këmba brenda peltesë! E nxjerrim: plop!' },
             { id: 'joke', e: '😂', label: 'Tregoji një shaka', dc: 2, str: 'z',
               win: 'Kubi qesh dhe dridhet aq shumë, sa rrëshqet anash: blobobob!', oops: 'Kubi nuk e kuptoi shakanë. Ai vetëm bëri: blob?' },
             { id: 'think', e: '🧭', label: 'Gjej rrugën anash', dc: 3, str: 'm',
@@ -3163,7 +3163,7 @@ button{font:inherit;color:inherit}
     const itemCard = (e, name, eff, kind) => `<div class="pcard tcard icard k-${kind}"><div class="tc-in">` +
       `<div class="tc-top"><span class="tc-name">${name}</span></div>` +
       `<div class="tc-art"><span class="big" aria-hidden="true">${e}</span></div>` +
-      `<div class="tc-type">${kind === 'magic' ? '✨ Send magjik' : '🎒 Gjë e çantës'}</div>` +
+      `<div class="tc-type">${kind === 'magic' ? '✨ Send magjik' : '🎒 Send i çantës'}</div>` +
       `<div class="tc-text">${eff}</div>` +
       `<div class="tc-foot"><span>TiKodo Aventurat</span><span class="tc-stars"><i class="on">${kind === 'magic' ? '★★★' : '★'}</i></span></div>` +
       `</div></div>`;
@@ -3294,8 +3294,8 @@ button{font:inherit;color:inherit}
       ${sheet('Kartat e heronjve', heroes)}
       ${npcs.length ? sheet('Personazhet e aventurave', npcs.slice(0, 9)) : ''}
       ${sheet('Sendet magjike', magic)}
-      ${sheet('Gjërat e çantës', items.slice(0, 9))}
-      ${sheet('Gjërat e çantës', items.slice(9))}
+      ${sheet('Sendet e çantës', items.slice(0, 9))}
+      ${sheet('Sendet e çantës', items.slice(9))}
       ${BACK ? sheet('Pjesa e pasme e kartave', [1, 2, 3, 4, 5, 6, 7, 8, 9].map(backCard)) : ''}
       ${boards.map(boardSheet).join('')}
       ${standSheet('Figurat e heronjve', heroStands.slice(0, 12))}
